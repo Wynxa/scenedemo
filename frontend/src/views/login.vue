@@ -124,7 +124,7 @@ async function handleLogin() {
   position: relative;
   width: 400px;
   padding: 44px 40px 36px;
-  background: #fff;
+  background: transparent;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);

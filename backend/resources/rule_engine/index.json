@@ -1,0 +1,6 @@
+{
+  "templates_path": "templates_v1.json",
+  "context_catalog": "context_catalog_v1.json",
+  "visual_predicates": "visual_predicates_v1.json",
+  "regression_cases": "regression_cases_v1.json"
+}

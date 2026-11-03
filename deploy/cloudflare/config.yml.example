@@ -1,0 +1,16 @@
+# 本地管理型 Cloudflare Tunnel 配置示例。
+#
+# 1. 将本文件复制为 config.yml。
+# 2. 替换 TUNNEL_UUID、Windows 用户名和 demo.example.com。
+# 3. 凭据 JSON 由 `cloudflared tunnel create scenedemo` 自动创建，绝不能提交 Git。
+
+tunnel: <TUNNEL_UUID>
+credentials-file: C:/Users/<WINDOWS_USER>/.cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  # 公网域名 → 本机 Nginx。Nginx 再转发至 Flask、Socket.IO 和上传文件服务。
+  - hostname: demo.example.com
+    service: http://127.0.0.1:80
+
+  # 所有未声明的主机名和路径请求均明确拒绝。
+  - service: http_status:404

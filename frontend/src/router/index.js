@@ -91,10 +91,22 @@ const routes = [
         meta: { title: '场景图推理', icon: 'Share' },
       },
       {
+        path: 'inference/video',
+        name: 'VideoPipeline',
+        component: () => import('@/views/inference/video-pipeline.vue'),
+        meta: { title: '视频链路推理', icon: 'Film' },
+      },
+      {
         path: 'rules',
         name: 'HazardRules',
         component: () => import('@/views/rules/index.vue'),
         meta: { title: '危险规则库', icon: 'List' },
+      },
+      {
+        path: 'rules/source',
+        name: 'RuleSource',
+        component: () => import('@/views/rules/source.vue'),
+        meta: { title: '规则来源', icon: 'MagicStick' },
       },
     ],
   },

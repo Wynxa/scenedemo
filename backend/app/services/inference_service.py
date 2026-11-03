@@ -85,6 +85,10 @@ class InferenceOrchestrator:
             task.error_message = error_message
         if status in {"completed", "failed"}:
             task.finish_time = datetime.now()
+        # Auto-approval: completed tasks are approved automatically (demo mode).
+        if status == "completed" and task.approval_status != "approved":
+            task.approval_status = "approved"
+            task.approved_time = datetime.now()
         db.session.commit()
         return task
 

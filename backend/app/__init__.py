@@ -29,6 +29,8 @@ def create_app(config_name=None):
     from app.api.image import image_bp
     from app.api.infer import infer_bp
     from app.api.rule import rule_bp
+    from app.api.rule_source import rule_source_bp
+    from app.api.video import video_bp
 
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(dataset_bp, url_prefix="/api/dataset")
@@ -39,6 +41,8 @@ def create_app(config_name=None):
     app.register_blueprint(image_bp, url_prefix="/api/image")
     app.register_blueprint(infer_bp, url_prefix="/api/infer")
     app.register_blueprint(rule_bp, url_prefix="/api/rule")
+    app.register_blueprint(rule_source_bp, url_prefix="/api/rule-source")
+    app.register_blueprint(video_bp, url_prefix="/api/video")
 
     initialize_database(app)
 

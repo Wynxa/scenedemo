@@ -39,3 +39,5 @@ yacs
 einops
 timm
 opencv-python
+pypdf>=4.0
+PyMuPDF>=1.24

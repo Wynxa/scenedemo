@@ -318,7 +318,7 @@ function objectTagType(label) {
 .card-title {
   font-weight: 600;
   font-size: 15px;
-  color: #1e293b;
+  color: var(--tech-text-primary);
 }
 
 .card-header-row {
@@ -346,7 +346,7 @@ function objectTagType(label) {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
   padding: 40px 0;
 }
 
@@ -369,13 +369,13 @@ function objectTagType(label) {
   gap: 4px;
   margin-top: 12px;
   font-size: 13px;
-  color: #475569;
+  color: var(--tech-text-secondary);
 }
 
 .image-dims {
   font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
 }
 
 /* Pipeline Stages */
@@ -392,22 +392,22 @@ function objectTagType(label) {
   gap: 16px;
   padding: 16px 12px;
   position: relative;
-  border-left: 2px solid #e2e8f0;
+  border-left: 2px solid var(--tech-border-faint);
   margin-left: 19px;
   transition: border-color 0.3s, background 0.3s;
 }
 
 .stage-node.stage-active {
-  border-left-color: #ff6b35;
-  background: rgba(255, 107, 53, 0.04);
+  border-left-color: var(--cyan-500);
+  background: rgba(25, 200, 255, 0.06);
 }
 
 .stage-node.stage-done {
-  border-left-color: #22c55e;
+  border-left-color: #21d6a3;
 }
 
 .stage-node.stage-error {
-  border-left-color: #ef4444;
+  border-left-color: #ff5c68;
   background: rgba(239, 68, 68, 0.04);
 }
 
@@ -419,7 +419,7 @@ function objectTagType(label) {
   justify-content: center;
   flex-shrink: 0;
   margin-left: -40px;
-  background: #f8fafc;
+  background: rgba(6, 21, 37, 0.5);
   border-radius: 50%;
 }
 
@@ -430,23 +430,23 @@ function objectTagType(label) {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #e2e8f0;
-  color: #64748b;
+  background: rgba(40, 190, 255, 0.25);
+  color: var(--tech-text-secondary);
   font-size: 13px;
   font-weight: 600;
 }
 
 .stage-active .stage-num {
-  background: #ff6b35;
-  color: #fff;
+  background: var(--cyan-500);
+  color: #04101d;
 }
 
 .stage-done .stage-icon {
-  color: #22c55e;
+  color: #21d6a3;
 }
 
 .stage-error .stage-icon {
-  color: #ef4444;
+  color: #ff5c68;
 }
 
 .stage-body {
@@ -456,20 +456,20 @@ function objectTagType(label) {
 .stage-name {
   font-weight: 600;
   font-size: 14px;
-  color: #1e293b;
+  color: var(--tech-text-primary);
   margin-bottom: 2px;
 }
 
 .stage-desc {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
   margin-bottom: 6px;
 }
 
 .stage-stat {
   font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
   font-size: 12px;
-  color: #22c55e;
+  color: #21d6a3;
   font-weight: 500;
 }
 
@@ -479,9 +479,9 @@ function objectTagType(label) {
   gap: 24px;
   padding: 16px;
   margin-top: 12px;
-  background: #f8fafc;
+  background: rgba(6, 21, 37, 0.5);
   border-radius: 8px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--tech-border-faint);
 }
 
 .summary-stat {
@@ -493,22 +493,22 @@ function objectTagType(label) {
 .stat-value {
   font-size: 20px;
   font-weight: 700;
-  color: #22c55e;
+  color: #21d6a3;
   font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
 }
 
 .stat-value.unsafe {
-  color: #ef4444;
+  color: #ff5c68;
 }
 
 .stat-value.risk {
-  color: #ff6b35;
+  color: var(--cyan-400);
   font-size: 14px;
 }
 
 .stat-label {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
 }
 
 .results-card {
@@ -519,9 +519,9 @@ function objectTagType(label) {
 .data-mono {
   font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
   font-size: 12px;
-  background: #f1f5f9;
+  background: rgba(6, 21, 37, 0.6);
   padding: 2px 6px;
   border-radius: 3px;
-  color: #334155;
+  color: var(--tech-text-primary);
 }
 </style>

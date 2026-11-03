@@ -14,6 +14,13 @@ class Config:
     MAX_CONTENT_LENGTH = 100 * 1024 * 1024
     UPLOAD_FOLDER = os.path.join(project_root, "uploads")
     ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "bmp", "webp"}
+    ALLOWED_VIDEO_EXTENSIONS = {"mp4", "avi", "mov", "mkv", "wmv", "flv"}
+    MAX_VIDEO_SIZE = 200 * 1024 * 1024
+
+    # Video frame sampling
+    VIDEO_DEFAULT_SAMPLE_FPS = 1.0
+    VIDEO_MAX_FRAMES = 60
+    VIDEO_MIN_FRAMES = 5
 
     CHECKPOINT_FOLDER = os.path.join(project_root, "checkpoints")
     ENGINE_PATH = os.path.join(project_root, "engine")

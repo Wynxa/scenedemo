@@ -375,10 +375,10 @@ onMounted(fetchList)
 .mono {
   font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
   font-size: 12px;
-  background: #f1f5f9;
+  background: rgba(6, 21, 37, 0.6);
   padding: 2px 6px;
   border-radius: 3px;
-  color: #334155;
+  color: var(--tech-text-primary);
 }
 
 .priority {
@@ -394,5 +394,5 @@ onMounted(fetchList)
 
 .priority.p-high { background: #fef2f2; color: #ef4444; }
 .priority.p-mid { background: #fff7ed; color: #f97316; }
-.priority.p-low { background: #f8fafc; color: #94a3b8; }
+.priority.p-low { background: rgba(6, 21, 37, 0.5); color: var(--tech-text-faint); }
 </style>

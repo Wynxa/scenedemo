@@ -1,0 +1,13 @@
+{
+  "contexts": [
+    {"context_id": "mechanical_operation", "keywords": ["机械", "挖掘机", "吊车", "起重机", "开挖", "操作机械"], "relation_type": "mechanical_operation", "default_priority": 130},
+    {"context_id": "dangerous_approach_to_excavator", "keywords": ["挖掘机", "机械", "回转半径", "临近机械"], "relation_type": "hazardous_proximity", "default_priority": 120},
+    {"context_id": "dangerous_approach_to_edge", "keywords": ["临边", "坑边", "边缘", "沟槽", "洞口"], "relation_type": "hazardous_proximity", "default_priority": 115},
+    {"context_id": "tool_operation", "keywords": ["工具", "手持", "电动工具", "操作工具"], "relation_type": "tool_operation", "default_priority": 100},
+    {"context_id": "rebar_work", "keywords": ["钢筋", "绑扎", "钢筋作业"], "relation_type": "rebar_work", "default_priority": 90},
+    {"context_id": "scaffold_work", "keywords": ["脚手架", "攀登", "架体"], "relation_type": "scaffold_work", "default_priority": 85},
+    {"context_id": "bricklaying_work", "keywords": ["砌筑", "砌体", "砖"], "relation_type": "bricklaying_work", "default_priority": 80},
+    {"context_id": "edge_work_context", "keywords": ["临边作业", "高处", "边缘作业"], "relation_type": "edge_work", "default_priority": 70},
+    {"context_id": "general_work", "keywords": ["作业人员", "施工人员", "进入现场"], "relation_type": "general_work", "default_priority": 10}
+  ]
+}

@@ -4,8 +4,15 @@
     <el-card shadow="never" class="task-selector">
       <el-form :inline="true">
         <el-form-item label="选择任务">
-          <el-select v-model="selectedTaskId" placeholder="选择已完成的检测任务" @change="onTaskChange" style="width:300px">
-            <el-option v-for="t in completedTasks" :key="t.id" :label="`任务 #${t.id} (${t.createTime})`" :value="t.id" />
+          <el-select v-model="selectedTaskId" placeholder="选择已完成的检测任务" @change="onTaskChange" style="width:360px">
+            <el-option v-for="t in completedTasks" :key="t.id" :value="t.id">
+              <span style="display:inline-flex;align-items:center;gap:8px">
+                <el-tag size="small" :type="t.taskType === 'video' ? 'warning' : 'primary'" effect="dark">
+                  {{ t.taskType === 'video' ? '视频' : '图像' }}
+                </el-tag>
+                <span>任务 #{{ t.id }} · {{ t.taskName?.slice(0, 24) }}</span>
+              </span>
+            </el-option>
           </el-select>
         </el-form-item>
         <el-form-item>
@@ -17,7 +24,14 @@
     <!-- Results Table -->
     <el-card shadow="never" style="margin-top:12px" v-if="selectedTaskId">
       <el-table :data="results" stripe v-loading="loading">
-        <el-table-column prop="id" label="ID" width="80" />
+        <el-table-column prop="id" label="ID" width="70" />
+        <el-table-column prop="taskType" label="来源" width="80">
+          <template #default="{ row }">
+            <el-tag size="small" :type="row.taskType === 'video' ? 'warning' : 'primary'" effect="plain">
+              {{ row.taskType === 'video' ? '视频帧' : '图像' }}
+            </el-tag>
+          </template>
+        </el-table-column>
         <el-table-column prop="imageId" label="图片ID" width="80" />
         <el-table-column prop="primaryBehavior" label="主要行为" min-width="160">
           <template #default="{ row }">
@@ -46,10 +60,20 @@
             </span>
           </template>
         </el-table-column>
+        <el-table-column prop="approvalStatus" label="审批" width="90">
+          <template #default="{ row }">
+            <el-tooltip content="系统自动审批通过（演示模式）" placement="top">
+              <el-tag size="small" type="success" effect="light">
+                <el-icon style="vertical-align:-2px"><CircleCheckFilled /></el-icon>
+                自动通过
+              </el-tag>
+            </el-tooltip>
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="100">
           <template #default="{ row }">
             <el-button size="small" type="primary" link
-              @click="$router.push(`/detection/result/${selectedTaskId}/${row.imageId}`)">
+              @click="$router.push(`/detection/result/${row.taskId || selectedTaskId}/${row.imageId}`)">
               详情
             </el-button>
           </template>
@@ -71,6 +95,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { CircleCheckFilled } from '@element-plus/icons-vue'
 import { getDetectionTaskList, getDetectionResults } from '@/api/detection'
 
 const BEHAVIOR_LABELS = {

@@ -1,0 +1,36 @@
+{
+  "templates": [
+    {
+      "template_id": "PPE_CONTEXT_REQUIRED",
+      "description": "正向约束 + 佩戴/配备类动作 + PPE 对象 → 上下文 required_ppe",
+      "conditions": {
+        "requires": ["CONSTRAINT"],
+        "constraint_polarity": "positive_or_negated_missing",
+        "requires_action_object": {"action_keywords": ["佩戴", "穿戴", "配备", "系挂", "使用"], "object_must_be_ppe": true}
+      },
+      "outputs": ["required_ppe"]
+    },
+    {
+      "template_id": "RELATION_CONTEXT",
+      "description": "ACTION + OBJECT 均可映射为视觉谓词/对象 → trigger_relations + relation_type",
+      "conditions": {
+        "requires": ["ACTION", "OBJECT"],
+        "action_must_map_predicate": true,
+        "object_must_map_object": true
+      },
+      "outputs": ["trigger_relations", "relation_type"]
+    },
+    {
+      "template_id": "DEFAULT_CONTEXT",
+      "description": "无特定触发关系但属于一般作业要求 → general_work default",
+      "conditions": {"fallback": true},
+      "outputs": ["match_mode=default"]
+    },
+    {
+      "template_id": "KNOWLEDGE_ONLY",
+      "description": "语义完整但当前视觉侧不可观测 → 仅入知识库，不发布",
+      "conditions": {"fallback": true},
+      "outputs": []
+    }
+  ]
+}

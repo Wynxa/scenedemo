@@ -96,6 +96,11 @@ def list_tasks():
         query = query.filter_by(status=status)
     if pipeline_type:
         query = query.filter_by(pipeline_type=pipeline_type)
+    # Video frame tasks hang under a parent video_pipeline task; only show
+    # top-level business tasks by default.
+    show_children = request.args.get("showChildren", "false").lower() == "true"
+    if not show_children:
+        query = query.filter(InferenceTask.parent_task_id.is_(None))
     query = query.order_by(InferenceTask.create_time.desc())
 
     pagination = query.paginate(page=page, per_page=page_size, error_out=False)
@@ -109,7 +114,14 @@ def get_task(task_id):
     image = ImageAsset.query.get(task.image_id) if task.image_id else None
     stage_runs = InferenceStageRun.query.filter_by(task_id=task.id).all()
     summary = HazardImageSummary.query.filter_by(task_id=task.id).order_by(HazardImageSummary.id.desc()).first()
-    return success({"task": task.to_dict(), "image": image.to_dict() if image else None, "stageRuns": [row.to_dict() for row in stage_runs], "summary": summary.to_dict() if summary else None})
+    child_tasks = InferenceTask.query.filter_by(parent_task_id=task.id).order_by(InferenceTask.id.asc()).all()
+    return success({
+        "task": task.to_dict(),
+        "image": image.to_dict() if image else None,
+        "stageRuns": [row.to_dict() for row in stage_runs],
+        "summary": summary.to_dict() if summary else None,
+        "childTasks": [row.to_dict() for row in child_tasks],
+    })
 
 
 @infer_bp.route("/task/<int:task_id>/run", methods=["POST"])

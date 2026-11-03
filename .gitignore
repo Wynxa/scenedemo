@@ -93,3 +93,26 @@ runtime_config.json
 # Misc
 # ============================================================
 skills-lock.json
+
+# ============================================================
+# Rule Extraction Service Weights & Lexicon
+# ============================================================
+backend/algorithms/rule_extraction_service/artifacts/best.pt
+backend/algorithms/rule_extraction_service/artifacts/bert_config/pytorch_model.bin
+backend/algorithms/rule_extraction_service/artifacts/lexicon_cache/*.pkl
+.codex_tmp/
+*.docx
+*.pptx
+
+# ============================================================
+# Personal documents & build artifacts (not for repo)
+# ============================================================
+desktop_pets/
+qa_detection_table/
+*.docx
+*.pptx
+*.bdx
+restore_candidate_*.png
+slide25_*.png
+construction_results_tables.md
+create_detection_table_docx.py

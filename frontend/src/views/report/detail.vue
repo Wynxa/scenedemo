@@ -264,7 +264,7 @@ onMounted(async () => {
 .header-title {
   font-size: 18px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--tech-text-primary);
 }
 
 .header-meta {
@@ -272,7 +272,7 @@ onMounted(async () => {
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: #64748b;
+  color: var(--tech-text-secondary);
 }
 
 .stats-row {
@@ -280,8 +280,8 @@ onMounted(async () => {
 }
 
 .stat-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
+  background: transparent;
+  border: 1px solid var(--tech-border-faint);
   border-radius: 8px;
   padding: 20px;
   text-align: center;
@@ -299,7 +299,7 @@ onMounted(async () => {
   font-size: 28px;
   font-weight: 700;
   font-family: 'JetBrains Mono', monospace;
-  color: #1e293b;
+  color: var(--tech-text-primary);
 }
 
 .stat-card.unsafe .stat-value {
@@ -312,7 +312,7 @@ onMounted(async () => {
 
 .stat-label {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
   margin-top: 4px;
 }
 
@@ -323,7 +323,7 @@ onMounted(async () => {
 .section-card h3 {
   margin: 0;
   font-size: 15px;
-  color: #1e293b;
+  color: var(--tech-text-primary);
 }
 
 .image-panel {
@@ -333,7 +333,7 @@ onMounted(async () => {
 .panel-title {
   margin: 0 0 8px 0;
   font-size: 13px;
-  color: #64748b;
+  color: var(--tech-text-secondary);
   font-weight: 500;
 }
 
@@ -406,6 +406,6 @@ onMounted(async () => {
 .ppe-summary h4 {
   margin: 0 0 8px 0;
   font-size: 14px;
-  color: #475569;
+  color: var(--tech-text-secondary);
 }
 </style>

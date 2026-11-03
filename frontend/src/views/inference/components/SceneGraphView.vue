@@ -18,7 +18,7 @@
           :key="'r-' + rel.id"
           :x1="rel.x1" :y1="rel.y1"
           :x2="rel.x2" :y2="rel.y2"
-          :stroke="rel.isHazard ? '#ef4444' : '#cbd5e1'"
+          :stroke="rel.isHazard ? '#ff5c68' : 'rgba(40,190,255,0.5)'"
           :stroke-width="rel.isHazard ? 2 : 1"
           :stroke-dasharray="rel.score < 0.6 ? '4 2' : 'none'"
           :opacity="rel.isHazard ? 0.8 : 0.5"
@@ -31,7 +31,7 @@
           :y="(rel.y1 + rel.y2) / 2 - 6"
           text-anchor="middle"
           font-size="10"
-          fill="#94a3b8"
+          fill="#8fb8cf"
           font-family="'JetBrains Mono', monospace"
         >{{ rel.predicateName }}</text>
 
@@ -55,7 +55,7 @@
             :y="nodeRadius(obj) + 14"
             text-anchor="middle"
             font-size="11"
-            fill="#475569"
+            fill="#eaf8ff"
             font-weight="500"
             :opacity="hoveredNode && hoveredNode.id !== obj.id ? 0.3 : 1"
           >{{ obj.labelName }}</text>
@@ -177,13 +177,13 @@ function nodeRadius(obj) {
 }
 
 function nodeColor(label) {
-  if (!label) return '#94a3b8'
+  if (!label) return '#8fb8cf'
   if (/worker|person|工人|人员/i.test(label)) return '#ff6b35'
   if (/helmet|vest|harness|belt|glove|goggle|安全帽|安全带|反光衣|手套|护目|ppe/i.test(label)) return '#22c55e'
   if (/scaffold|guardrail|edge|ladder|hole|opening|脚手架|栏杆|边缘|洞口/i.test(label)) return '#ef4444'
   if (/crane|excavator|machinery|vehicle|truck|吊车|挖掘机|机械|车辆/i.test(label)) return '#4a90d9'
   if (/material|brick|steel|concrete|pipe|材料|砖|钢筋/i.test(label)) return '#f59e0b'
-  return '#94a3b8'
+  return '#8fb8cf'
 }
 
 function isHazardWorker(obj) {
@@ -210,7 +210,7 @@ function onMouseMove(e) {
   align-items: center;
   gap: 12px;
   padding: 60px 0;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
 }
 
 .graph-layout {
@@ -221,7 +221,7 @@ function onMouseMove(e) {
   width: 100%;
   height: auto;
   background: #fafbfc;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--tech-border-faint);
   border-radius: 8px;
   cursor: crosshair;
 }
@@ -256,7 +256,7 @@ function onMouseMove(e) {
 
 .tt-meta {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
   font-family: 'JetBrains Mono', monospace;
 }
 

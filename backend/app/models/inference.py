@@ -43,6 +43,7 @@ class InferenceTask(db.Model):
     __tablename__ = "inference_task"
 
     id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    parent_task_id = db.Column(db.Integer, db.ForeignKey("inference_task.id", ondelete="CASCADE"), nullable=True, index=True)
     task_name = db.Column(db.String(128))
     image_id = db.Column(db.Integer, db.ForeignKey("image_asset.id", ondelete="SET NULL"), nullable=True, index=True)
     pipeline_type = db.Column(db.String(32), default="full_pipeline")
@@ -51,6 +52,8 @@ class InferenceTask(db.Model):
     request_json = db.Column(db.Text)
     result_summary_json = db.Column(db.Text)
     error_message = db.Column(db.Text)
+    approval_status = db.Column(db.String(16), default="pending")  # pending/approved/rejected
+    approved_time = db.Column(db.DateTime)
     creator_id = db.Column(db.Integer, default=0)
     create_time = db.Column(db.DateTime, default=datetime.now)
     finish_time = db.Column(db.DateTime)
@@ -61,6 +64,7 @@ class InferenceTask(db.Model):
     def to_dict(self):
         return {
             "id": self.id,
+            "parentTaskId": self.parent_task_id,
             "taskName": self.task_name,
             "imageId": self.image_id,
             "pipelineType": self.pipeline_type,
@@ -69,6 +73,8 @@ class InferenceTask(db.Model):
             "requestJson": json.loads(self.request_json) if self.request_json else {},
             "resultSummaryJson": json.loads(self.result_summary_json) if self.result_summary_json else {},
             "errorMessage": self.error_message,
+            "approvalStatus": self.approval_status,
+            "approvedTime": self.approved_time.strftime("%Y-%m-%d %H:%M:%S") if self.approved_time else None,
             "creatorId": self.creator_id,
             "createTime": self.create_time.strftime("%Y-%m-%d %H:%M:%S") if self.create_time else None,
             "finishTime": self.finish_time.strftime("%Y-%m-%d %H:%M:%S") if self.finish_time else None,

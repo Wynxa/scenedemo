@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "HazardContextPolicy",
+  "type": "object",
+  "required": ["default_safe_label", "contexts"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "source_module": { "type": "string" }
+      }
+    },
+    "default_safe_label": { "type": "string" },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "context_id", "context_text", "relation_type", "priority",
+          "description", "match_mode", "trigger_relations", "required_ppe"
+        ],
+        "properties": {
+          "context_id": {
+            "type": "string",
+            "enum": [
+              "mechanical_operation",
+              "dangerous_approach_to_excavator",
+              "dangerous_approach_to_edge",
+              "tool_operation",
+              "rebar_work",
+              "scaffold_work",
+              "bricklaying_work",
+              "edge_work_context",
+              "general_work"
+            ]
+          },
+          "context_text": { "type": "string" },
+          "relation_type": { "type": "string" },
+          "priority": { "type": "integer", "minimum": 0, "maximum": 1000 },
+          "description": { "type": "string" },
+          "match_mode": { "type": "string", "enum": ["any", "all", "default"] },
+          "trigger_relations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["predicate", "object_name"],
+              "properties": {
+                "predicate": { "type": "string" },
+                "object_name": { "type": "string" }
+              }
+            }
+          },
+          "required_ppe": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "document_name": { "type": "string" },
+              "clause_path": { "type": "string" },
+              "source_text": { "type": "string" },
+              "extractor": { "type": "string" },
+              "template_id": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
