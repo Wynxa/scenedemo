@@ -41,7 +41,7 @@
         <el-table-column label="指标" width="140">
           <template #default="{ row }">
             <span v-if="row.metricsJson?.mAP50" class="metric">
-              mAP50 {{ (row.metricsJson.mAP50 * 100).toFixed(1) }}%
+              mAP50 {{ (row.metricsJson.mAP50 * 100).toFixed(2) }}%
             </span>
             <span v-else class="cfg-empty">-</span>
           </template>
@@ -206,7 +206,7 @@
                 {{ d.labelName }}
               </el-tag>
               <code class="mono bbox">{{ fmtBbox(d.bbox) }}</code>
-              <span class="detect-conf">{{ (d.confidence * 100).toFixed(1) }}%</span>
+              <span class="detect-conf">{{ (d.confidence * 100).toFixed(2) }}%</span>
             </div>
           </div>
         </div>
@@ -359,10 +359,10 @@ onMounted(fetchList)
 .toolbar { display: flex; justify-content: space-between; align-items: center; }
 .page-desc { font-size: 13px; color: var(--tech-text-faint); }
 .model-name { font-weight: 600; color: var(--tech-text-primary); }
-.model-version { font-size: 11px; color: var(--tech-text-faint); margin-left: 6px; font-family: 'JetBrains Mono', monospace; }
+.model-version { font-size: 12px; color: var(--tech-text-secondary); margin-left: 6px; font-family: 'JetBrains Mono', monospace; }
 .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; background: rgba(6, 21, 37, 0.6); padding: 2px 6px; border-radius: 3px; color: var(--tech-text-primary); }
-.cfg-text { font-size: 12px; color: var(--tech-text-secondary); }
-.cfg-empty { font-size: 12px; color: var(--tech-text-faint); }
+.cfg-text { font-size: 12px; color: var(--tech-text-primary); }
+.cfg-empty { font-size: 12px; color: var(--tech-text-secondary); }
 .metric { font-size: 12px; color: #22c55e; font-weight: 500; font-family: 'JetBrains Mono', monospace; }
 
 .detect-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }

@@ -4,17 +4,17 @@
       <el-button type="primary" @click="showGenerateDialog = true">生成报告</el-button>
     </el-card>
 
-    <el-card shadow="never" style="margin-top:12px">
+    <el-card shadow="never" class="table-card">
       <el-table :data="list" stripe v-loading="loading">
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="reportType" label="类型" width="120">
+        <el-table-column prop="id" label="ID" width="90" />
+        <el-table-column prop="reportType" label="类型" min-width="200">
           <template #default="{ row }">
             <el-tag>{{ reportTypeLabel(row.reportType) }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="taskId" label="关联任务" width="100" />
-        <el-table-column prop="createTime" label="生成时间" width="170" />
-        <el-table-column label="操作" width="200">
+        <el-table-column prop="taskId" label="关联任务" min-width="180" />
+        <el-table-column prop="createTime" label="生成时间" min-width="260" />
+        <el-table-column label="操作" min-width="240" fixed="right">
           <template #default="{ row }">
             <el-button size="small" type="primary" link @click="viewReport(row)">查看</el-button>
             <el-button size="small" type="success" link @click="downloadReport(row)"
@@ -114,4 +114,40 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+.report-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100%;
+}
+.report-page > .el-card.toolbar {
+  flex: 0 0 auto;
+}
+.report-page > .el-card.toolbar :deep(.el-card__body) {
+  padding: 10px 14px;
+}
+.report-page > .el-card {
+  margin-top: 0 !important;
+}
+.report-page > .el-card.table-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.report-page > .el-card.table-card :deep(.el-card__body) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.report-page :deep(.el-table) {
+  flex: 1;
+  min-height: 0;
+}
+.report-page :deep(.el-pagination) {
+  flex-shrink: 0;
+  margin-top: 12px !important;
+  justify-content: flex-end;
+}
 </style>

@@ -200,9 +200,9 @@ function onUserCmd(cmd) {
   -webkit-text-fill-color: transparent;
 }
 .brand-sub {
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
   font-family: var(--font-mono);
   white-space: nowrap;
 }
@@ -376,13 +376,11 @@ function onUserCmd(cmd) {
 .content > * {
   width: 100%;
 }
-.content > .cockpit-page,
-.content > .rule-source-page,
-.content > .video-pipeline-page,
-.content > .pipeline-page {
+.content > * {
   flex: 1;
   min-height: 0;
 }
+/* login-page is not under .content; guard not needed */
 </style>
 
 

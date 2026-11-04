@@ -93,7 +93,7 @@
         </div>
       </template>
 
-      <el-table :data="batchResults" size="small" max-height="420">
+      <el-table :data="batchResults" size="small" class="fill-table">
         <el-table-column type="expand">
           <template #default="{ row }">
             <div class="expand-body">
@@ -543,6 +543,34 @@ async function doTestLlm() {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: 100%;
+}
+
+/* 让当前步骤卡片撑满剩余高度，内部区域自适应 */
+.rule-source-page :deep(.el-card) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.rule-source-page :deep(.el-card__body) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.rule-source-page :deep(.el-card__body > .upload-row),
+.rule-source-page :deep(.el-card__body > .analysis-row),
+.rule-source-page :deep(.el-card__body > .review-grid) {
+  flex: 1;
+  min-height: 0;
+}
+.rule-source-page :deep(.upload-row .doc-uploader :deep(.el-upload-dragger)),
+.rule-source-page :deep(.upload-row .el-upload-dragger) {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .page-steps {
@@ -566,8 +594,27 @@ async function doTestLlm() {
 
 .upload-row {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+.upload-row :deep(.el-upload-dragger) {
+  height: 100%;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-row .side-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.upload-row .side-panel .history-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .doc-uploader { width: 100%; }
@@ -607,8 +654,8 @@ async function doTestLlm() {
 }
 
 .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
-.sha { color: var(--tech-text-faint); }
-.muted { color: var(--tech-text-faint); font-size: 12px; }
+.sha { color: var(--tech-text-secondary); }
+.muted { color: var(--tech-text-secondary); font-size: 12px; }
 
 .version-item {
   display: flex;
@@ -643,6 +690,7 @@ async function doTestLlm() {
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--tech-border-faint);
+  flex-shrink: 0;
 }
 
 .review-grid {
@@ -656,7 +704,8 @@ async function doTestLlm() {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-height: 560px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
 }
 
@@ -673,7 +722,7 @@ async function doTestLlm() {
 .wc-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
 .review-fields { display: flex; flex-direction: column; gap: 8px; }
 .rf-row { display: flex; align-items: flex-start; gap: 10px; }
-.rf-label { width: 66px; font-size: 12px; color: var(--tech-text-faint); padding-top: 4px; flex-shrink: 0; }
+.rf-label { width: 66px; font-size: 12px; color: var(--tech-text-secondary); padding-top: 4px; flex-shrink: 0; }
 .trigger-row { display: flex; gap: 6px; margin-bottom: 4px; align-items: center; }
 .src-collapse { margin-top: 8px; }
 .src-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 12px; }
@@ -691,4 +740,14 @@ async function doTestLlm() {
 }
 
 .json-box.tall { max-height: 420px; }
+</style>
+
+<style scoped>
+.fill-table {
+  flex: 1;
+  min-height: 0;
+}
+.rule-source-page :deep(.el-card__body > .el-table.fill-table) {
+  flex: 1;
+}
 </style>

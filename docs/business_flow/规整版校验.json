@@ -1,0 +1,17 @@
+{
+  "layout": "aligned support cards, knowledge lane, scene lane, records/query row",
+  "source_unchanged": true,
+  "native_roundtrip": "PASS",
+  "body_font_pt": 18,
+  "title_font_pt": 22,
+  "lane_heading_font_pt": 20,
+  "palette": {
+    "cyan": "#86BDC7",
+    "orange": "#D59A76",
+    "green": "#92B78D",
+    "yellow": "#D7BA6B",
+    "pink": "#D993B5",
+    "base": "#EAF2FA",
+    "line": "#A86945"
+  }
+}

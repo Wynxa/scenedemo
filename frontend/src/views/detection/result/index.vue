@@ -56,7 +56,7 @@
         <el-table-column prop="confidence" label="置信度" width="100" sortable>
           <template #default="{ row }">
             <span :style="{ color: row.confidence > 0.7 ? '#67c23a' : '#e6a23c' }">
-              {{ (row.confidence * 100).toFixed(1) }}%
+              {{ (row.confidence * 100).toFixed(2) }}%
             </span>
           </template>
         </el-table-column>

@@ -103,16 +103,26 @@
               @click="selectFrame(i)"
             >
               <img :src="f.image?.fileUrl" loading="lazy" />
-              <span class="ft-time mono">{{ f.timestamp.toFixed(1) }}s</span>
+              <span class="ft-time mono">{{ f.timestamp.toFixed(2) }}s</span>
               <span class="ft-status" :class="f.taskStatus" />
             </div>
           </div>
           <div class="side-progress">
-            <el-progress :percentage="progress.percent" :stroke-width="8" :color="progressColor" />
-            <div class="progress-detail mono">
-              完成 {{ progress.completed }} / {{ progress.frameTotal }}
-              <template v-if="progress.running"> · 运行中 {{ progress.running }}</template>
-              <template v-if="progress.failed"> · 失败 {{ progress.failed }}</template>
+            <div class="progress-bar-seg">
+              <span class="seg seg-done" :style="{ width: segWidths.done + '%' }" />
+              <span class="seg seg-running tech-breathe" :style="{ width: segWidths.running + '%' }" />
+              <span class="seg seg-failed" :style="{ width: segWidths.failed + '%' }" />
+              <span class="seg seg-pending" :style="{ width: segWidths.pending + '%' }" />
+            </div>
+            <div class="progress-legend mono">
+              <span class="pl-item"><span class="pl-dot pl-done" />完成 {{ progress.completed }}</span>
+              <span v-if="progress.running" class="pl-item"><span class="pl-dot pl-running" />运行 {{ progress.running }}</span>
+              <span v-if="progress.failed" class="pl-item"><span class="pl-dot pl-failed" />失败 {{ progress.failed }}</span>
+              <span v-if="progress.pending" class="pl-item"><span class="pl-dot pl-pending" />待处理 {{ progress.pending }}</span>
+              <span class="pl-percent">{{ progress.percent }}%</span>
+            </div>
+            <div v-if="batchRunning" class="progress-hint">
+              <span class="pl-dot pl-running" /> 正在推理第 {{ progress.completed + progress.failed + 1 }} / {{ progress.frameTotal }} 帧…
             </div>
           </div>
         </div>
@@ -158,7 +168,7 @@
                     <span class="vs-label">存在不安全行为</span>
                   </div>
                   <div class="vs-stat">
-                    <span class="vs-value mono">{{ (workerReport.summary.unsafeRatio * 100).toFixed(1) }}%</span>
+                    <span class="vs-value mono">{{ (workerReport.summary.unsafeRatio * 100).toFixed(2) }}%</span>
                     <span class="vs-label">不安全行为帧占比</span>
                   </div>
                   <div class="vs-stat">
@@ -232,7 +242,7 @@
                   </template>
                 </el-table-column>
                 <el-table-column prop="score" label="置信度" width="100">
-                  <template #default="{ row }">{{ (row.score * 100).toFixed(1) }}%</template>
+                  <template #default="{ row }">{{ (row.score * 100).toFixed(2) }}%</template>
                 </el-table-column>
               </el-table>
             </el-tab-pane>
@@ -298,9 +308,15 @@ const workerReport = ref(null)
 let statusTimer = null
 let lastPollStatus = null
 
-const progressColor = [
-  { color: '#22c55e', percentage: 100 },
-]
+const segWidths = computed(() => {
+  const total = Math.max(progress.frameTotal, 1)
+  return {
+    done: (progress.completed / total) * 100,
+    running: (progress.running / total) * 100,
+    failed: (progress.failed / total) * 100,
+    pending: Math.max(0, 100 - ((progress.completed + progress.running + progress.failed) / total) * 100),
+  }
+})
 
 const videoSummary = computed(() => {
   const done = frames.value.filter(f => f.taskStatus === 'completed')
@@ -324,7 +340,7 @@ const videoSummary = computed(() => {
     totalFrames: frames.value.length,
     completedFrames: done.length,
     unsafeFrames,
-    unsafeRatio: ((unsafeFrames * 100) / done.length).toFixed(1),
+    unsafeRatio: ((unsafeFrames * 100) / done.length).toFixed(2),
     peakRisk: peak,
   }
 })
@@ -507,6 +523,10 @@ function startStatusPolling() {
       if (lastPollStatus === 'completed' && prevStatus !== 'completed' && prevStatus !== 'extracting') {
         await loadWorkerReport()
       }
+      // Keep frame thumbnails in sync while inference is running.
+      if (lastPollStatus === 'inferring' || data.running > 0) {
+        await loadFrames()
+      }
     } catch { /* transient */ }
   }, 2000)
 }
@@ -618,6 +638,24 @@ onBeforeUnmount(stopPolling)
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: 100%;
+}
+
+.video-pipeline-page :deep(.main-card) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.video-pipeline-page :deep(.main-card .el-card__body) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.video-pipeline-page :deep(.main-card .el-card__body > .workbench) {
+  flex: 1;
+  min-height: 0;
 }
 
 .page-steps {
@@ -722,7 +760,7 @@ onBeforeUnmount(stopPolling)
 /* sampling */
 .sampling-row {
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -778,6 +816,7 @@ onBeforeUnmount(stopPolling)
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .rate-label {
@@ -788,7 +827,8 @@ onBeforeUnmount(stopPolling)
 
 .plan-summary {
   display: flex;
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: 24px 32px;
   background: rgba(6, 21, 37, 0.5);
   border: 1px solid var(--tech-border-faint);
   border-radius: 8px;
@@ -803,13 +843,14 @@ onBeforeUnmount(stopPolling)
 
 .plan-value {
   font-size: 18px;
+  white-space: nowrap;
   font-weight: 700;
   color: var(--cyan-400);
 }
 
 .plan-label {
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 .sampling-actions {
@@ -821,7 +862,7 @@ onBeforeUnmount(stopPolling)
 /* workbench */
 .workbench {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 20px;
   align-items: start;
 }
@@ -845,9 +886,11 @@ onBeforeUnmount(stopPolling)
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  max-height: 420px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 2px;
+  align-content: start;
 }
 
 .frame-thumb {
@@ -878,25 +921,72 @@ onBeforeUnmount(stopPolling)
   position: absolute;
   bottom: 2px;
   left: 4px;
-  font-size: 10px;
-  color: #04101d;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  font-size: 12px;
+  font-weight: 600;
+  color: #eaf8ff;
+  background: rgba(4, 16, 29, 0.72);
+  padding: 0 4px;
+  border-radius: 2px;
 }
 
 .ft-status {
   position: absolute;
   top: 4px;
   right: 4px;
-  width: 7px;
-  height: 7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: rgba(40, 190, 255, 0.3);
 }
 
-.side-progress .progress-detail {
+.side-progress { display: flex; flex-direction: column; gap: 8px; }
+
+.progress-bar-seg {
+  display: flex;
+  height: 10px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgba(6, 21, 37, 0.8);
+  border: 1px solid var(--tech-border-faint);
+}
+
+.seg {
+  height: 100%;
+  transition: width 0.6s ease;
+  min-width: 0;
+}
+.seg-done { background: linear-gradient(90deg, #16a34a, #21d6a3); }
+.seg-running { background: linear-gradient(90deg, #19c8ff, #49e6ff); }
+.seg-failed { background: linear-gradient(90deg, #cc3038, #ff5c68); }
+.seg-pending { background: rgba(40, 190, 255, 0.22); }
+
+.progress-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   font-size: 12px;
   color: var(--tech-text-secondary);
-  margin-top: 6px;
+  align-items: center;
+}
+.pl-item { display: inline-flex; align-items: center; gap: 5px; }
+.pl-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.pl-done { background: #21d6a3; }
+.pl-running { background: #49e6ff; box-shadow: 0 0 5px rgba(73, 230, 255, 0.8); }
+.pl-failed { background: #ff5c68; }
+.pl-pending { background: rgba(40, 190, 255, 0.55); }
+.pl-percent {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cyan-400);
+}
+
+.progress-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tech-text-secondary);
 }
 
 .workbench-main {
@@ -923,7 +1013,7 @@ onBeforeUnmount(stopPolling)
 
 .player-meta {
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
   font-weight: 400;
 }
 
@@ -935,6 +1025,15 @@ onBeforeUnmount(stopPolling)
 .result-tabs {
   border-top: 1px solid var(--tech-border-faint);
   padding-top: 4px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.result-tabs :deep(.el-tabs__content) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /* video summary */
@@ -971,7 +1070,7 @@ onBeforeUnmount(stopPolling)
 
 .vs-label {
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 .data-mono {
@@ -1043,7 +1142,7 @@ onBeforeUnmount(stopPolling)
 }
 
 .field-label {
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 .wc-timeline {

@@ -45,12 +45,13 @@
             <span class="field-label">置信度</span>
             <span class="field-value mono">
               <el-progress
-                :percentage="(w.predScore || 0) * 100"
+                :percentage="Number(((w.predScore || 0) * 100).toFixed(2))"
                 :stroke-width="6"
-                :color="w.predScore > 0.5 ? '#ef4444' : '#22c55e'"
+                :show-text="false"
+                :color="w.predScore > 0.5 ? '#ff5c68' : '#21d6a3'"
                 style="width: 120px; display: inline-flex"
               />
-              <span style="margin-left: 8px">{{ ((w.predScore || 0) * 100).toFixed(1) }}%</span>
+              <span style="margin-left: 8px">{{ formatPct(w.predScore) }}</span>
             </span>
           </div>
 
@@ -83,6 +84,12 @@
 </template>
 
 <script setup>
+function formatPct(value) {
+  const n = Number(value)
+  if (!Number.isFinite(n)) return '-'
+  return (n * 100).toFixed(2) + '%'
+}
+
 import { WarningFilled, UserFilled } from '@element-plus/icons-vue'
 
 defineProps({
@@ -117,7 +124,7 @@ function formatCategory(cat) {
   align-items: center;
   gap: 12px;
   padding: 60px 0;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 .hazard-grid {
@@ -165,7 +172,7 @@ function formatCategory(cat) {
 
 .field-label {
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 .field-value {
@@ -192,7 +199,7 @@ function formatCategory(cat) {
 
 .ppe-title {
   font-size: 11px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
   margin-bottom: 4px;
 }
 

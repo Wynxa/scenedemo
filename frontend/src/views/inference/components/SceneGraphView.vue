@@ -5,13 +5,23 @@
       <p>运行流水线后在此查看场景图</p>
     </div>
     <div v-else class="graph-layout">
+      <div class="graph-toolbar">
+        <el-button size="small" @click="resetView">
+          <el-icon><FullScreen /></el-icon>重置视图
+        </el-button>
+        <span class="graph-hint">拖拽平移 · 滚轮缩放</span>
+      </div>
       <svg
         ref="svgRef"
         class="graph-canvas"
-        :viewBox="`0 0 ${svgW} ${svgH}`"
+        :class="{ panning: isPanning }"
+        :viewBox="`${viewBoxX} ${viewBoxY} ${svgW / zoom} ${svgH / zoom}`"
         @mousemove="onMouseMove"
-        @mouseleave="hoveredNode = null"
+        @mouseleave="onMouseLeave"
+        @mousedown.prevent="onPanStart"
+        @wheel.prevent="onWheel"
       >
+        <g :transform="`translate(${panX}, ${panY})`">
         <!-- Relationship edges -->
         <line
           v-for="rel in positionedRels"
@@ -30,8 +40,8 @@
           :x="(rel.x1 + rel.x2) / 2"
           :y="(rel.y1 + rel.y2) / 2 - 6"
           text-anchor="middle"
-          font-size="10"
-          fill="#8fb8cf"
+          font-size="11.5"
+          fill="#c2e2f2"
           font-family="'JetBrains Mono', monospace"
         >{{ rel.predicateName }}</text>
 
@@ -68,6 +78,7 @@
             font-weight="600"
           >⚠</text>
         </g>
+      </g>
       </svg>
 
       <!-- Tooltip -->
@@ -99,7 +110,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { PictureFilled } from '@element-plus/icons-vue'
+import { FullScreen, PictureFilled } from '@element-plus/icons-vue'
 
 const props = defineProps({
   objects: { type: Array, default: () => [] },
@@ -117,6 +128,69 @@ const tooltipPos = ref({ x: 0, y: 0 })
 const svgW = ref(800)
 const svgH = ref(500)
 const padding = 60
+
+// Pan & zoom state
+const viewBoxX = ref(0)
+const viewBoxY = ref(0)
+const panX = ref(0)
+const panY = ref(0)
+const zoom = ref(1)
+const isPanning = ref(false)
+let panStart = { x: 0, y: 0, vx: 0, vy: 0 }
+
+function onPanStart(e) {
+  isPanning.value = true
+  panStart = { x: e.clientX, y: e.clientY, vx: panX.value, vy: panY.value }
+  window.addEventListener('mousemove', onPanMove)
+  window.addEventListener('mouseup', onPanEnd)
+}
+
+function onPanMove(e) {
+  if (!isPanning.value) return
+  const rect = svgRef.value?.getBoundingClientRect()
+  if (!rect) return
+  const scale = svgW.value / zoom.value / rect.width
+  panX.value = panStart.vx + (e.clientX - panStart.x) * scale
+  panY.value = panStart.vy + (e.clientY - panStart.y) * scale
+}
+
+function onPanEnd() {
+  isPanning.value = false
+  window.removeEventListener('mousemove', onPanMove)
+  window.removeEventListener('mouseup', onPanEnd)
+}
+
+function onWheel(e) {
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
+  const newZoom = Math.min(5, Math.max(0.5, zoom.value * factor))
+  if (newZoom === zoom.value) return
+  // Zoom toward the cursor position.
+  const rect = svgRef.value?.getBoundingClientRect()
+  if (rect) {
+    const mx = ((e.clientX - rect.left) / rect.width) * svgW.value
+    const my = ((e.clientY - rect.top) / rect.height) * svgH.value
+    const wx = viewBoxX.value + mx / zoom.value
+    const wy = viewBoxY.value + my / zoom.value
+    zoom.value = newZoom
+    viewBoxX.value = wx - mx / newZoom
+    viewBoxY.value = wy - my / newZoom
+  } else {
+    zoom.value = newZoom
+  }
+}
+
+function resetView() {
+  zoom.value = 1
+  viewBoxX.value = 0
+  viewBoxY.value = 0
+  panX.value = 0
+  panY.value = 0
+}
+
+function onMouseLeave() {
+  hoveredNode.value = null
+  onPanEnd()
+}
 
 // Position nodes using force-like layout
 const positionedNodes = computed(() => {
@@ -220,10 +294,25 @@ function onMouseMove(e) {
 .graph-canvas {
   width: 100%;
   height: auto;
-  background: #fafbfc;
+  background: rgba(4, 16, 29, 0.92);
   border: 1px solid var(--tech-border-faint);
   border-radius: 8px;
-  cursor: crosshair;
+  cursor: grab;
+  user-select: none;
+}
+.graph-canvas.panning {
+  cursor: grabbing;
+}
+
+.graph-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.graph-hint {
+  font-size: 12px;
+  color: var(--tech-text-secondary);
 }
 
 .graph-node {
@@ -255,7 +344,7 @@ function onMouseMove(e) {
 }
 
 .tt-meta {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--tech-text-faint);
   font-family: 'JetBrains Mono', monospace;
 }
@@ -273,7 +362,7 @@ function onMouseMove(e) {
 }
 
 .tt-hazard-score {
-  font-size: 11px;
+  font-size: 12px;
   color: #f87171;
   font-family: 'JetBrains Mono', monospace;
 }

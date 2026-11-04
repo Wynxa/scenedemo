@@ -1,0 +1,384 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1768" height="1658" viewBox="0 0 1768 1658">
+<rect width="1768" height="1658" fill="white"/>
+<g data-node="124" transform="matrix(1.0 0.0 0.0 1.0 1.763671875 0.0)">
+<path d="M0.0 0.0 L1767.91992 0.0 L1767.91992 141.72449 L0.0 141.72449 Z" fill="#e9eaee" stroke="none" stroke-width="0.0"/>
+<text x="613.9599609375" y="84.36224365234375" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="36.0" font-weight="700">施工现场不安全行为识别系统架构</text>
+</g>
+<g data-node="87" transform="matrix(1.0 0.0 0.0 1.0 157.0494384765625 229.54885864257812)">
+<rect x="0" y="0" width="1361.922607421875" height="80.99895477294922" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="82" transform="matrix(1.0 0.0 0.0 1.0 157.03573608398438 364.3383483886719)">
+<rect x="0" y="0" width="59.26249694824219" height="741.1987915039062" rx="5.0" fill="#e6e8eb" stroke="none" stroke-width="0.0"/>
+<text x="20.631248474121094" y="309.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">数</text>
+<text x="20.631248474121094" y="332.3493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">据</text>
+<text x="20.631248474121094" y="354.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">与</text>
+<text x="20.631248474121094" y="377.3493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">模</text>
+<text x="20.631248474121094" y="399.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">型</text>
+<text x="20.631248474121094" y="422.3493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">管</text>
+<text x="20.631248474121094" y="444.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">理</text>
+</g>
+<g data-node="86" transform="matrix(1.0 0.0 0.0 1.0 230.53573608398438 364.3383483886719)">
+<rect x="0" y="0" width="59.26249694824219" height="741.1987915039062" rx="5.0" fill="#e6e8eb" stroke="none" stroke-width="0.0"/>
+<text x="20.631248474121094" y="309.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">身</text>
+<text x="20.631248474121094" y="332.3493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">份</text>
+<text x="20.631248474121094" y="354.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">与</text>
+<text x="20.631248474121094" y="377.3493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">访</text>
+<text x="20.631248474121094" y="399.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">问</text>
+<text x="20.631248474121094" y="422.3493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">控</text>
+<text x="20.631248474121094" y="444.8493957519531" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">制</text>
+</g>
+<g data-node="83" transform="matrix(1.0 0.0 0.0 1.0 307.692138671875 364.3384094238281)">
+<rect x="0" y="0" width="1211.26220703125" height="80.99895477294922" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="90" transform="matrix(1.0 0.0 0.0 1.0 304.817138671875 461.6329040527344)">
+<rect x="0" y="0" width="1211.26220703125" height="383.67364501953125" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="88" transform="matrix(1.0 0.0 0.0 1.0 307.7023620605469 859.351318359375)">
+<rect x="0" y="0" width="469.42926025390625" height="246.1860809326172" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="84" transform="matrix(1.0 0.0 0.0 1.0 797.372802734375 859.351318359375)">
+<rect x="0" y="0" width="721.58837890625" height="246.1860809326172" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="79" transform="matrix(1.0 0.0 0.0 1.0 157.0494384765625 1120.4384765625)">
+<rect x="0" y="0" width="1361.922607421875" height="80.99895477294922" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="75" transform="matrix(1.0 0.0 0.0 1.0 157.0494384765625 1216.342041015625)">
+<rect x="0" y="0" width="1361.922607421875" height="80.99895477294922" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="71" transform="matrix(1.0 0.0 0.0 1.0 157.0494384765625 1369.04345703125)">
+<rect x="0" y="0" width="1361.922607421875" height="80.99895477294922" rx="5.0" fill="#f0f0f0" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="89" transform="matrix(1.0 0.0 0.0 1.0 159.9547119140625 1464.9462890625)">
+<rect x="0" y="0" width="1361.922607421875" height="55.99895477294922" rx="5.0" fill="#32cd32" stroke="none" stroke-width="0.0"/>
+<text x="617.9613037109375" y="34.74947738647461" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">软硬件运行环境</text>
+</g>
+<g data-node="85" transform="matrix(1.0 0.0 0.0 1.0 207.73077392578125 243.48593139648438)">
+<rect x="0" y="0" width="182.8685302734375" height="53.12532043457031" rx="2.0" fill="#ff69b4" stroke="none" stroke-width="2.0"/>
+<text x="49.43426513671875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">检测任务管理</text>
+</g>
+<g data-node="81" transform="matrix(1.0 0.0 0.0 1.0 420.62335205078125 243.48593139648438)">
+<rect x="0" y="0" width="182.8685302734375" height="53.12532043457031" rx="2.0" fill="#ff69b4" stroke="none" stroke-width="2.0"/>
+<text x="56.43426513671875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">场景图推理</text>
+</g>
+<g data-node="77" transform="matrix(1.0 0.0 0.0 1.0 637.9202270507812 243.48593139648438)">
+<rect x="0" y="0" width="182.8685302734375" height="53.12532043457031" rx="2.0" fill="#ff69b4" stroke="none" stroke-width="2.0"/>
+<text x="49.43426513671875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">视频链路分析</text>
+</g>
+<g data-node="73" transform="matrix(1.0 0.0 0.0 1.0 855.2171020507812 243.48593139648438)">
+<rect x="0" y="0" width="182.8685302734375" height="53.12532043457031" rx="2.0" fill="#ff69b4" stroke="none" stroke-width="2.0"/>
+<text x="42.43426513671875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规则与模型管理</text>
+</g>
+<g data-node="69" transform="matrix(1.0 0.0 0.0 1.0 1072.513916015625 243.48593139648438)">
+<rect x="0" y="0" width="182.8685302734375" height="53.12532043457031" rx="2.0" fill="#ff69b4" stroke="none" stroke-width="2.0"/>
+<text x="49.43426513671875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">风险评估报告</text>
+</g>
+<g data-node="65" transform="matrix(1.0 0.0 0.0 1.0 500.4234924316406 378.2752380371094)">
+<path d="M0.0 0.0 L165.39326 0.0 L165.39326 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="41.446632385253906" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">资源管理 API</text>
+</g>
+<g data-node="58" transform="matrix(1.0 0.0 0.0 1.0 701.7359619140625 378.2752380371094)">
+<path d="M0.0 0.0 L165.39326 0.0 L165.39326 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="41.446632385253906" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">任务编排 API</text>
+</g>
+<g data-node="54" transform="matrix(1.0 0.0 0.0 1.0 903.0328369140625 378.2752380371094)">
+<path d="M0.0 0.0 L165.39326 0.0 L165.39326 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="41.446632385253906" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">推理调用 API</text>
+</g>
+<g data-node="48" transform="matrix(1.0 0.0 0.0 1.0 1104.3297119140625 378.2752380371094)">
+<path d="M0.0 0.0 L165.39326 0.0 L165.39326 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="41.446632385253906" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规则管理 API</text>
+</g>
+<g data-node="39" transform="matrix(1.0 0.0 0.0 1.0 1305.6422119140625 378.2752380371094)">
+<path d="M0.0 0.0 L165.39326 0.0 L165.39326 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="41.446632385253906" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">报告统计 API</text>
+</g>
+<g data-node="91" transform="matrix(1.0 0.0 0.0 1.0 326.47100830078125 643.736572265625)">
+<rect x="0" y="0" width="1173.7357177734375" height="81.46087646484375" rx="5.0" fill="#ffffff" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="74" transform="matrix(1.0 0.0 0.0 1.0 326.47100830078125 740.184326171875)">
+<rect x="0" y="0" width="1173.7357177734375" height="81.46087646484375" rx="5.0" fill="#ffffff" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="70" transform="matrix(1.0 0.0 0.0 1.0 326.46209716796875 547.288818359375)">
+<rect x="0" y="0" width="576.5660400390625" height="81.46087646484375" rx="5.0" fill="#ffffff" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="64" transform="matrix(1.0 0.0 0.0 1.0 322.62579345703125 937.0261840820312)">
+<path d="M0.0 0.0 L127.17616 0.0 L127.17616 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="35.58808135986328" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">图像上传</text>
+</g>
+<g data-node="59" transform="matrix(1.0 0.0 0.0 1.0 477.40704345703125 937.0261840820312)">
+<path d="M0.0 0.0 L127.17616 0.0 L127.17616 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="35.58808135986328" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">视频采样</text>
+</g>
+<g data-node="52" transform="matrix(1.0 0.0 0.0 1.0 632.2039184570312 937.0261840820312)">
+<path d="M0.0 0.0 L127.17616 0.0 L127.17616 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="35.58808135986328" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">文档解析</text>
+</g>
+<g data-node="46" transform="matrix(1.0 0.0 0.0 1.0 322.62579345703125 1018.9902954101562)">
+<path d="M0.0 0.0 L127.17616 0.0 L127.17616 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="28.58808135986328" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">数据集管理</text>
+</g>
+<g data-node="42" transform="matrix(1.0 0.0 0.0 1.0 477.40704345703125 1018.9902954101562)">
+<path d="M0.0 0.0 L127.17616 0.0 L127.17616 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="35.58808135986328" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">资产入库</text>
+</g>
+<g data-node="37" transform="matrix(1.0 0.0 0.0 1.0 632.2039184570312 1018.9902954101562)">
+<path d="M0.0 0.0 L127.17616 0.0 L127.17616 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="35.58808135986328" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">格式校验</text>
+</g>
+<g data-node="32" transform="matrix(1.0 0.0 0.0 1.0 837.8920288085938 937.0261840820312)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="25.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">分层目标检测</text>
+</g>
+<g data-node="27" transform="matrix(1.0 0.0 0.0 1.0 1007.7523803710938 937.0261840820312)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="32.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">场景图生成</text>
+</g>
+<g data-node="22" transform="matrix(1.0 0.0 0.0 1.0 1177.59619140625 937.0261840820312)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="25.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">风险语义推理</text>
+</g>
+<g data-node="17" transform="matrix(1.0 0.0 0.0 1.0 837.8920288085938 1018.9902954101562)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="39.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规则编译</text>
+</g>
+<g data-node="11" transform="matrix(1.0 0.0 0.0 1.0 1007.7523803710938 1018.9907836914062)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="39.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规则校验</text>
+</g>
+<g data-node="6" transform="matrix(1.0 0.0 0.0 1.0 1177.59619140625 1018.9907836914062)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="39.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规则发布</text>
+</g>
+<g data-node="2" transform="matrix(1.0 0.0 0.0 1.0 203.32931518554688 1134.3763427734375)">
+<path d="M0.0 0.0 L180.2066 0.0 L180.2066 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="63.115020751953125" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">PyTorch</text>
+</g>
+<g data-node="15" transform="matrix(1.0 0.0 0.0 1.0 422.6574401855469 1134.3763427734375)">
+<path d="M0.0 0.0 L180.2066 0.0 L180.2066 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="45.865020751953125" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">Transformers</text>
+</g>
+<g data-node="7" transform="matrix(1.0 0.0 0.0 1.0 640.583251953125 1134.3765869140625)">
+<path d="M0.0 0.0 L180.2066 0.0 L180.2066 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="62.103302001953125" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">OpenCV</text>
+</g>
+<g data-node="9" transform="matrix(1.0 0.0 0.0 1.0 861.329345703125 1134.3763427734375)">
+<path d="M0.0 0.0 L180.2066 0.0 L180.2066 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="73.85330200195312" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">Flask</text>
+</g>
+<g data-node="1" transform="matrix(1.0 0.0 0.0 1.0 1080.657470703125 1134.3763427734375)">
+<path d="M0.0 0.0 L180.2066 0.0 L180.2066 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="66.35330200195312" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">MySQL</text>
+</g>
+<g data-node="14" transform="matrix(1.0 0.0 0.0 1.0 1299.985595703125 1134.3763427734375)">
+<path d="M0.0 0.0 L180.2066 0.0 L180.2066 53.12532 L0.0 53.12532 Z" fill="#00ffff" stroke="none" stroke-width="2.0"/>
+<text x="51.107208251953125" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">Vue 3 / Vite</text>
+</g>
+<g data-node="12" transform="matrix(1.0 0.0 0.0 1.0 422.65216064453125 1230.2786865234375)">
+<path d="M0.0 0.0 L354.34216 0.0 L354.34216 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="114.17108154296875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">施工图像 / 现场视频</text>
+</g>
+<g data-node="10" transform="matrix(1.0 0.0 0.0 1.0 1125.855224609375 1230.2786865234375)">
+<path d="M0.0 0.0 L354.34216 0.0 L354.34216 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="79.17108154296875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">安全规范 / 模型权重 / 风险原型</text>
+</g>
+<g data-node="5" transform="matrix(1.0 0.0 0.0 1.0 422.658203125 1384.3900146484375)">
+<rect x="0" y="0" width="227.361328125" height="53.12532043457031" rx="5.0" fill="#32cd32" stroke="none" stroke-width="0.0"/>
+<text x="85.6806640625" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">网络通信</text>
+</g>
+<g data-node="0" transform="matrix(1.0 0.0 0.0 1.0 699.392578125 1382.9844970703125)">
+<rect x="0" y="0" width="227.361328125" height="53.12532043457031" rx="5.0" fill="#32cd32" stroke="none" stroke-width="0.0"/>
+<text x="77.6806640625" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">CPU / GPU</text>
+</g>
+<g data-node="8" transform="matrix(1.0 0.0 0.0 1.0 976.111328125 1382.9844970703125)">
+<rect x="0" y="0" width="227.361328125" height="53.12532043457031" rx="5.0" fill="#32cd32" stroke="none" stroke-width="0.0"/>
+<text x="71.6806640625" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">本地文件系统</text>
+</g>
+<g data-node="3" transform="matrix(1.0 0.0 0.0 1.0 1252.830078125 1382.9844970703125)">
+<rect x="0" y="0" width="227.361328125" height="53.12532043457031" rx="5.0" fill="#32cd32" stroke="none" stroke-width="0.0"/>
+<text x="71.6806640625" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">操作系统环境</text>
+</g>
+<g data-node="4" transform="matrix(1.0 0.0 0.0 1.0 252.8668670654297 1392.375)">
+<path d="M0.0 0.0 L49.19985 0.0 L49.19985 36.0 L0.0 36.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="0" y="24.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24.0" font-weight="700">基础</text>
+</g>
+<g data-node="80" transform="matrix(1.0 0.0 0.0 1.0 255.6168670654297 1239.671142578125)">
+<path d="M0.0 0.0 L49.19985 0.0 L49.19985 36.0 L0.0 36.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="0" y="24.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24.0" font-weight="700">资源</text>
+</g>
+<g data-node="76" transform="matrix(1.0 0.0 0.0 1.0 1289.810791015625 243.48544311523438)">
+<rect x="0" y="0" width="182.8685302734375" height="53.12532043457031" rx="2.0" fill="#ff69b4" stroke="none" stroke-width="2.0"/>
+<text x="49.43426513671875" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">智慧监控大屏</text>
+</g>
+<g data-node="72" transform="matrix(1.0 0.0 0.0 1.0 458.0272521972656 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">任务状态</text>
+</g>
+<g data-node="68" transform="matrix(1.0 0.0 0.0 1.0 569.1990966796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">阶段进度</text>
+</g>
+<g data-node="66" transform="matrix(1.0 0.0 0.0 1.0 921.109619140625 547.288818359375)">
+<rect x="0" y="0" width="579.0834350585938" height="81.46087646484375" rx="5.0" fill="#ffffff" stroke="none" stroke-width="0.0"/>
+</g>
+<g data-node="61" transform="matrix(1.0 0.0 0.0 1.0 680.3553466796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">异常记录</text>
+</g>
+<g data-node="57" transform="matrix(1.0 0.0 0.0 1.0 791.5115966796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">父子任务</text>
+</g>
+<g data-node="55" transform="matrix(1.0 0.0 0.0 1.0 1056.7615966796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">目标标注</text>
+</g>
+<g data-node="50" transform="matrix(1.0 0.0 0.0 1.0 1167.9178466796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">关系展示</text>
+</g>
+<g data-node="47" transform="matrix(1.0 0.0 0.0 1.0 1279.0819091796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">风险统计</text>
+</g>
+<g data-node="43" transform="matrix(1.0 0.0 0.0 1.0 1390.2459716796875 561.4563598632812)">
+<path d="M0.0 0.0 L92.43575 0.0 L92.43575 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="18.217876434326172" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">报告数据</text>
+</g>
+<g data-node="38" transform="matrix(1.0 0.0 0.0 1.0 458.0266418457031 657.9046020507812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">检测对象</text>
+</g>
+<g data-node="33" transform="matrix(1.0 0.0 0.0 1.0 608.698486328125 657.9046020507812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="25.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">目标边界框</text>
+</g>
+<g data-node="30" transform="matrix(1.0 0.0 0.0 1.0 759.370361328125 657.9046020507812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="25.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">关系三元组</text>
+</g>
+<g data-node="26" transform="matrix(1.0 0.0 0.0 1.0 910.042236328125 657.9046020507812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="25.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">场景图结构</text>
+</g>
+<g data-node="78" transform="matrix(1.0 0.0 0.0 1.0 1060.714111328125 657.9046020507812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="25.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">工人级风险</text>
+</g>
+<g data-node="67" transform="matrix(1.0 0.0 0.0 1.0 1211.385986328125 657.9041137695312)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="25.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">图像级汇总</text>
+</g>
+<g data-node="63" transform="matrix(1.0 0.0 0.0 1.0 1362.057861328125 657.9041137695312)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#ffda00" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">任务阶段</text>
+</g>
+<g data-node="60" transform="matrix(1.0 0.0 0.0 1.0 458.0266418457031 754.3518676757812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">图像资产</text>
+</g>
+<g data-node="53" transform="matrix(1.0 0.0 0.0 1.0 608.698486328125 754.3518676757812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">视频与帧</text>
+</g>
+<g data-node="49" transform="matrix(1.0 0.0 0.0 1.0 759.370361328125 754.3518676757812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规范条文</text>
+</g>
+<g data-node="44" transform="matrix(1.0 0.0 0.0 1.0 910.042236328125 754.3518676757812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">模型权重</text>
+</g>
+<g data-node="40" transform="matrix(1.0 0.0 0.0 1.0 1060.714111328125 754.3518676757812)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">风险原型</text>
+</g>
+<g data-node="35" transform="matrix(1.0 0.0 0.0 1.0 1211.385986328125 754.3516235351562)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="32.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">视觉词表</text>
+</g>
+<g data-node="29" transform="matrix(1.0 0.0 0.0 1.0 1362.057861328125 754.3516235351562)">
+<path d="M0.0 0.0 L120.62446 0.0 L120.62446 53.12532 L0.0 53.12532 Z" fill="#32cd32" stroke="none" stroke-width="2.0"/>
+<text x="25.31222915649414" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">上下文规则</text>
+</g>
+<g data-node="24" transform="matrix(1.0 0.0 0.0 1.0 329.2220764160156 391.337890625)">
+<path d="M0.0 0.0 L150.37225 0.0 L150.37225 27.0 L0.0 27.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="0" y="18.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">后端服务体系</text>
+</g>
+<g data-node="18" transform="matrix(1.0 0.0 0.0 1.0 867.5858154296875 483.35302734375)">
+<path d="M0.0 0.0 L100.66241 0.0 L100.66241 27.0 L0.0 27.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="0" y="18.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">数据与结果</text>
+</g>
+<g data-node="23" transform="matrix(1.0 0.0 0.0 1.0 343.0671691894531 559.83544921875)">
+<path d="M0.0 0.0 L98.07466 0.0 L98.07466 54.0 L0.0 54.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="31.037330627441406" y="22.5" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">任务</text>
+<text x="31.037330627441406" y="45.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">管理</text>
+</g>
+<g data-node="19" transform="matrix(1.0 0.0 0.0 1.0 936.0399780273438 561.45654296875)">
+<path d="M0.0 0.0 L112.81651 0.0 L112.81651 54.0 L0.0 54.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="38.40825653076172" y="22.5" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">结果</text>
+<text x="38.40825653076172" y="45.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">应用</text>
+</g>
+<g data-node="13" transform="matrix(1.0 0.0 0.0 1.0 345.0356140136719 657.904296875)">
+<path d="M0.0 0.0 L94.13775 0.0 L94.13775 54.0 L0.0 54.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="29.06887435913086" y="22.5" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">分析</text>
+<text x="29.06887435913086" y="45.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">结果</text>
+</g>
+<g data-node="62" transform="matrix(1.0 0.0 0.0 1.0 345.0356140136719 754.351806640625)">
+<path d="M0.0 0.0 L94.13775 0.0 L94.13775 54.0 L0.0 54.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="29.06887435913086" y="22.5" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">基础</text>
+<text x="29.06887435913086" y="45.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">数据</text>
+</g>
+<g data-node="56" transform="matrix(1.0 0.0 0.0 1.0 500.1326599121094 878.32177734375)">
+<path d="M0.0 0.0 L100.66241 0.0 L100.66241 27.0 L0.0 27.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="0" y="18.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">数据接入</text>
+</g>
+<g data-node="51" transform="matrix(1.0 0.0 0.0 1.0 1111.8358154296875 878.32177734375)">
+<path d="M0.0 0.0 L100.66241 0.0 L100.66241 27.0 L0.0 27.0 Z" fill="none" stroke="none" stroke-width="1.0"/>
+<text x="0" y="18.0" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">算法与规则</text>
+</g>
+<g data-node="45" transform="matrix(1.0 0.0 0.0 1.0 1347.45556640625 937.0264282226562)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="25.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">规范要素抽取</text>
+</g>
+<g data-node="41" transform="matrix(1.0 0.0 0.0 1.0 1347.45556640625 1018.9902954101562)">
+<path d="M0.0 0.0 L135.23738 0.0 L135.23738 53.12532 L0.0 53.12532 Z" fill="#ff5e0e" stroke="none" stroke-width="2.0"/>
+<text x="39.618690490722656" y="31.812660217285156" fill="#191919" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="14.0" font-weight="400">版本回滚</text>
+</g>
+<g data-node="36" transform="matrix(0.0 -1.0 1.0 0.0 439.17779541015625 1369.04541015625)">
+<path d="M0.0 20.20794 L20.20794 0.0 L20.20794 10.92321 L53.29447 10.92321 L53.29447 0.0 L73.50241 20.20794 L53.29447 40.41589 L53.29447 29.49267 L20.20794 29.49267 L20.20794 40.41589 Z" fill="#ff5e0e" stroke="#ff5e0e" stroke-width="2.0"/>
+</g>
+<g data-node="28" transform="matrix(0.0 -1.0 1.0 0.0 832.8027954101562 1369.0458984375)">
+<path d="M0.0 20.20794 L20.20794 0.0 L20.20794 10.92321 L53.29447 10.92321 L53.29447 0.0 L73.50241 20.20794 L53.29447 40.41589 L53.29447 29.49267 L20.20794 29.49267 L20.20794 40.41589 Z" fill="#ff5e0e" stroke="#ff5e0e" stroke-width="2.0"/>
+</g>
+<g data-node="217" transform="matrix(0.0 -1.0 1.0 0.0 1226.245849609375 1369.0458984375)">
+<path d="M0.0 20.20794 L20.20794 0.0 L20.20794 10.92321 L53.29447 10.92321 L53.29447 0.0 L73.50241 20.20794 L53.29447 40.41589 L53.29447 29.49267 L20.20794 29.49267 L20.20794 40.41589 Z" fill="#ff5e0e" stroke="#ff5e0e" stroke-width="2.0"/>
+</g>
+<g data-node="20" transform="matrix(0.0 -1.0 1.0 0.0 436.6726989746094 359.9068908691406)">
+<path d="M0.0 12.2504 L22.46548 12.2504 L22.46548 0.0 L44.93095 22.66324 L22.46548 45.32648 L22.46548 33.07608 L0.0 33.07608 Z" fill="#ff5e0e" stroke="#ff5e0e" stroke-width="2.0"/>
+</g>
+<g data-node="34" transform="matrix(0.0 -1.0 1.0 0.0 822.2039794921875 359.9068908691406)">
+<path d="M0.0 12.2504 L22.46548 12.2504 L22.46548 0.0 L44.93095 22.66324 L22.46548 45.32648 L22.46548 33.07608 L0.0 33.07608 Z" fill="#ff5e0e" stroke="#ff5e0e" stroke-width="2.0"/>
+</g>
+<g data-node="31" transform="matrix(0.0 -1.0 1.0 0.0 1226.3748779296875 359.9068908691406)">
+<path d="M0.0 12.2504 L22.46548 12.2504 L22.46548 0.0 L44.93095 22.66324 L22.46548 45.32648 L22.46548 33.07608 L0.0 33.07608 Z" fill="#ff5e0e" stroke="#ff5e0e" stroke-width="2.0"/>
+</g>
+<g data-node="25" transform="matrix(1.0 0.0 0.0 1.0 1529.8487548828125 229.5486297607422)">
+<path d="M0.0 0.0 C6.62742 0.0 12.0 5.37258 12.0 12.0 L12.0 28.49946 C12.0 35.12688 17.37258 40.49947 24.0 40.49947 C17.37258 40.49947 12.0 45.87205 12.0 52.49947 L12.0 68.99893 C12.0 75.62635 6.62742 80.99893 0.0 80.99893" fill="none" stroke="#ff69b4" stroke-width="2.0"/>
+<text x="43.25578308105469" y="35.99946594238281" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">应</text>
+<text x="43.25578308105469" y="58.49946594238281" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">用</text>
+</g>
+<g data-node="21" transform="matrix(1.0 0.0 0.0 1.0 1529.8486328125 363.30975341796875)">
+<path d="M0.0 0.0 C6.62742 0.0 12.0 5.37258 12.0 12.0 L12.0 358.44708 C12.0 365.07449 17.37258 370.44708 24.0 370.44708 C17.37258 370.44708 12.0 375.81967 12.0 382.44711 L12.0 728.89417 C12.0 735.52161 6.62742 740.89417 0.0 740.89417" fill="none" stroke="#ff5e0e" stroke-width="2.0"/>
+<text x="43.25581359863281" y="343.44708251953125" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">业</text>
+<text x="43.25581359863281" y="365.94708251953125" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">务</text>
+<text x="43.25581359863281" y="388.44708251953125" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">处</text>
+<text x="43.25581359863281" y="410.94708251953125" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">理</text>
+</g>
+<g data-node="16" transform="matrix(1.0 0.0 0.0 1.0 1529.8486328125 1120.4398193359375)">
+<path d="M0.0 0.0 C6.62742 0.0 12.0 5.37258 12.0 12.0 L12.0 188.2531 C12.0 194.88051 17.37258 200.2531 24.0 200.2531 C17.37258 200.2531 12.0 205.62569 12.0 212.25308 L12.0 388.5062 C12.0 395.13361 6.62742 400.5062 0.0 400.5062" fill="none" stroke="#32cd32" stroke-width="2.0"/>
+<text x="43.25581359863281" y="173.2530975341797" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">基</text>
+<text x="43.25581359863281" y="195.7530975341797" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">础</text>
+<text x="43.25581359863281" y="218.2530975341797" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">支</text>
+<text x="43.25581359863281" y="240.7530975341797" fill="#19191a" font-family="Source Han Sans CN, Noto Sans SC, Microsoft YaHei, sans-serif" font-size="18.0" font-weight="700">撑</text>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "native_roundtrip": "PASS",
+  "unique_node_ids": "PASS",
+  "node_references": "PASS",
+  "english_font": "Times New Roman",
+  "english_text_nodes_checked": 95,
+  "text_bounds": "PASS (generation assertions)",
+  "svg_parse": "PASS",
+  "png_integrity": "PASS",
+  "preview_aspect_ratio": "PASS"
+}

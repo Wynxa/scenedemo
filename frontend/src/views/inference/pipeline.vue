@@ -127,7 +127,7 @@
             </el-table-column>
             <el-table-column prop="score" label="置信度" width="100">
               <template #default="{ row }">
-                {{ (row.score * 100).toFixed(1) }}%
+                {{ (row.score * 100).toFixed(2) }}%
               </template>
             </el-table-column>
           </el-table>
@@ -307,12 +307,40 @@ function objectTagType(label) {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-height: 100%;
+}
+.pipeline-page :deep(.results-card) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pipeline-page :deep(.results-card .el-card__body),
+.pipeline-page :deep(.results-card .el-tabs) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pipeline-page :deep(.results-card .el-tabs__content),
+.pipeline-page :deep(.results-card .el-tab-pane) {
+  flex: 1;
+  min-height: 0;
 }
 
 .pipeline-top {
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
   gap: 16px;
+  align-items: stretch;
+}
+.pipeline-top :deep(.el-card) {
+  display: flex;
+  flex-direction: column;
+}
+.pipeline-top :deep(.el-card__body) {
+  flex: 1;
+  min-height: 0;
 }
 
 .card-title {
@@ -375,7 +403,7 @@ function objectTagType(label) {
 .image-dims {
   font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 /* Pipeline Stages */
@@ -462,7 +490,7 @@ function objectTagType(label) {
 
 .stage-desc {
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
   margin-bottom: 6px;
 }
 
@@ -508,7 +536,7 @@ function objectTagType(label) {
 
 .stat-label {
   font-size: 12px;
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
 }
 
 .results-card {

@@ -1,0 +1,89 @@
+{
+  "requirements": [
+    {
+      "id": "R1",
+      "requirement": "施工安全规范文档解析",
+      "application": "规范文档解析",
+      "application_node": 85,
+      "processing_nodes": [
+        52
+      ]
+    },
+    {
+      "id": "R2",
+      "requirement": "施工安全规则要素抽取",
+      "application": "规则要素抽取",
+      "application_node": 81,
+      "processing_nodes": [
+        45
+      ]
+    },
+    {
+      "id": "R3",
+      "requirement": "施工安全规则组织与管理",
+      "application": "规则组织与管理",
+      "application_node": 77,
+      "processing_nodes": [
+        17,
+        11,
+        6,
+        41
+      ]
+    },
+    {
+      "id": "R4",
+      "requirement": "施工现场目标检测与场景图生成",
+      "application": "目标检测与场景图",
+      "application_node": 73,
+      "processing_nodes": [
+        32,
+        27
+      ]
+    },
+    {
+      "id": "R5",
+      "requirement": "高危行为推理与预警",
+      "application": "高危推理与预警",
+      "application_node": 69,
+      "processing_nodes": [
+        22,
+        47
+      ]
+    },
+    {
+      "id": "R6",
+      "requirement": "推理结果可视化与证据追溯",
+      "application": "可视化与证据追溯",
+      "application_node": 76,
+      "processing_nodes": [
+        55,
+        50,
+        43
+      ]
+    }
+  ],
+  "changed_labels": {
+    "85": "规范文档解析",
+    "81": "规则要素抽取",
+    "77": "规则组织与管理",
+    "73": "目标检测与场景图",
+    "69": "高危推理与预警",
+    "76": "可视化与证据追溯",
+    "18": "数据与证据",
+    "19": "展示\n追溯",
+    "55": "目标可视化",
+    "50": "场景图展示",
+    "47": "风险预警",
+    "43": "证据追溯",
+    "63": "推理记录",
+    "52": "规范文档解析",
+    "45": "规则要素抽取",
+    "22": "高危行为推理",
+    "17": "规则组织编译",
+    "39": "结果与报告 API"
+  },
+  "geometry_palette_font_and_arrows_unchanged": true,
+  "source_unchanged": true,
+  "native_roundtrip": "PASS",
+  "scope": "需求对齐的功能架构；完整规则版本与条文追溯仍待完善，非全功能实现声明"
+}

@@ -204,13 +204,13 @@ function renderRiskChart() {
     grid: { left: 8, right: 30, top: 6, bottom: 0, containLabel: true },
     xAxis: {
       type: 'value',
-      axisLabel: { color: '#5d84a0', fontSize: 10 },
+      axisLabel: { color: '#a9cfe3', fontSize: 12 },
       splitLine: { lineStyle: { color: 'rgba(40,190,255,0.1)' } },
     },
     yAxis: {
       type: 'category',
       data: data.map(d => d.name).reverse(),
-      axisLabel: { color: '#8fb8cf', fontSize: 11 },
+      axisLabel: { color: '#c2e2f2', fontSize: 12 },
       axisLine: { lineStyle: { color: 'rgba(40,190,255,0.3)' } },
     },
     tooltip: {
@@ -228,7 +228,7 @@ function renderRiskChart() {
           { offset: 1, color: '#49e6ff' },
         ]),
       },
-      label: { show: true, position: 'right', color: '#49e6ff', fontSize: 10, fontFamily: 'Consolas' },
+      label: { show: true, position: 'right', color: '#49e6ff', fontSize: 12, fontFamily: 'Consolas' },
     }],
   }, true)
 }
@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
 
 .metric-row {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 12px;
   flex-shrink: 0;
 }
@@ -331,8 +331,8 @@ onBeforeUnmount(() => {
   white-space: nowrap;
 }
 .ln-sub {
-  font-size: 11px;
-  color: var(--tech-text-faint);
+  font-size: 12px;
+  color: var(--tech-text-secondary);
   font-family: var(--font-mono);
   white-space: nowrap;
 }
@@ -377,8 +377,8 @@ onBeforeUnmount(() => {
   font-size: 12px;
   color: var(--tech-text-secondary);
 }
-.cap-item { display: inline-flex; align-items: center; gap: 6px; }
-.dot { width: 7px; height: 7px; border-radius: 50%; }
+.cap-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tech-text-primary); }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
 .dot-cyan { background: var(--cyan-400); box-shadow: 0 0 5px rgba(25,200,255,0.7); }
 .dot-blue { background: var(--blue-500); box-shadow: 0 0 5px rgba(45,140,255,0.7); }
 .dot-green { background: var(--green-tech); box-shadow: 0 0 5px rgba(33,214,163,0.7); }
@@ -413,7 +413,7 @@ onBeforeUnmount(() => {
   border: 1px solid var(--tech-border-faint);
   border-radius: var(--radius-md);
 }
-.env-label { font-size: 11px; color: var(--tech-text-faint); }
+.env-label { font-size: 12px; color: var(--tech-text-secondary); }
 .env-value { font-size: 15px; font-weight: 600; color: var(--tech-text-primary); }
 
 .env-links {

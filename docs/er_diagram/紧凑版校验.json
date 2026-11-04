@@ -1,0 +1,17 @@
+{
+  "native_roundtrip": "PASS",
+  "node_references": "PASS",
+  "font_sizes": {
+    "22.0": 15,
+    "18.0": 135
+  },
+  "english_font": "Times New Roman",
+  "english_nodes_checked": 113,
+  "svg_png": "PASS",
+  "relationships_unchanged": "PASS",
+  "canvas_pt": [
+    1494,
+    1056
+  ],
+  "canvas_area_reduction": 0.2987
+}

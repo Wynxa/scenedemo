@@ -1,0 +1,24 @@
+{
+  "source_nodes": 85,
+  "retained_diagram_nodes": 80,
+  "new_connectors": 8,
+  "new_text_labels": 2,
+  "rerouted_original_connectors": [
+    37
+  ],
+  "moved_existing_input_arrow": [
+    0
+  ],
+  "original_process_box_positions_unchanged": true,
+  "native_roundtrip": "PASS",
+  "source_unchanged": true,
+  "palette": {
+    "cyan": "#86BDC7",
+    "orange": "#D59A76",
+    "green": "#92B78D",
+    "yellow": "#D7BA6B",
+    "pink": "#D993B5",
+    "base": "#EAF2FA",
+    "line": "#A86945"
+  }
+}

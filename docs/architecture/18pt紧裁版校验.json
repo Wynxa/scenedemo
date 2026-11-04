@@ -1,0 +1,23 @@
+{
+  "source_font_pt": 18,
+  "title_font_pt": 22,
+  "title": "施工现场不安全行为识别系统架构",
+  "title_bar_height": 44.0,
+  "title_to_body_gap": 8.0,
+  "bottom_padding": 4,
+  "left_padding_pt": 8.0,
+  "right_padding_pt": 8.0,
+  "canvas": [
+    1450,
+    1309
+  ],
+  "png_size": [
+    5800,
+    5236
+  ],
+  "native_roundtrip": "PASS",
+  "source_unchanged": true,
+  "module_geometry_and_palette_unchanged": true,
+  "all_text_fits": true,
+  "word_note": "18pt为图源字号；插入Word后随整图缩放，最终纸面字号需以实际插入宽度核对。"
+}

@@ -73,7 +73,7 @@ const displayValue = computed(() => {
   font-weight: 700;
   color: var(--tech-text-primary);
 }
-.mv-unit { font-size: 12px; color: var(--tech-text-faint); }
+.mv-unit { font-size: 12px; color: var(--tech-text-secondary); }
 
 .metric-card.success .mv-num { color: #21d6a3; }
 .metric-card.warning .mv-num { color: #ffb84d; }
@@ -81,7 +81,7 @@ const displayValue = computed(() => {
 
 .metric-label {
   font-size: var(--text-xs);
-  color: var(--tech-text-faint);
+  color: var(--tech-text-secondary);
   margin-top: 4px;
   letter-spacing: 0.5px;
 }

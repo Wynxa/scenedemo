@@ -1,0 +1,18 @@
+{
+  "palette": {
+    "pink": "#D993B5",
+    "cyan": "#86BDC7",
+    "yellow": "#D7BA6B",
+    "green": "#92B78D",
+    "orange": "#D59A76"
+  },
+  "panel": "#EAF2FA",
+  "sidebars": "#DAE7F3",
+  "arrows": "#A86945",
+  "title_gap_reduction_px": 20,
+  "processing_title_gap_reduction_px": 20,
+  "overall_height_reduction_px": 40,
+  "text_and_grouping_unchanged": true,
+  "source_unchanged": true,
+  "native_roundtrip": "PASS"
+}

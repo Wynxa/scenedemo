@@ -1,0 +1,9824 @@
+[
+  {
+    "name": "Node",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "guid",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "name",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "objectType",
+        "type": 101,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "parentID",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "transform",
+        "type": 73,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "width",
+        "type": -5,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "height",
+        "type": -5,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "geometries",
+        "type": 19,
+        "array": 1,
+        "value": 8
+      },
+      {
+        "name": "fillFormat",
+        "type": 16,
+        "array": 1,
+        "value": 9
+      },
+      {
+        "name": "lineFormat",
+        "type": 17,
+        "array": 1,
+        "value": 10
+      },
+      {
+        "name": "phaseType",
+        "type": 94,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "connLineInfo",
+        "type": 20,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "textInfo",
+        "type": 23,
+        "array": 1,
+        "value": 13
+      },
+      {
+        "name": "basicShapeType",
+        "type": 197,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "objSnapConnline",
+        "type": 22,
+        "array": 1,
+        "value": 15
+      },
+      {
+        "name": "mindMapInfo",
+        "type": 28,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "frameInfo",
+        "type": 30,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "layer",
+        "type": -6,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "shadowFormat",
+        "type": 18,
+        "array": 1,
+        "value": 19
+      },
+      {
+        "name": "cornerRadius",
+        "type": -5,
+        "array": 0,
+        "value": 20
+      },
+      {
+        "name": "imageInfo",
+        "type": 32,
+        "array": 0,
+        "value": 21
+      },
+      {
+        "name": "fileInfo",
+        "type": 35,
+        "array": 0,
+        "value": 22
+      },
+      {
+        "name": "textOffset",
+        "type": 71,
+        "array": 1,
+        "value": 23
+      },
+      {
+        "name": "locked",
+        "type": -1,
+        "array": 0,
+        "value": 24
+      },
+      {
+        "name": "formatChangeFlags",
+        "type": -4,
+        "array": 0,
+        "value": 25
+      },
+      {
+        "name": "foldChildren",
+        "type": -1,
+        "array": 0,
+        "value": 26
+      },
+      {
+        "name": "stickyInfo",
+        "type": 33,
+        "array": 0,
+        "value": 27
+      },
+      {
+        "name": "textAngle",
+        "type": -5,
+        "array": 1,
+        "value": 28
+      },
+      {
+        "name": "imageCropInfo",
+        "type": 13,
+        "array": 0,
+        "value": 29
+      },
+      {
+        "name": "iImageInfo",
+        "type": 32,
+        "array": 1,
+        "value": 30
+      },
+      {
+        "name": "imageMatrix",
+        "type": 73,
+        "array": 1,
+        "value": 31
+      },
+      {
+        "name": "tableInfo",
+        "type": 11,
+        "array": 0,
+        "value": 32
+      },
+      {
+        "name": "cellInfo",
+        "type": 12,
+        "array": 0,
+        "value": 33
+      },
+      {
+        "name": "sealInfo",
+        "type": 37,
+        "array": 0,
+        "value": 34
+      },
+      {
+        "name": "docBlocksInfo",
+        "type": 52,
+        "array": 0,
+        "value": 35
+      },
+      {
+        "name": "attach",
+        "type": 53,
+        "array": 0,
+        "value": 36
+      },
+      {
+        "name": "editFileInfo",
+        "type": 21,
+        "array": 0,
+        "value": 37
+      },
+      {
+        "name": "labelInfos",
+        "type": 8,
+        "array": 1,
+        "value": 38
+      },
+      {
+        "name": "attachs",
+        "type": 53,
+        "array": 1,
+        "value": 39
+      },
+      {
+        "name": "emojiShapeInfo",
+        "type": 57,
+        "array": 0,
+        "value": 40
+      },
+      {
+        "name": "containerInfo",
+        "type": 31,
+        "array": 0,
+        "value": 41
+      },
+      {
+        "name": "elementNodeInfo",
+        "type": 58,
+        "array": 0,
+        "value": 42
+      },
+      {
+        "name": "linkNodeInfo",
+        "type": 61,
+        "array": 0,
+        "value": 43
+      },
+      {
+        "name": "privateInfo",
+        "type": 1,
+        "array": 0,
+        "value": 44
+      },
+      {
+        "name": "iFrameCardInfo",
+        "type": 38,
+        "array": 0,
+        "value": 45
+      },
+      {
+        "name": "language",
+        "type": 141,
+        "array": 0,
+        "value": 46
+      },
+      {
+        "name": "embeddedIFrameInfo",
+        "type": 40,
+        "array": 0,
+        "value": 47
+      },
+      {
+        "name": "canvasCardInfo",
+        "type": 41,
+        "array": 0,
+        "value": 48
+      },
+      {
+        "name": "mmsummaryInfo",
+        "type": 29,
+        "array": 0,
+        "value": 49
+      },
+      {
+        "name": "linkInfo",
+        "type": 2,
+        "array": 0,
+        "value": 50
+      },
+      {
+        "name": "cardsetInfo",
+        "type": 146,
+        "array": 0,
+        "value": 51
+      },
+      {
+        "name": "orgShapeInfo",
+        "type": 147,
+        "array": 0,
+        "value": 52
+      },
+      {
+        "name": "svgShapeInfo",
+        "type": 149,
+        "array": 0,
+        "value": 53
+      },
+      {
+        "name": "iFrameInfo",
+        "type": 39,
+        "array": 0,
+        "value": 54
+      },
+      {
+        "name": "imageCollageInfo",
+        "type": 82,
+        "array": 0,
+        "value": 55
+      },
+      {
+        "name": "pencilInfo",
+        "type": 156,
+        "array": 0,
+        "value": 56
+      },
+      {
+        "name": "booleanInfo",
+        "type": 157,
+        "array": 0,
+        "value": 57
+      },
+      {
+        "name": "biDirectionalLinkInfo",
+        "type": 62,
+        "array": 1,
+        "value": 58
+      },
+      {
+        "name": "chartInfo",
+        "type": 153,
+        "array": 0,
+        "value": 59
+      },
+      {
+        "name": "annotationInfo",
+        "type": 173,
+        "array": 0,
+        "value": 60
+      },
+      {
+        "name": "latexInfo",
+        "type": 150,
+        "array": 0,
+        "value": 61
+      },
+      {
+        "name": "apiContainerInfo",
+        "type": 175,
+        "array": 0,
+        "value": 62
+      },
+      {
+        "name": "tapeInfo",
+        "type": 155,
+        "array": 0,
+        "value": 63
+      },
+      {
+        "name": "pptFrameInfo",
+        "type": 83,
+        "array": 0,
+        "value": 64
+      },
+      {
+        "name": "pptItemInfo",
+        "type": 84,
+        "array": 0,
+        "value": 65
+      },
+      {
+        "name": "pptInfo",
+        "type": 86,
+        "array": 0,
+        "value": 66
+      },
+      {
+        "name": "layoutBlocksInfo",
+        "type": 87,
+        "array": 0,
+        "value": 67
+      },
+      {
+        "name": "stickerInfo",
+        "type": 88,
+        "array": 0,
+        "value": 68
+      },
+      {
+        "name": "swimlaneInfo",
+        "type": 34,
+        "array": 0,
+        "value": 69
+      },
+      {
+        "name": "videoInfo",
+        "type": 178,
+        "array": 0,
+        "value": 70
+      },
+      {
+        "name": "timeStampInfo",
+        "type": 176,
+        "array": 0,
+        "value": 71
+      },
+      {
+        "name": "textboxInfo",
+        "type": 177,
+        "array": 0,
+        "value": 72
+      },
+      {
+        "name": "matrixContianerInfo",
+        "type": 67,
+        "array": 0,
+        "value": 73
+      },
+      {
+        "name": "containerTitleInfo",
+        "type": 66,
+        "array": 0,
+        "value": 74
+      },
+      {
+        "name": "jiraCardInfo",
+        "type": 179,
+        "array": 0,
+        "value": 75
+      },
+      {
+        "name": "erShapeInfo",
+        "type": 68,
+        "array": 0,
+        "value": 76
+      },
+      {
+        "name": "wfshapeinfo",
+        "type": 183,
+        "array": 0,
+        "value": 77
+      },
+      {
+        "name": "mulCheckBoxInfo",
+        "type": 69,
+        "array": 0,
+        "value": 78
+      },
+      {
+        "name": "progressBarInfo",
+        "type": 184,
+        "array": 0,
+        "value": 79
+      },
+      {
+        "name": "paperContainerInfo",
+        "type": 185,
+        "array": 0,
+        "value": 80
+      },
+      {
+        "name": "wfSvgShapeInfo",
+        "type": 186,
+        "array": 0,
+        "value": 81
+      },
+      {
+        "name": "jambotComponentInfo",
+        "type": 187,
+        "array": 0,
+        "value": 82
+      },
+      {
+        "name": "calendarInfo",
+        "type": 198,
+        "array": 0,
+        "value": 83
+      },
+      {
+        "name": "aiRobotInfo",
+        "type": 199,
+        "array": 0,
+        "value": 84
+      },
+      {
+        "name": "aiRobotCardInfo",
+        "type": 188,
+        "array": 0,
+        "value": 85
+      },
+      {
+        "name": "flipCardInfo",
+        "type": 189,
+        "array": 0,
+        "value": 86
+      }
+    ]
+  },
+  {
+    "name": "ObjectPrivateInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isShowInCard",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "originSize",
+        "type": 71,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "imagePos",
+        "type": 142,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "showInnerElementFlags",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "aliginTypes",
+        "type": 113,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "isVisible",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "imageOutlineType",
+        "type": -4,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "flipType",
+        "type": 169,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "iconIDs",
+        "type": -4,
+        "array": 1,
+        "value": 9
+      },
+      {
+        "name": "blocksGuid",
+        "type": 70,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "lockType",
+        "type": -4,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "foldType",
+        "type": -4,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "lockUserID",
+        "type": -6,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "foldUserID",
+        "type": -6,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "corners",
+        "type": -5,
+        "array": 1,
+        "value": 15
+      },
+      {
+        "name": "scrollBarInfo",
+        "type": 64,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "history",
+        "type": 10,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "lockAspectRatio",
+        "type": -1,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "isShowBorder",
+        "type": -1,
+        "array": 0,
+        "value": 19
+      },
+      {
+        "name": "isCreateInPrivateMode",
+        "type": -1,
+        "array": 0,
+        "value": 20
+      },
+      {
+        "name": "hyperLinkUrl",
+        "type": -6,
+        "array": 0,
+        "value": 21
+      },
+      {
+        "name": "aiTemplateGeneratorInfo",
+        "type": 5,
+        "array": 0,
+        "value": 22
+      },
+      {
+        "name": "isItemShow",
+        "type": -1,
+        "array": 0,
+        "value": 23
+      },
+      {
+        "name": "formatType",
+        "type": -4,
+        "array": 0,
+        "value": 24
+      },
+      {
+        "name": "texture",
+        "type": -4,
+        "array": 0,
+        "value": 25
+      },
+      {
+        "name": "emojiUnicodes",
+        "type": -6,
+        "array": 1,
+        "value": 26
+      },
+      {
+        "name": "relatedCellId",
+        "type": 70,
+        "array": 0,
+        "value": 27
+      },
+      {
+        "name": "lockArea",
+        "type": -4,
+        "array": 0,
+        "value": 28
+      },
+      {
+        "name": "elementNodeGroupInfo",
+        "type": 59,
+        "array": 0,
+        "value": 29
+      }
+    ]
+  },
+  {
+    "name": "ObjectLinkInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "adsorbElementInfo",
+        "type": 81,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "bindInfo",
+        "type": 174,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "bindVerticalFork",
+        "type": 70,
+        "array": 1,
+        "value": 3
+      },
+      {
+        "name": "bindLifeLine",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "elementNodeGroupLinkInfo",
+        "type": 60,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Msg",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "nodes",
+        "type": 0,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "docSessionID",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "ackID",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "userInfos",
+        "type": 44,
+        "array": 1,
+        "value": 4
+      },
+      {
+        "name": "msgType",
+        "type": 93,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "templateFViewPort",
+        "type": 72,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "kiwiVersion",
+        "type": -3,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "labels",
+        "type": 78,
+        "array": 1,
+        "value": 8
+      },
+      {
+        "name": "docConfig",
+        "type": 4,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "payLimitInfo",
+        "type": 154,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "reactions",
+        "type": 77,
+        "array": 1,
+        "value": 11
+      },
+      {
+        "name": "updateTime",
+        "type": 9,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "occupiedShape",
+        "type": 46,
+        "array": 1,
+        "value": 13
+      }
+    ]
+  },
+  {
+    "name": "DocConfig",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "newUserViewport",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "type",
+        "type": 7,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "newViewPort",
+        "type": 72,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "privateMode",
+        "type": 6,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "AiTemplateGeneratorInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "headerType",
+        "type": 128,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "id",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "parentId",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "parentRelateId",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "index",
+        "type": -6,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "PrivateMode",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "activate",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "anonymousMode",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "allowAnyoneTurnOff",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "activatorUserId",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "DocConfigType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "DCT_ElementNode",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "DCT_Page",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "LabelInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "textContent",
+        "type": -2,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "backgroundColor",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "labelType",
+        "type": 133,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "groupId",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "contentIds",
+        "type": 70,
+        "array": 1,
+        "value": 5
+      },
+      {
+        "name": "display",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "isExpandText",
+        "type": -1,
+        "array": 0,
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "RecordInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "userName",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "userID",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "time",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "uTime",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "History",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "create",
+        "type": 9,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "change",
+        "type": 9,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "TableInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "row",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "col",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isTextAdjustByHeight",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "borderType",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "fillMode",
+        "type": -4,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "fillBaseColor",
+        "type": -4,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "CellInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "pos",
+        "type": 71,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "rowLen",
+        "type": -3,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "colLen",
+        "type": -3,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "beMergedToObj",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "ImageCropInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "cropGeometries",
+        "type": 19,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "offsetX",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "offsetY",
+        "type": -5,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "cropType",
+        "type": 167,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "rotation",
+        "type": -5,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "ColorStop",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "position",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "FillType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "FT_Solid",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "FT_Linear",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "FT_Radial",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "FT_Sweep",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "FillFormat",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "alpha",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "transparent",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "fillType",
+        "type": 15,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "colorStops",
+        "type": 14,
+        "array": 1,
+        "value": 5
+      },
+      {
+        "name": "startRate",
+        "type": 71,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "endRate",
+        "type": 71,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "matrix",
+        "type": 73,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "angle",
+        "type": -5,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "direction",
+        "type": -4,
+        "array": 0,
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "LineFormat",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "alpha",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "lineWidth",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "dashID",
+        "type": 112,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "lineArrowStart",
+        "type": 111,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "lineArrowEnd",
+        "type": 111,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "transparent",
+        "type": -1,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "dashArray",
+        "type": -5,
+        "array": 1,
+        "value": 8
+      },
+      {
+        "name": "linecap",
+        "type": 124,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "linejoin",
+        "type": 125,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "fLineWidth",
+        "type": -5,
+        "array": 0,
+        "value": 11
+      }
+    ]
+  },
+  {
+    "name": "ShadowFormat",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "mode",
+        "type": 115,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "scale",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "angle",
+        "type": -5,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "blur",
+        "type": -5,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "alpha",
+        "type": -4,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "offset",
+        "type": 71,
+        "array": 0,
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "Geometry",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isFill",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isLine",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isClosed",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "blob",
+        "type": -2,
+        "array": 1,
+        "value": 4
+      },
+      {
+        "name": "eFillType",
+        "type": 143,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "eLineType",
+        "type": 143,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "ConnectLineInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "connLineType",
+        "type": 103,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isfree",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "connlineSnapObj",
+        "type": 70,
+        "array": 1,
+        "value": 3
+      },
+      {
+        "name": "textAngleType",
+        "type": 99,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "textBoxType",
+        "type": 100,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "isShowJumpLine",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "arrowThicknessFactor",
+        "type": -5,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "isBlongToVerticalFork",
+        "type": -1,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "EditFileInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "rate",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "verTag",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ObjSnapConnline",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "guid",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "connectPointType",
+        "type": 110,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "snapToObjType",
+        "type": 109,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "rate",
+        "type": 71,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "TextInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "content",
+        "type": -2,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "styles",
+        "type": 42,
+        "array": 1,
+        "value": 2
+      },
+      {
+        "name": "aliginTypes",
+        "type": 113,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "vAlignTypes",
+        "type": 122,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "fontName",
+        "type": 26,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "hintFlag",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "paragraphStyles",
+        "type": 43,
+        "array": 1,
+        "value": 7
+      },
+      {
+        "name": "initType",
+        "type": 130,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "textHyperlinks",
+        "type": 55,
+        "array": 1,
+        "value": 9
+      },
+      {
+        "name": "codeLanguage",
+        "type": -6,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "placeholders",
+        "type": 24,
+        "array": 1,
+        "value": 11
+      },
+      {
+        "name": "textRemindInfo",
+        "type": 56,
+        "array": 1,
+        "value": 12
+      },
+      {
+        "name": "isAdaptFontSize",
+        "type": -1,
+        "array": 0,
+        "value": 13
+      }
+    ]
+  },
+  {
+    "name": "Placeholder",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "range",
+        "type": 75,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "style",
+        "type": 25,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "PlaceholderStyle",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "height",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "width",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "alignment",
+        "type": -3,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "baseline",
+        "type": -3,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "baselineOffset",
+        "type": -5,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "FontName",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "family",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "MMBranchInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "branchFormatChangeFlags",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "toSuperLineFormat",
+        "type": 17,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "MindMapInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "subID",
+        "type": 70,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "leftSubStartIndex",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "mmLayoutType",
+        "type": 104,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "mmConnLineType",
+        "type": 108,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "themeType",
+        "type": 118,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "compactType",
+        "type": 119,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "branchInfo",
+        "type": 27,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "listType",
+        "type": -4,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "listLevel",
+        "type": -4,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "selfListType",
+        "type": -4,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "listStr",
+        "type": -6,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "subLayoutType",
+        "type": 105,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "borderType",
+        "type": 106,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "branchLineType",
+        "type": 107,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "alignSiblingTopics",
+        "type": -1,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "originWidthBeforAlign",
+        "type": -5,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "multiImageLayoutType",
+        "type": -4,
+        "array": 0,
+        "value": 17
+      }
+    ]
+  },
+  {
+    "name": "MMSummaryInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "parentID",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "startIndex",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "size",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "childID",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "summaryType",
+        "type": 120,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "boundaryType",
+        "type": 121,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "FrameInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "frameLayout",
+        "type": 114,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "frameType",
+        "type": 116,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "presentIndex",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "isShowDevice",
+        "type": -1,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "isDisplayOutFrame",
+        "type": -1,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "protoFrameType",
+        "type": -4,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "hasLayerAttribute",
+        "type": -1,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "pptFormat",
+        "type": 91,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "pptFooter",
+        "type": 92,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "coordinateColor",
+        "type": -4,
+        "array": 0,
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "ContainerInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "flexDirection",
+        "type": 138,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "justifyContent",
+        "type": 139,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "alignItems",
+        "type": 140,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "paddingLeft",
+        "type": -5,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "paddingTop",
+        "type": -5,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "paddingRight",
+        "type": -5,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "paddingBottom",
+        "type": -5,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "mainAxisGap",
+        "type": -5,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "ImageInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "mimeType",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "hash",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "name",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "StickyInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "signName",
+        "type": 23,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "hideSign",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "signUserID",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "stickyType",
+        "type": 102,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "isActivatedStickyUser",
+        "type": -1,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "userImageID",
+        "type": -4,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "time",
+        "type": -4,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "userImageName",
+        "type": -6,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "userImageColor",
+        "type": -4,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "formatType",
+        "type": -4,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "texture",
+        "type": -4,
+        "array": 0,
+        "value": 11
+      }
+    ]
+  },
+  {
+    "name": "SwimlaneInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "FileInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "fileInfo",
+        "type": 32,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "hashList",
+        "type": -6,
+        "array": 1,
+        "value": 2
+      },
+      {
+        "name": "startIndex",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "viewMode",
+        "type": 163,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "fileSize",
+        "type": -4,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "isParse",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "isUpload",
+        "type": -1,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "driveInfo",
+        "type": 36,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "itemAnnotationInfo",
+        "type": 182,
+        "array": 1,
+        "value": 9
+      },
+      {
+        "name": "viewAngle",
+        "type": -5,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "curIndex",
+        "type": -4,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "playDuration",
+        "type": -4,
+        "array": 0,
+        "value": 12
+      }
+    ]
+  },
+  {
+    "name": "DriveInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "id",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "name",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "externalLink",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "SealInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": 126,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "userPhotoHash",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "userName",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "userBackgroundColor",
+        "type": 74,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "IFrameCardInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "urlStr",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isIFrameCardExpand",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isShowImage",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "isShowDescribe",
+        "type": -1,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "isValid",
+        "type": -1,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "IFrameInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": 166,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isShowTitle",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "EmbeddedIFrameInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isCanPreview",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "CanvasCardInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "keyCode",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "TextStyle",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "splitPos",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "foreground",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "background",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "bold",
+        "type": -1,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "italic",
+        "type": -1,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "underline",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "throughline",
+        "type": -1,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "fontSize",
+        "type": -4,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "ffontSize",
+        "type": -5,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "hyperlinkIndex",
+        "type": -4,
+        "array": 0,
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "TextParagraphStyle",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "indentation",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "bullet",
+        "type": 123,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "spacing",
+        "type": 51,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "partHeader",
+        "type": 128,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "bulletBeginIndex",
+        "type": -4,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "UserInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "sessionID",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "name",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "color",
+        "type": 74,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "imageURL",
+        "type": -6,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "viewport",
+        "type": 49,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "observing",
+        "type": -4,
+        "array": 1,
+        "value": 6
+      },
+      {
+        "name": "userID",
+        "type": -6,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "presentMode",
+        "type": 98,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "mouse",
+        "type": 50,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "emojiInfo",
+        "type": 54,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "occupiedInfo",
+        "type": 70,
+        "array": 1,
+        "value": 11
+      },
+      {
+        "name": "conferenceInfo",
+        "type": 47,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "pdfInfo",
+        "type": 63,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "platform",
+        "type": -6,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "userType",
+        "type": -4,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "votingOccupied",
+        "type": 70,
+        "array": 1,
+        "value": 16
+      },
+      {
+        "name": "presenting",
+        "type": -4,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "laserLineInfo",
+        "type": 172,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "extendUserInfo",
+        "type": 45,
+        "array": 0,
+        "value": 19
+      }
+    ]
+  },
+  {
+    "name": "ExtendUserInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "filePageId",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "invisible",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "OccupiedShape",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "id",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "userSessionID",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ConferenceInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "state",
+        "type": 137,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "info",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "eAnimateEffectType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "eAET_NoEffect",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "eAET_Linear",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Viewport",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "rect",
+        "type": 72,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "pageGuid",
+        "type": 70,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "applyAnimateEffectType",
+        "type": 48,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "MouseInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "point",
+        "type": 71,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "cursorType",
+        "type": 117,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "disable",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "hideOwnCursor",
+        "type": -1,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "TextSpacing",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "after",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "line",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "DocBlocksInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "itemSequence",
+        "type": 70,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "rowSpacing",
+        "type": 127,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "margin",
+        "type": 127,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "blocksFormat",
+        "type": -3,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "texture",
+        "type": -3,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Attachments",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "mimeType",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "hash",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "name",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "childAttach",
+        "type": 53,
+        "array": 1,
+        "value": 4
+      },
+      {
+        "name": "originSize",
+        "type": 71,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "cropOffset",
+        "type": 71,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "cropScale",
+        "type": 71,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "fileSize",
+        "type": -4,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "ocrContent",
+        "type": -6,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "flipType",
+        "type": 169,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "taskId",
+        "type": -6,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "isBlocked",
+        "type": -1,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "aiIMGInfo",
+        "type": 65,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "latexInfo",
+        "type": 150,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "coverHash",
+        "type": -6,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "iExternMatType",
+        "type": -3,
+        "array": 0,
+        "value": 16
+      }
+    ]
+  },
+  {
+    "name": "EmojiInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": 129,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "hashKey",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "HyperlinkInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "range",
+        "type": 75,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "content",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "type",
+        "type": 131,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "RemindInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "range",
+        "type": 75,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "fileKey",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "type",
+        "type": 132,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "index",
+        "type": -3,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "iconID",
+        "type": -4,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "userID",
+        "type": -6,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "EmojiShapeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "unicode",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "rate",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ElementNodeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "presentIndex",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "ElementNodeGroupInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "orderIndex",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "ElementNodeGroupLinkInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "groupId",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "LinkNodeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "linkNode",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "BiDirectionalLinkInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "linkID",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isBackLink",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "linkType",
+        "type": 170,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "orderIndex",
+        "type": -6,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "relatedOrderIndex",
+        "type": -6,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "fileName",
+        "type": -6,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "PdfInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "pdfId",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "index",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ScrollBarInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isOpen",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "scrollViewSize",
+        "type": 71,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "AiIMGInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "model",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "width",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "height",
+        "type": -5,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "prompt",
+        "type": -6,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "lora",
+        "type": -6,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "loras",
+        "type": -6,
+        "array": 1,
+        "value": 6
+      },
+      {
+        "name": "ratio",
+        "type": -5,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "size",
+        "type": -5,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "seed",
+        "type": -6,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "tag",
+        "type": -6,
+        "array": 0,
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "ContainerTitleInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "pos",
+        "type": 71,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "MatrixContianerInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isRowTitleFlip",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isColTitleFlip",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ERShapeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "erShapeType",
+        "type": 196,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "MulCheckBoxInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "checkBoxType",
+        "type": 134,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "Guid",
+    "kind": 1,
+    "fields": [
+      {
+        "name": "sessionID",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "localID",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Vector",
+    "kind": 1,
+    "fields": [
+      {
+        "name": "x",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "y",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "Rect",
+    "kind": 1,
+    "fields": [
+      {
+        "name": "x",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "y",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "w",
+        "type": -5,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "h",
+        "type": -5,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "Matrix",
+    "kind": 1,
+    "fields": [
+      {
+        "name": "m00",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "m01",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "m02",
+        "type": -5,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "m10",
+        "type": -5,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "m11",
+        "type": -5,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "m12",
+        "type": -5,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "Color",
+    "kind": 1,
+    "fields": [
+      {
+        "name": "r",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "g",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "b",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "a",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "TextRange",
+    "kind": 1,
+    "fields": [
+      {
+        "name": "startRange",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "endRange",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "HintTextAttribute",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "hintTextType",
+        "type": -3,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "hintText",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isShow",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "Reaction",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "bindID",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "phaseType",
+        "type": 94,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "unicode",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "userIDs",
+        "type": -4,
+        "array": 1,
+        "value": 4
+      },
+      {
+        "name": "position",
+        "type": -6,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "Label",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "id",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "labelType",
+        "type": 97,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "phaseType",
+        "type": 94,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "group",
+        "type": 79,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "content",
+        "type": 80,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "LabelGroup",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "name",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "labelGroupType",
+        "type": 95,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "orderIndex",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "parentId",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "groupLevelType",
+        "type": 96,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "scopeNodeId",
+        "type": 70,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "presetKind",
+        "type": -4,
+        "array": 0,
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "LabelContent",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "content",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "userId",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "startTime",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "endTime",
+        "type": -4,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "groupId",
+        "type": 70,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "orderIndex",
+        "type": -6,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "levelGroupId",
+        "type": 70,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "AdsorbElementInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "adsorbID",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "adsorbedID",
+        "type": 70,
+        "array": 1,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ImageCollageInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "subType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "styleType",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "PPTFrameInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "themeType",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "layoutType",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "isHide",
+        "type": -1,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "isHaveFooter",
+        "type": -1,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "isEditPage",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "PPTItemInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "itemType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "index",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "foregroundIndex",
+        "type": -3,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "fillColorIndex",
+        "type": -3,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "lineColorIndex",
+        "type": -3,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "linkGuid",
+        "type": 70,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "dark",
+        "type": 85,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "isOfficial",
+        "type": -1,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "placeholderType",
+        "type": -4,
+        "array": 0,
+        "value": 9
+      }
+    ]
+  },
+  {
+    "name": "ColorIndex",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "foreground",
+        "type": -3,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "fill",
+        "type": -3,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "line",
+        "type": -3,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "PPTInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "themeType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "masterID",
+        "type": 70,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isMasterTheme",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "oriID",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "LayoutBlocksInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "itemSequence",
+        "type": 70,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "blocksFormat",
+        "type": -3,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "texture",
+        "type": -3,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "relatedSinkCard",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "StickerInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "themeType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "subThemeType",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ColorAttribute",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "alpha",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isTransparent",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "ImageOffset",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "left",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "right",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "top",
+        "type": -5,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "bottom",
+        "type": -5,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "PPTFormat",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "fillType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "solidColor",
+        "type": 89,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "gradientColor",
+        "type": 89,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "direction",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "hatchType",
+        "type": -3,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "imageFillHash",
+        "type": -6,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "imageAlpha",
+        "type": -4,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "imageOffset",
+        "type": 90,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "PPTFooter",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isHaveDataTime",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "fixedTime",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isAutoUpdate",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "timeType",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "isHaveIndex",
+        "type": -1,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "isHaveFooter",
+        "type": -1,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "footerStr",
+        "type": -6,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "isDisplayInTitle",
+        "type": -1,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "MsgType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "NODE_CHANGES",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "USER_CHANGES",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "JOIN_START",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "JOIN_END",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "JOIN_START_SKIP_RELOAD",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "LABEL_CHANGES",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "DOCCONFIG_CHANGES",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "REACTION_CHANGES",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "PhaseType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CREATED",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "REMOVED",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "OVERWRITED",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "LabelGroupType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "LGT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "LGT_Radio",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "LGT_MultiSelect",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "LGT_Personnel",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "LGT_DateTime",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "LGT_TimePeriod",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "LGT_Text",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "GroupLevelType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "GLT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "GLT_Primary",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "GLT_Secondary",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "LabelType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "LT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "LT_LabelGroup",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "LT_LabelContent",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "CanvasPresentMode",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CPM_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CPM_Presentation",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CPM_FullScreenPresent",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "CPM_PresentFollow",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "CPM_PresentFollowNotVerify",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "ConnLineTextAngleType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CTAT_Horizontal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CTAT_tangentAngle",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ConnLineTextBoxType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CTBT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "CTBT_RoundBoxWithColor",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "ObjectType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "NONE",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CANVAS",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "GROUP",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "FRAME",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "TEXT",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "SHAPE",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "MULSELECT",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "GUIDE",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "MMSHAPE",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "MMCONNECTOR",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "IMAGE",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "CONNECTLINE",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "Pencil",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "Sticky",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "FileImage",
+        "type": 0,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "EEditableFile",
+        "type": 0,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "Table",
+        "type": 0,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "TableCell",
+        "type": 0,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "SEAL",
+        "type": 0,
+        "array": 0,
+        "value": 19
+      },
+      {
+        "name": "DocBlocks",
+        "type": 0,
+        "array": 0,
+        "value": 20
+      },
+      {
+        "name": "SvgShape",
+        "type": 0,
+        "array": 0,
+        "value": 21
+      },
+      {
+        "name": "Polygon",
+        "type": 0,
+        "array": 0,
+        "value": 22
+      },
+      {
+        "name": "EmojiShape",
+        "type": 0,
+        "array": 0,
+        "value": 23
+      },
+      {
+        "name": "ElementNode",
+        "type": 0,
+        "array": 0,
+        "value": 24
+      },
+      {
+        "name": "Card",
+        "type": 0,
+        "array": 0,
+        "value": 25
+      },
+      {
+        "name": "CardBlocks",
+        "type": 0,
+        "array": 0,
+        "value": 26
+      },
+      {
+        "name": "IFrameCard",
+        "type": 0,
+        "array": 0,
+        "value": 27
+      },
+      {
+        "name": "SvgShape_Sticker",
+        "type": 0,
+        "array": 0,
+        "value": 28
+      },
+      {
+        "name": "EmbeddedIFrame",
+        "type": 0,
+        "array": 0,
+        "value": 29
+      },
+      {
+        "name": "Swimlane",
+        "type": 0,
+        "array": 0,
+        "value": 30
+      },
+      {
+        "name": "CanvasCard",
+        "type": 0,
+        "array": 0,
+        "value": 31
+      },
+      {
+        "name": "LayoutGroup",
+        "type": 0,
+        "array": 0,
+        "value": 32
+      },
+      {
+        "name": "MMSummary",
+        "type": 0,
+        "array": 0,
+        "value": 33
+      },
+      {
+        "name": "CardSet",
+        "type": 0,
+        "array": 0,
+        "value": 34
+      },
+      {
+        "name": "SvgShape_BasicShape",
+        "type": 0,
+        "array": 0,
+        "value": 35
+      },
+      {
+        "name": "OrgShape",
+        "type": 0,
+        "array": 0,
+        "value": 36
+      },
+      {
+        "name": "IFrame",
+        "type": 0,
+        "array": 0,
+        "value": 37
+      },
+      {
+        "name": "ImageCollage",
+        "type": 0,
+        "array": 0,
+        "value": 38
+      },
+      {
+        "name": "Video",
+        "type": 0,
+        "array": 0,
+        "value": 39
+      },
+      {
+        "name": "Audio",
+        "type": 0,
+        "array": 0,
+        "value": 40
+      },
+      {
+        "name": "BooleanOperation",
+        "type": 0,
+        "array": 0,
+        "value": 41
+      },
+      {
+        "name": "ImageChart",
+        "type": 0,
+        "array": 0,
+        "value": 42
+      },
+      {
+        "name": "Annotation",
+        "type": 0,
+        "array": 0,
+        "value": 43
+      },
+      {
+        "name": "ApiContainer",
+        "type": 0,
+        "array": 0,
+        "value": 44
+      },
+      {
+        "name": "ImageLaTex",
+        "type": 0,
+        "array": 0,
+        "value": 45
+      },
+      {
+        "name": "Tape",
+        "type": 0,
+        "array": 0,
+        "value": 46
+      },
+      {
+        "name": "PPTFrame",
+        "type": 0,
+        "array": 0,
+        "value": 47
+      },
+      {
+        "name": "PPT",
+        "type": 0,
+        "array": 0,
+        "value": 48
+      },
+      {
+        "name": "LayoutBlocks",
+        "type": 0,
+        "array": 0,
+        "value": 49
+      },
+      {
+        "name": "Sticker",
+        "type": 0,
+        "array": 0,
+        "value": 50
+      },
+      {
+        "name": "TimeStamp",
+        "type": 0,
+        "array": 0,
+        "value": 51
+      },
+      {
+        "name": "MatrixContainer",
+        "type": 0,
+        "array": 0,
+        "value": 52
+      },
+      {
+        "name": "ContainerTitle",
+        "type": 0,
+        "array": 0,
+        "value": 53
+      },
+      {
+        "name": "JiraCard",
+        "type": 0,
+        "array": 0,
+        "value": 54
+      },
+      {
+        "name": "ERShape",
+        "type": 0,
+        "array": 0,
+        "value": 55
+      },
+      {
+        "name": "NavigationBar",
+        "type": 0,
+        "array": 0,
+        "value": 56
+      },
+      {
+        "name": "WFShapeContainer",
+        "type": 0,
+        "array": 0,
+        "value": 57
+      },
+      {
+        "name": "WFCheckBox",
+        "type": 0,
+        "array": 0,
+        "value": 58
+      },
+      {
+        "name": "WFSvg",
+        "type": 0,
+        "array": 0,
+        "value": 59
+      },
+      {
+        "name": "WFPaperContainer",
+        "type": 0,
+        "array": 0,
+        "value": 60
+      },
+      {
+        "name": "WFProgressBar",
+        "type": 0,
+        "array": 0,
+        "value": 61
+      },
+      {
+        "name": "Jambot",
+        "type": 0,
+        "array": 0,
+        "value": 62
+      },
+      {
+        "name": "Jambotcomponent",
+        "type": 0,
+        "array": 0,
+        "value": 63
+      },
+      {
+        "name": "Calendar",
+        "type": 0,
+        "array": 0,
+        "value": 64
+      },
+      {
+        "name": "RobotNode",
+        "type": 0,
+        "array": 0,
+        "value": 65
+      },
+      {
+        "name": "CalendarWeekView",
+        "type": 0,
+        "array": 0,
+        "value": 66
+      },
+      {
+        "name": "AiRobotCard",
+        "type": 0,
+        "array": 0,
+        "value": 67
+      },
+      {
+        "name": "FlipCard",
+        "type": 0,
+        "array": 0,
+        "value": 68
+      },
+      {
+        "name": "ElementNodeGroup",
+        "type": 0,
+        "array": 0,
+        "value": 69
+      }
+    ]
+  },
+  {
+    "name": "StickyType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "ST_Square",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "ST_Rectangle",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "ST_InBlocks",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "ST_FormB",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "ST_FormM",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "ST_FormX",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "ST_FormO",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "ST_FormHeart",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "ST_FormFlower",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      }
+    ]
+  },
+  {
+    "name": "ConnLineType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CLT_StraightLine",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CLT_Curve",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CLT_RightAngle",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "CLT_FilletPlotLine",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "CLT_LevelVerticalLine",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "CLT_VariableWidthLine",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "CLT_AssociationLine",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "CLT_Generalizationline",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "CLT_IncludeLine",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "CLT_ExtendLine",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "CLT_SelfCallLine",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "CLT_Excess1Line",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "CLT_AsynMessageLine",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "CLT_AssociationTxtLine",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "CLT_ControlFlowLine",
+        "type": 0,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "CLT_IncludeExtendLine",
+        "type": 0,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "CLT_SelfEmpowerLine",
+        "type": 0,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "CLT_GenRightLine",
+        "type": 0,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "CLT_RealizationLine",
+        "type": 0,
+        "array": 0,
+        "value": 19
+      },
+      {
+        "name": "CLT_AggregationLine",
+        "type": 0,
+        "array": 0,
+        "value": 20
+      },
+      {
+        "name": "CLT_CompositionLine",
+        "type": 0,
+        "array": 0,
+        "value": 21
+      },
+      {
+        "name": "CLT_DependencyLine",
+        "type": 0,
+        "array": 0,
+        "value": 22
+      },
+      {
+        "name": "CLT_LinkLine",
+        "type": 0,
+        "array": 0,
+        "value": 23
+      },
+      {
+        "name": "CLT_ControlFlowRightLine",
+        "type": 0,
+        "array": 0,
+        "value": 24
+      },
+      {
+        "name": "CLT_CurSelfEntrustTool",
+        "type": 0,
+        "array": 0,
+        "value": 25
+      },
+      {
+        "name": "CLT_WFLine",
+        "type": 0,
+        "array": 0,
+        "value": 26
+      },
+      {
+        "name": "CLT_ElectronicInformation",
+        "type": 0,
+        "array": 0,
+        "value": 27
+      },
+      {
+        "name": "CLT_VsmShipmentArrow",
+        "type": 0,
+        "array": 0,
+        "value": 28
+      },
+      {
+        "name": "CLT_VsmPushArrow",
+        "type": 0,
+        "array": 0,
+        "value": 29
+      }
+    ]
+  },
+  {
+    "name": "MMLayoutType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "MMLT_Horizontal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "MMLT_Vertical",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "MMLT_Timeline_Right",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "MMLT_Timeline_Down",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "MMLT_Tree_Down",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "MMSubLayoutType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "Right",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "Left",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "Down",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "Up",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "Timeline_Right_Up",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "Timeline_Right_Down",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "Tree_Down_Right",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "Tree_Down_Left",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "MMBorderType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "Rect",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "RoundRect",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "RoundRect_large",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "Semicircle",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "Underline",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "MMBranchLineType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "Bracket",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "Curve",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "Polyline",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "Polyline_ObtuseAngle",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "Polyline_ObtuseAngle_Round",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "CurlyBrace",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "MMConnLineType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "MMCT_Curve",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "MMCT_Polyline",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "SnapToObjType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "STOT_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "STOT_CenterPt",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "STOT_Outline",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "STOT_Vertex",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "STOT_Inside",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "STOT_WholeShape",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "ConnectPointType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CPT_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CPT_BeginPt",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CPT_Endpt",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "ArrowType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "AT_NONE",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "AT_TriStroke",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "AT_TriFill",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "AT_CirStroke",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "AT_CirFill",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "AT_DiamondStroke",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "AT_DiamondFill",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "AT_RightArrow",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "AT_ConcaveArrow",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "AT_Sword",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "AT_Anti",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "AT_SwordAnti",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "AT_DouSword",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "AT_CirAnti",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "AT_CirSword",
+        "type": 0,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "AT_HorizontalBar",
+        "type": 0,
+        "array": 0,
+        "value": 16
+      }
+    ]
+  },
+  {
+    "name": "DashType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "DT_Line",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "DT_DotLine",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "DT_SegLine",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "DT_UserDefine",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "DT_DotDashLine",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "DT_DoubleDotDashLine",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "AliginType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "eTA_Left",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "eTA_Right",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "eTA_Center",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "eTA_Justify",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "eTA_Distributed",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "FrameLayout",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "FL_FreeLayout",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "FL_GridLayout",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ShadowMode",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "eSM_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "eSM_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "eSM_Outer",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "eSM_Inner",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "eSM_Solid",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "FrameType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "FFT_custom",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "FFT_A4",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "FFT_ratio_16_9",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "FFT_ratio_4_3",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "FFT_ratio_1_1",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "FFT_Phone",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "FFT_Pad",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "FFT_Web",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "FFT_Selection",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "FFT_Cork",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "FFT_ratio_3_4",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "FFT_CoordinateAxis",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "FFT_Watch",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "FFT_Phone15",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      }
+    ]
+  },
+  {
+    "name": "ECursorType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "ECT_Default",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "ECT_PrecisePos",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "ECT_TextEdit",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "ECT_PencilDefault",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "ECT_EraseDefault",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "ECT_CanvasDefault",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "ECT_Sticky",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "ECT_HorizonStretch",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "ECT_VerticalStretch",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "ECT_DiagonalTLStretch",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "ECT_DiagonalTRStretch",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "ECT_LinkSelect",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "ECT_FlowCptOut",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "ECT_MMShape",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "ECT_CanvasDrag",
+        "type": 0,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "ECT_PencilDown",
+        "type": 0,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "ECT_EraseDown",
+        "type": 0,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "ECT_ShapeDown",
+        "type": 0,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "ECT_ImageOrFileExport",
+        "type": 0,
+        "array": 0,
+        "value": 19
+      },
+      {
+        "name": "ECT_Rotate",
+        "type": 0,
+        "array": 0,
+        "value": 20
+      },
+      {
+        "name": "ECT_LaserPointer",
+        "type": 0,
+        "array": 0,
+        "value": 21
+      }
+    ]
+  },
+  {
+    "name": "MMThemeType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "MMTT_Business_1",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "MMTT_Business_2",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "MMTT_Classic_1",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "MMTT_Classic_2",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "MMTT_Personalized_1",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "MMTT_Simple_1",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "MMTT_Classic_3",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "MMTT_Classic_4",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "MMTT_Rainbow_1",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "MMTT_Rainbow_2",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "MMTT_Rainbow_3",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "MMTT_Rainbow_4",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "MMTT_Rainbow_5",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "MMTT_Classic_5",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "MMTT_Classic_6",
+        "type": 0,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "MMTT_Classic_7",
+        "type": 0,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "MMTT_Rainbow_6",
+        "type": 0,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "MMTT_Classic_8",
+        "type": 0,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "MMTT_Rainbow_7",
+        "type": 0,
+        "array": 0,
+        "value": 19
+      }
+    ]
+  },
+  {
+    "name": "CompactType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CT_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CT_Compact",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CT_HighlyCompact",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "SummaryType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "Summary",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "Boundary",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "BoundaryType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "BT_Rect",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "BT_RoundedRect",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "BT_Scallops",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "BT_Polygon",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "VerticalAlignType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "eVAT_Up",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "eVAT_Down",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "eVAT_Center",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "TextBulletType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "TBT_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "TBT_Number",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "TBT_Bullet",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "TBT_TaskNone",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "TBT_TaskDone",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "TBT_CodeNumber",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "CapType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CT_Butt",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CT_Round",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CT_Square",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "JoinType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "JT_Miter",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "JT_Round",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "JT_Bevel",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "SealType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "SEAL_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "SEAL_LoveHeart",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "SEAL_AddOne",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "SEAL_Like",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "SEAL_Dislike",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "SEAL_Hundred",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "SEAL_Star",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "SEAL_Question",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "SEAL_Praise",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "SEAL_UserPhoto",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "DocBlocksSpaceType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "DBST_Small",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "DBST_Middle",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "DBST_Max",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "DBST_adjustable",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "PartHeaderType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "PHS_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "PHS_Header_H",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "PHS_Header_H1",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "PHS_Header_H2",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "PHS_Header_H3",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "PHS_Header_H4",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "EmojiType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "EMO_NONE",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "EMO_CHARMING",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "EMO_COOL",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "EMO_HOT",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "EMO_GHOST",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "EMO_LAUGH_AND_CRY",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "EMO_SHAKE_HANDS",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "EMO_SMILE",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "EMO_SURPRISED",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "EMO_CELEBRATE",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "EMO_OTHER",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      }
+    ]
+  },
+  {
+    "name": "TextInitType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "TIT_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "TIT_Notation",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "TIT_Reference",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "TIT_CodeBlock",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "LinkType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "LT_URL",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "LT_GUID",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "RemindType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "RT_NONE",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "RT_USER",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "RT_FILE",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "LabelInfoType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "LIT_Tag",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "LIT_Time",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "CheckBoxType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CBT_check",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CBT_ratio",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CBT_combo",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "CBT_combobox",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "NavigationBarType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "NBT_tap",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "NBT_svgTap",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "WFSvgShapeType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFSST_tap",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFSST_tag",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "WFSST_combo",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "WFSST_jamButton",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "ConferenceState",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CS_Open",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CS_Close",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "FlexDirection",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "FD_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "FD_Row",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "FD_Column",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "FD_FitToContent",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "JustifyContent",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "JC_Start",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "JC_End",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "JC_Center",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "JC_Between",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "JC_Around",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "AlignItems",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "AI_Start",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "AI_End",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "AI_Center",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "LanguageVersion",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "LV_zh_CN",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "LV_en_US",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ImagePos",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "IP_Top",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "IP_Bottom",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "IP_Left",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "IP_Right",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "PathFillType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "PFT_Winding",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "PFT_EvenOdd",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "PFT_InverseWinding",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "PFT_InverseEvenOdd",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "OrgShapeStyleType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "SHAPE_NORMAL",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "SHAPE_ALIGN_LEFT",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "SHAPE_SMALL",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "JambotChildType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "JBT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "JBT_CorrelationalProblem",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "JBT_Probe",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "JBT_BrainStorming",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "JBT_Summarized",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "JBT_MMshape",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "JBT_Doc",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "CardSetInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "groupId_hor",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "groupId_ver",
+        "type": 70,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "labelContentId_hor",
+        "type": 70,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "labelContentId_ver",
+        "type": 70,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "cardsetLayoutType",
+        "type": 160,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "cardsetLayerType",
+        "type": 161,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "cardsetFilterInfo",
+        "type": 148,
+        "array": 1,
+        "value": 7
+      },
+      {
+        "name": "cardsetUnGroupConfig",
+        "type": 165,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "OrgShapeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isShowImage",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "shapeStyleType",
+        "type": 144,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "themeLayoutType",
+        "type": 104,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "branchLayoutType",
+        "type": 105,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "branchInfo",
+        "type": 27,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "branchLineType",
+        "type": 107,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "subID",
+        "type": 70,
+        "array": 1,
+        "value": 7
+      },
+      {
+        "name": "leftOrUpIndex",
+        "type": -4,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "attributeList",
+        "type": 76,
+        "array": 1,
+        "value": 9
+      }
+    ]
+  },
+  {
+    "name": "CardSetFilterInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "labelGroupId",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "filterType",
+        "type": 162,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "labelContentId",
+        "type": 70,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "SvgShapeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "svgType",
+        "type": 164,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isShowBgColor",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "viewMode",
+        "type": 163,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "svgFileSize",
+        "type": -4,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "LaTexInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "latexCode",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "latexcolor",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ChartAttr",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "lable",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "value",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "ChartConfig",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "showLable",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "showValue",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "showLabelNum",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "ChartInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "attributes",
+        "type": 151,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "config",
+        "type": 152,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "chartType",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "version",
+        "type": -6,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "data",
+        "type": -6,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "paymentLimitInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "shapeCount",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "TapeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "outlineStyle",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "textureType",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "isShowTape",
+        "type": -1,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "PencilInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "pencilBrushType",
+        "type": 158,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "pressure",
+        "type": -2,
+        "array": 1,
+        "value": 2
+      },
+      {
+        "name": "pencilLineStyle",
+        "type": 159,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "BooleanOperationInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "booleanOperationType",
+        "type": 168,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "PencilBrushType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "PBT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "PBT_PencilBrush",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "PBT_PenBrush",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "PBT_MarkerBrush",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "PBT_FillingBrush",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "PBT_CrayonBrush",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "PBT_DashBrush",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "PencilLineStyle",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "PLS_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "PLS_Arrow",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "CardSetLayoutType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CST_Horizontal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CST_Vertical",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CST_HorizontalAndVertical",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "CardSetLayerType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CSLT_Cardset_OuterLayer",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CSLT_Cardset_InnerMost",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "FilterType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "FLT_Equal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "FLT_Not_Equal",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "FLT_Contains",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "FLT_Not_Contains",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "AttachmentViewMode",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "AVM_None",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "AVM_Text",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "AVM_Card",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "AVM_Preview",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "eSvgType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "eST_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "eST_IconFont",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "eST_NewSeal",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "CardSetUnGroupConfig",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CSUGC_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "CSUGC_Auto",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CSUGC_Show",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CSUGC_Hide",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "iFrameType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "eIF_Input",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "eIF_InputInBlocks",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "eIF_Text",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "eIF_Card",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "eIF_Preview",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "eIF_Thumbnail",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "CropType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "CT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "CT_Freeland",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "CT_Circle",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "CT_Square",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "CT_Ratio_3_4",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "CT_Ratio_4_3",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "CT_Ratio_16_9",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "CT_Ratio_9_16",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      }
+    ]
+  },
+  {
+    "name": "BooleanOperationType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "BOT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "BOT_Union",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "BOT_Intersect",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "BOT_Subtract",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "BOT_Exclude",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "FlipType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "FT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "FT_Horizontal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "FT_Vertical",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "FT_Central",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "BiDirectionalLinkType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "BDLT_Guid",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "BDLT_File",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "BDLT_URL",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "LaserLineStatusType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "LLST_Noe",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "LLST_Drawing",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "LLST_Done",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "LaserLineInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "geometries",
+        "type": 19,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "StatusType",
+        "type": 171,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "lineColor",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "AnnotationInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "relateGuid",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isPin",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "BindInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "bindGuid",
+        "type": 70,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "bindPos",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "bindType",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "ApiContainerInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "bussinessData",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "companyID",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "customType",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "TimeStampInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "themeType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "targetTime",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "TextBoxInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "containByCoordinateAxis",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "VideoInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "originWidth",
+        "type": -5,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "originHeight",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "JiraCardInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "jiraIssueInfo",
+        "type": 180,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "jiraIssueDetailedInfo",
+        "type": 181,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "JiraIssueInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "site",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "cloudId",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "issueId",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "JiraIssueDetailedInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "summary",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "status",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "statusType",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "typeUrl",
+        "type": -6,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "key",
+        "type": -6,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "assignee",
+        "type": -6,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "assigneeUrl",
+        "type": -6,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "priorityUrl",
+        "type": -6,
+        "array": 0,
+        "value": 8
+      }
+    ]
+  },
+  {
+    "name": "ItemAnnotationInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "pageIndex",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "item",
+        "type": 70,
+        "array": 1,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "WFShapeinfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "shapeTitle",
+        "type": 190,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "shapeStatus",
+        "type": 191,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "inputStatus",
+        "type": 192,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "inputTextStyle",
+        "type": 193,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "switchStyle",
+        "type": 194,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "selectStyle",
+        "type": 195,
+        "array": 0,
+        "value": 6
+      }
+    ]
+  },
+  {
+    "name": "ProgressBarInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "progressType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "rate",
+        "type": -5,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "PaperContainerInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "showType",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "selectColor",
+        "type": -4,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "WFSvgShapeInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "shapeType",
+        "type": 136,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isShowSvg",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "tagType",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "jamChildType",
+        "type": 145,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "JambotComponentInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": 145,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "oriJambotType",
+        "type": 145,
+        "array": 1,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "AIRobotCardInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "type",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "url",
+        "type": -6,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "userID",
+        "type": -4,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "key",
+        "type": -6,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "FlipCardInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "isBackSide",
+        "type": -1,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "frontImageId",
+        "type": 70,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "backImageId",
+        "type": 70,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "WFShapeTitle",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFT_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "WFT_FirstTitle",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFT_SecondaryTitle",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "WFT_Link",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "WFShapeStatus",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFS_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "WFS_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFS_Hover",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "WFS_Disable",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      }
+    ]
+  },
+  {
+    "name": "WFInputStatus",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFIS_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "WFIS_Normal",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFIS_Focus",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "WFIS_Error",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "WFIS_Disable",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "WFInputTextStyle",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFITS_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "WFITS_Text",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFITS_Placeholder",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "WFSwitchStyle",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFSS_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "WFSS_Open",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFSS_Close",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "WFSelectStyle",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "WFSSt_None",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "WFSSt_Select",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "WFSSt_UnSelect",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "ERShapeType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "ERS_Entity_Field",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "ERS_Entity_PK_Field",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "ERS_Entity_Field_Type",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "ERS_Entity_PK_Field_Type",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      }
+    ]
+  },
+  {
+    "name": "BasicShapeType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "BST_Rect",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "BST_RoundRect",
+        "type": 0,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "BST_Diamond",
+        "type": 0,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "BST_Ellipse",
+        "type": 0,
+        "array": 0,
+        "value": 4
+      },
+      {
+        "name": "BST_Triangle",
+        "type": 0,
+        "array": 0,
+        "value": 5
+      },
+      {
+        "name": "BST_BS_Star",
+        "type": 0,
+        "array": 0,
+        "value": 6
+      },
+      {
+        "name": "BST_Parallelogram",
+        "type": 0,
+        "array": 0,
+        "value": 7
+      },
+      {
+        "name": "BST_FCS_Trapezoid",
+        "type": 0,
+        "array": 0,
+        "value": 8
+      },
+      {
+        "name": "BST_FCS_Hexagon",
+        "type": 0,
+        "array": 0,
+        "value": 9
+      },
+      {
+        "name": "BST_FCS_Semicircle",
+        "type": 0,
+        "array": 0,
+        "value": 10
+      },
+      {
+        "name": "BST_FCS_DocInput",
+        "type": 0,
+        "array": 0,
+        "value": 11
+      },
+      {
+        "name": "BST_BS_Rect",
+        "type": 0,
+        "array": 0,
+        "value": 12
+      },
+      {
+        "name": "BST_BS_RoundRect",
+        "type": 0,
+        "array": 0,
+        "value": 13
+      },
+      {
+        "name": "BST_BS_Ellipse",
+        "type": 0,
+        "array": 0,
+        "value": 14
+      },
+      {
+        "name": "BST_BS_Diamond",
+        "type": 0,
+        "array": 0,
+        "value": 15
+      },
+      {
+        "name": "BST_BS_Parallelogram",
+        "type": 0,
+        "array": 0,
+        "value": 16
+      },
+      {
+        "name": "BST_BS_Triangle",
+        "type": 0,
+        "array": 0,
+        "value": 17
+      },
+      {
+        "name": "BST_BS_LeftArrow",
+        "type": 0,
+        "array": 0,
+        "value": 18
+      },
+      {
+        "name": "BST_BS_RightArrow",
+        "type": 0,
+        "array": 0,
+        "value": 19
+      },
+      {
+        "name": "BST_BS_RoundRectBubble",
+        "type": 0,
+        "array": 0,
+        "value": 20
+      },
+      {
+        "name": "BST_BS_EllipseBubble",
+        "type": 0,
+        "array": 0,
+        "value": 21
+      },
+      {
+        "name": "BST_BS_LeftBrackets",
+        "type": 0,
+        "array": 0,
+        "value": 22
+      },
+      {
+        "name": "BST_BS_RightBrackets",
+        "type": 0,
+        "array": 0,
+        "value": 23
+      },
+      {
+        "name": "BST_BS_Annotation",
+        "type": 0,
+        "array": 0,
+        "value": 24
+      },
+      {
+        "name": "BST_FCS_FlowChartRect",
+        "type": 0,
+        "array": 0,
+        "value": 25
+      },
+      {
+        "name": "BST_FCS_FlowChartRoundRect",
+        "type": 0,
+        "array": 0,
+        "value": 26
+      },
+      {
+        "name": "BST_FCS_Determine",
+        "type": 0,
+        "array": 0,
+        "value": 27
+      },
+      {
+        "name": "BST_FCS_Data",
+        "type": 0,
+        "array": 0,
+        "value": 28
+      },
+      {
+        "name": "BST_FCS_BeginRoundRect",
+        "type": 0,
+        "array": 0,
+        "value": 29
+      },
+      {
+        "name": "BST_FCS_BeginEllipse",
+        "type": 0,
+        "array": 0,
+        "value": 30
+      },
+      {
+        "name": "BST_FCS_BeginCircle",
+        "type": 0,
+        "array": 0,
+        "value": 31
+      },
+      {
+        "name": "BST_FCS_BevelRect",
+        "type": 0,
+        "array": 0,
+        "value": 32
+      },
+      {
+        "name": "BST_FCS_DataBase",
+        "type": 0,
+        "array": 0,
+        "value": 33
+      },
+      {
+        "name": "BST_FCS_DataSave",
+        "type": 0,
+        "array": 0,
+        "value": 34
+      },
+      {
+        "name": "BST_FCS_SubRoutine",
+        "type": 0,
+        "array": 0,
+        "value": 35
+      },
+      {
+        "name": "BST_FCS_PreProgram",
+        "type": 0,
+        "array": 0,
+        "value": 36
+      },
+      {
+        "name": "BST_FCS_InternalStorage",
+        "type": 0,
+        "array": 0,
+        "value": 37
+      },
+      {
+        "name": "BST_FCS_DirectData",
+        "type": 0,
+        "array": 0,
+        "value": 38
+      },
+      {
+        "name": "BST_FCS_PerforatedTape",
+        "type": 0,
+        "array": 0,
+        "value": 39
+      },
+      {
+        "name": "BST_FCS_ControlTransfer",
+        "type": 0,
+        "array": 0,
+        "value": 40
+      },
+      {
+        "name": "BST_FCS_FlowChartAnnotation",
+        "type": 0,
+        "array": 0,
+        "value": 41
+      },
+      {
+        "name": "BST_FCS_Delay",
+        "type": 0,
+        "array": 0,
+        "value": 42
+      },
+      {
+        "name": "BST_FCS_SequentialData",
+        "type": 0,
+        "array": 0,
+        "value": 43
+      },
+      {
+        "name": "BST_FCS_ManualInput",
+        "type": 0,
+        "array": 0,
+        "value": 44
+      },
+      {
+        "name": "BST_FCS_PunchedCard",
+        "type": 0,
+        "array": 0,
+        "value": 45
+      },
+      {
+        "name": "BST_FCS_ShowContents",
+        "type": 0,
+        "array": 0,
+        "value": 46
+      },
+      {
+        "name": "BST_FCS_ManualOperation",
+        "type": 0,
+        "array": 0,
+        "value": 47
+      },
+      {
+        "name": "BST_FCS_PerPare",
+        "type": 0,
+        "array": 0,
+        "value": 48
+      },
+      {
+        "name": "BST_FCS_Parallel",
+        "type": 0,
+        "array": 0,
+        "value": 49
+      },
+      {
+        "name": "BST_FCS_CycleLimit",
+        "type": 0,
+        "array": 0,
+        "value": 50
+      },
+      {
+        "name": "BST_FCS_CrossPageReference",
+        "type": 0,
+        "array": 0,
+        "value": 51
+      },
+      {
+        "name": "BST_BS_ChevronArrow",
+        "type": 0,
+        "array": 0,
+        "value": 52
+      },
+      {
+        "name": "BST_BS_SignalInArrow",
+        "type": 0,
+        "array": 0,
+        "value": 53
+      },
+      {
+        "name": "BST_BS_Arc",
+        "type": 0,
+        "array": 0,
+        "value": 54
+      },
+      {
+        "name": "BST_UML_UseCase",
+        "type": 0,
+        "array": 0,
+        "value": 55
+      },
+      {
+        "name": "BST_UML_Classifier",
+        "type": 0,
+        "array": 0,
+        "value": 56
+      },
+      {
+        "name": "BST_UML_Class",
+        "type": 0,
+        "array": 0,
+        "value": 57
+      },
+      {
+        "name": "BST_UML_Interface",
+        "type": 0,
+        "array": 0,
+        "value": 58
+      },
+      {
+        "name": "BST_UML_Container",
+        "type": 0,
+        "array": 0,
+        "value": 59
+      },
+      {
+        "name": "BST_UML_Note",
+        "type": 0,
+        "array": 0,
+        "value": 60
+      },
+      {
+        "name": "BST_UML_Component",
+        "type": 0,
+        "array": 0,
+        "value": 61
+      },
+      {
+        "name": "BST_UML_Template",
+        "type": 0,
+        "array": 0,
+        "value": 62
+      },
+      {
+        "name": "BST_UML_ComponentBox",
+        "type": 0,
+        "array": 0,
+        "value": 63
+      },
+      {
+        "name": "BST_UML_Gateway",
+        "type": 0,
+        "array": 0,
+        "value": 64
+      },
+      {
+        "name": "BST_UML_State",
+        "type": 0,
+        "array": 0,
+        "value": 65
+      },
+      {
+        "name": "BST_UML_OffPageLink",
+        "type": 0,
+        "array": 0,
+        "value": 66
+      },
+      {
+        "name": "BST_UML_SendSignal",
+        "type": 0,
+        "array": 0,
+        "value": 67
+      },
+      {
+        "name": "BST_UML_ReceiveSignal",
+        "type": 0,
+        "array": 0,
+        "value": 68
+      },
+      {
+        "name": "BST_UML_Activation",
+        "type": 0,
+        "array": 0,
+        "value": 69
+      },
+      {
+        "name": "BST_UML_Start",
+        "type": 0,
+        "array": 0,
+        "value": 70
+      },
+      {
+        "name": "BST_UML_End",
+        "type": 0,
+        "array": 0,
+        "value": 71
+      },
+      {
+        "name": "BST_UML_FlowFinal",
+        "type": 0,
+        "array": 0,
+        "value": 72
+      },
+      {
+        "name": "BST_UML_HistoryPseundostate",
+        "type": 0,
+        "array": 0,
+        "value": 73
+      },
+      {
+        "name": "BST_UML_Deletion",
+        "type": 0,
+        "array": 0,
+        "value": 74
+      },
+      {
+        "name": "BST_UML_Pin",
+        "type": 0,
+        "array": 0,
+        "value": 75
+      },
+      {
+        "name": "BST_UML_PinRight",
+        "type": 0,
+        "array": 0,
+        "value": 76
+      },
+      {
+        "name": "BST_UML_PinLeft",
+        "type": 0,
+        "array": 0,
+        "value": 77
+      },
+      {
+        "name": "BST_UML_Assembly",
+        "type": 0,
+        "array": 0,
+        "value": 78
+      },
+      {
+        "name": "BST_UML_ProvidedInterface",
+        "type": 0,
+        "array": 0,
+        "value": 79
+      },
+      {
+        "name": "BST_UML_RequiredInterface",
+        "type": 0,
+        "array": 0,
+        "value": 80
+      },
+      {
+        "name": "BST_UML_HorizontalFork",
+        "type": 0,
+        "array": 0,
+        "value": 81
+      },
+      {
+        "name": "BST_UML_VerticalFork",
+        "type": 0,
+        "array": 0,
+        "value": 82
+      },
+      {
+        "name": "BST_UML_Package",
+        "type": 0,
+        "array": 0,
+        "value": 83
+      },
+      {
+        "name": "BST_UML_Frame",
+        "type": 0,
+        "array": 0,
+        "value": 84
+      },
+      {
+        "name": "BST_UML_Container2",
+        "type": 0,
+        "array": 0,
+        "value": 85
+      },
+      {
+        "name": "BST_UML_Collaboration",
+        "type": 0,
+        "array": 0,
+        "value": 86
+      },
+      {
+        "name": "BST_UML_Actor",
+        "type": 0,
+        "array": 0,
+        "value": 87
+      },
+      {
+        "name": "BST_UML_Node",
+        "type": 0,
+        "array": 0,
+        "value": 88
+      },
+      {
+        "name": "BST_BPMN_Task",
+        "type": 0,
+        "array": 0,
+        "value": 89
+      },
+      {
+        "name": "BST_BPMN_Transaction",
+        "type": 0,
+        "array": 0,
+        "value": 90
+      },
+      {
+        "name": "BST_BPMN_EventSubProcess",
+        "type": 0,
+        "array": 0,
+        "value": 91
+      },
+      {
+        "name": "BST_BPMN_CallActivity",
+        "type": 0,
+        "array": 0,
+        "value": 92
+      },
+      {
+        "name": "BST_BPMN_Event",
+        "type": 0,
+        "array": 0,
+        "value": 93
+      },
+      {
+        "name": "BST_BPMN_IntermediateEvent",
+        "type": 0,
+        "array": 0,
+        "value": 94
+      },
+      {
+        "name": "BST_BPMN_EndEvent",
+        "type": 0,
+        "array": 0,
+        "value": 95
+      },
+      {
+        "name": "BST_BPMN_Choreography",
+        "type": 0,
+        "array": 0,
+        "value": 96
+      },
+      {
+        "name": "BST_BPMN_Conversation",
+        "type": 0,
+        "array": 0,
+        "value": 97
+      },
+      {
+        "name": "BST_BPMN_Gateway",
+        "type": 0,
+        "array": 0,
+        "value": 98
+      },
+      {
+        "name": "BST_BPMN_DataObject",
+        "type": 0,
+        "array": 0,
+        "value": 99
+      },
+      {
+        "name": "BST_BPMN_DataSave",
+        "type": 0,
+        "array": 0,
+        "value": 100
+      },
+      {
+        "name": "BST_BPMN_PoolBlackBox",
+        "type": 0,
+        "array": 0,
+        "value": 101
+      },
+      {
+        "name": "BST_BPMN_Annotation",
+        "type": 0,
+        "array": 0,
+        "value": 102
+      },
+      {
+        "name": "BST_BPMN_Group",
+        "type": 0,
+        "array": 0,
+        "value": 103
+      },
+      {
+        "name": "BST_BS_DownBrackets",
+        "type": 0,
+        "array": 0,
+        "value": 104
+      },
+      {
+        "name": "BST_BS_UpBrackets",
+        "type": 0,
+        "array": 0,
+        "value": 105
+      },
+      {
+        "name": "BST_BS_DoubleSideArrow",
+        "type": 0,
+        "array": 0,
+        "value": 106
+      },
+      {
+        "name": "BST_BS_TopArrow",
+        "type": 0,
+        "array": 0,
+        "value": 107
+      },
+      {
+        "name": "BST_BS_FreeRoundRect",
+        "type": 0,
+        "array": 0,
+        "value": 108
+      },
+      {
+        "name": "BST_UML_ObjectLifeLine",
+        "type": 0,
+        "array": 0,
+        "value": 109
+      },
+      {
+        "name": "BST_BS_LeftSignalInArrow",
+        "type": 0,
+        "array": 0,
+        "value": 110
+      },
+      {
+        "name": "BST_BS_LeftChevronArrow",
+        "type": 0,
+        "array": 0,
+        "value": 111
+      },
+      {
+        "name": "BST_FCS_LeftAnnotation",
+        "type": 0,
+        "array": 0,
+        "value": 112
+      },
+      {
+        "name": "BST_ER_Entity",
+        "type": 0,
+        "array": 0,
+        "value": 113
+      },
+      {
+        "name": "BST_ER_DerivedProperties",
+        "type": 0,
+        "array": 0,
+        "value": 114
+      },
+      {
+        "name": "BST_ER_KeyValueProperty",
+        "type": 0,
+        "array": 0,
+        "value": 115
+      },
+      {
+        "name": "BST_ER_MultivaluedAttribute",
+        "type": 0,
+        "array": 0,
+        "value": 116
+      },
+      {
+        "name": "BST_ER_WeakEntity",
+        "type": 0,
+        "array": 0,
+        "value": 117
+      },
+      {
+        "name": "BST_ER_Relation",
+        "type": 0,
+        "array": 0,
+        "value": 118
+      },
+      {
+        "name": "BST_ER_WeakTies",
+        "type": 0,
+        "array": 0,
+        "value": 119
+      },
+      {
+        "name": "BST_ER_Generalize",
+        "type": 0,
+        "array": 0,
+        "value": 120
+      },
+      {
+        "name": "BST_ER_GeneralizeAll",
+        "type": 0,
+        "array": 0,
+        "value": 121
+      },
+      {
+        "name": "BST_DF_ExternalEntity1",
+        "type": 0,
+        "array": 0,
+        "value": 122
+      },
+      {
+        "name": "BST_DF_ExternalEntity2",
+        "type": 0,
+        "array": 0,
+        "value": 123
+      },
+      {
+        "name": "BST_DF_Process",
+        "type": 0,
+        "array": 0,
+        "value": 124
+      },
+      {
+        "name": "BST_DF_DataStore1",
+        "type": 0,
+        "array": 0,
+        "value": 125
+      },
+      {
+        "name": "BST_DF_Process2",
+        "type": 0,
+        "array": 0,
+        "value": 126
+      },
+      {
+        "name": "BST_DF_DataStore2",
+        "type": 0,
+        "array": 0,
+        "value": 127
+      },
+      {
+        "name": "BST_DF_Process3",
+        "type": 0,
+        "array": 0,
+        "value": 128
+      },
+      {
+        "name": "BST_DF_DataStore3",
+        "type": 0,
+        "array": 0,
+        "value": 129
+      },
+      {
+        "name": "BST_SVG_NetWortTopology",
+        "type": 0,
+        "array": 0,
+        "value": 130
+      },
+      {
+        "name": "BST_SVG_CISCONetWork",
+        "type": 0,
+        "array": 0,
+        "value": 131
+      },
+      {
+        "name": "BST_UML_Enter",
+        "type": 0,
+        "array": 0,
+        "value": 132
+      },
+      {
+        "name": "BST_UML_Callout",
+        "type": 0,
+        "array": 0,
+        "value": 133
+      },
+      {
+        "name": "BST_SVG_WEIRUAN",
+        "type": 0,
+        "array": 0,
+        "value": 134
+      },
+      {
+        "name": "BST_SVG_TENGXUNYUN",
+        "type": 0,
+        "array": 0,
+        "value": 135
+      },
+      {
+        "name": "BST_SVG_ALIYUN",
+        "type": 0,
+        "array": 0,
+        "value": 136
+      },
+      {
+        "name": "BST_FCS_DoubleCircle",
+        "type": 0,
+        "array": 0,
+        "value": 137
+      },
+      {
+        "name": "BST_FCS_ParallelogramAlt",
+        "type": 0,
+        "array": 0,
+        "value": 138
+      },
+      {
+        "name": "BST_FCS_Asymmetric",
+        "type": 0,
+        "array": 0,
+        "value": 139
+      },
+      {
+        "name": "BST_VS_Shape",
+        "type": 0,
+        "array": 0,
+        "value": 140
+      },
+      {
+        "name": "BST_UML_UseCaseWithExpanR",
+        "type": 0,
+        "array": 0,
+        "value": 141
+      },
+      {
+        "name": "BST_UML_UseCaseWithExpanE",
+        "type": 0,
+        "array": 0,
+        "value": 142
+      },
+      {
+        "name": "BST_UML_SystemContainer",
+        "type": 0,
+        "array": 0,
+        "value": 143
+      },
+      {
+        "name": "BST_UML_SequenceObject",
+        "type": 0,
+        "array": 0,
+        "value": 144
+      },
+      {
+        "name": "BST_UML_ActivateInterrupt",
+        "type": 0,
+        "array": 0,
+        "value": 145
+      },
+      {
+        "name": "BST_UML_Entity",
+        "type": 0,
+        "array": 0,
+        "value": 146
+      },
+      {
+        "name": "BST_UML_Boundary",
+        "type": 0,
+        "array": 0,
+        "value": 147
+      },
+      {
+        "name": "BST_UML_Control",
+        "type": 0,
+        "array": 0,
+        "value": 148
+      },
+      {
+        "name": "BST_UML_Constrant",
+        "type": 0,
+        "array": 0,
+        "value": 149
+      },
+      {
+        "name": "BST_UML_AlternativeFragments",
+        "type": 0,
+        "array": 0,
+        "value": 150
+      },
+      {
+        "name": "BST_UML_Multiple",
+        "type": 0,
+        "array": 0,
+        "value": 151
+      },
+      {
+        "name": "BST_UML_Model",
+        "type": 0,
+        "array": 0,
+        "value": 152
+      },
+      {
+        "name": "BST_UML_Association",
+        "type": 0,
+        "array": 0,
+        "value": 153
+      },
+      {
+        "name": "BST_UML_Profile",
+        "type": 0,
+        "array": 0,
+        "value": 154
+      },
+      {
+        "name": "BST_UML_PackagingContainer",
+        "type": 0,
+        "array": 0,
+        "value": 155
+      },
+      {
+        "name": "BST_UML_ActorLifeLine",
+        "type": 0,
+        "array": 0,
+        "value": 156
+      },
+      {
+        "name": "BST_UML_SimpleClass",
+        "type": 0,
+        "array": 0,
+        "value": 157
+      },
+      {
+        "name": "BST_UML_DataType",
+        "type": 0,
+        "array": 0,
+        "value": 158
+      },
+      {
+        "name": "BST_UML_Activity",
+        "type": 0,
+        "array": 0,
+        "value": 159
+      },
+      {
+        "name": "BST_UML_State1",
+        "type": 0,
+        "array": 0,
+        "value": 160
+      },
+      {
+        "name": "BST_UML_State2",
+        "type": 0,
+        "array": 0,
+        "value": 161
+      },
+      {
+        "name": "BST_UML_Suspend",
+        "type": 0,
+        "array": 0,
+        "value": 162
+      },
+      {
+        "name": "BST_UML_ReceiveEvents",
+        "type": 0,
+        "array": 0,
+        "value": 163
+      },
+      {
+        "name": "BST_UML_Spot",
+        "type": 0,
+        "array": 0,
+        "value": 164
+      },
+      {
+        "name": "BST_UML_InitialNode",
+        "type": 0,
+        "array": 0,
+        "value": 165
+      },
+      {
+        "name": "BST_UML_FinalNode",
+        "type": 0,
+        "array": 0,
+        "value": 166
+      },
+      {
+        "name": "BST_UML_ForkNode",
+        "type": 0,
+        "array": 0,
+        "value": 167
+      },
+      {
+        "name": "BST_UML_Object",
+        "type": 0,
+        "array": 0,
+        "value": 168
+      },
+      {
+        "name": "BST_BS_Semicircle",
+        "type": 0,
+        "array": 0,
+        "value": 169
+      },
+      {
+        "name": "BST_BS_Oval",
+        "type": 0,
+        "array": 0,
+        "value": 170
+      },
+      {
+        "name": "BST_SE_LeftBrace",
+        "type": 0,
+        "array": 0,
+        "value": 171
+      },
+      {
+        "name": "BST_SE_RightBrace",
+        "type": 0,
+        "array": 0,
+        "value": 172
+      },
+      {
+        "name": "BST_SE_LeftSBrackets",
+        "type": 0,
+        "array": 0,
+        "value": 173
+      },
+      {
+        "name": "BST_SE_RightSBrackets",
+        "type": 0,
+        "array": 0,
+        "value": 174
+      },
+      {
+        "name": "BST_SE_LeftParentheses",
+        "type": 0,
+        "array": 0,
+        "value": 175
+      },
+      {
+        "name": "BST_SE_RightParentheses",
+        "type": 0,
+        "array": 0,
+        "value": 176
+      },
+      {
+        "name": "BST_SVG_AWS",
+        "type": 0,
+        "array": 0,
+        "value": 177
+      },
+      {
+        "name": "BST_BPMN_TerminaEvent",
+        "type": 0,
+        "array": 0,
+        "value": 178
+      },
+      {
+        "name": "BST_BPMN_StartMsgBreak",
+        "type": 0,
+        "array": 0,
+        "value": 179
+      },
+      {
+        "name": "BST_BPMN_StartMsgUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 180
+      },
+      {
+        "name": "BST_BPMN_IntermediaMsgBreak",
+        "type": 0,
+        "array": 0,
+        "value": 181
+      },
+      {
+        "name": "BST_BPMN_IntermediaMsgUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 182
+      },
+      {
+        "name": "BST_BPMN_ThrowMsgEvent",
+        "type": 0,
+        "array": 0,
+        "value": 183
+      },
+      {
+        "name": "BST_BPMN_EndMsgEvent",
+        "type": 0,
+        "array": 0,
+        "value": 184
+      },
+      {
+        "name": "BST_BPMN_StartTimeBreak",
+        "type": 0,
+        "array": 0,
+        "value": 185
+      },
+      {
+        "name": "BST_BPMN_StartTimeUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 186
+      },
+      {
+        "name": "BST_BPMN_IntermediaTimeBreak",
+        "type": 0,
+        "array": 0,
+        "value": 187
+      },
+      {
+        "name": "BST_BPMN_IntermediaTimeUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 188
+      },
+      {
+        "name": "BST_BPMN_StartUpgraBreak",
+        "type": 0,
+        "array": 0,
+        "value": 189
+      },
+      {
+        "name": "BST_BPMN_StartUpgraUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 190
+      },
+      {
+        "name": "BST_BPMN_IntermediaUpgraBreak",
+        "type": 0,
+        "array": 0,
+        "value": 191
+      },
+      {
+        "name": "BST_BPMN_IntermediaUpgraUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 192
+      },
+      {
+        "name": "BST_BPMN_ThrowUpgraEvent",
+        "type": 0,
+        "array": 0,
+        "value": 193
+      },
+      {
+        "name": "BST_BPMN_EndUpgraEvent",
+        "type": 0,
+        "array": 0,
+        "value": 194
+      },
+      {
+        "name": "BST_BPMN_StartConditionBreak",
+        "type": 0,
+        "array": 0,
+        "value": 195
+      },
+      {
+        "name": "BST_BPMN_StartConditionUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 196
+      },
+      {
+        "name": "BST_BPMN_IntermediaConditionBreak",
+        "type": 0,
+        "array": 0,
+        "value": 197
+      },
+      {
+        "name": "BST_BPMN_IntermediaContidionUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 198
+      },
+      {
+        "name": "BST_BPMN_CaptureLinkEvent",
+        "type": 0,
+        "array": 0,
+        "value": 199
+      },
+      {
+        "name": "BST_BPMN_ThrowLinkEvent",
+        "type": 0,
+        "array": 0,
+        "value": 200
+      },
+      {
+        "name": "BST_BPMN_StartErrorBreak",
+        "type": 0,
+        "array": 0,
+        "value": 201
+      },
+      {
+        "name": "BST_BPMN_IntermediaErrorBreak",
+        "type": 0,
+        "array": 0,
+        "value": 202
+      },
+      {
+        "name": "BST_BPMN_EndErrorEvent",
+        "type": 0,
+        "array": 0,
+        "value": 203
+      },
+      {
+        "name": "BST_BPMN_IntermediaCancelBreak",
+        "type": 0,
+        "array": 0,
+        "value": 204
+      },
+      {
+        "name": "BST_BPMN_EndCancelEvent",
+        "type": 0,
+        "array": 0,
+        "value": 205
+      },
+      {
+        "name": "BST_BPMN_StartCompensateBreak",
+        "type": 0,
+        "array": 0,
+        "value": 206
+      },
+      {
+        "name": "BST_BPMN_IntermediaCompensateBreak",
+        "type": 0,
+        "array": 0,
+        "value": 207
+      },
+      {
+        "name": "BST_BPMN_ThrowCompensateEvent",
+        "type": 0,
+        "array": 0,
+        "value": 208
+      },
+      {
+        "name": "BST_BPMN_EndCompensateEvent",
+        "type": 0,
+        "array": 0,
+        "value": 209
+      },
+      {
+        "name": "BST_BPMN_StartSignalBreak",
+        "type": 0,
+        "array": 0,
+        "value": 210
+      },
+      {
+        "name": "BST_BPMN_StartSignalUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 211
+      },
+      {
+        "name": "BST_BPMN_IntermediaSignalBreak",
+        "type": 0,
+        "array": 0,
+        "value": 212
+      },
+      {
+        "name": "BST_BPMN_IntermediaSignalUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 213
+      },
+      {
+        "name": "BST_BPMN_ThrowSignalEvent",
+        "type": 0,
+        "array": 0,
+        "value": 214
+      },
+      {
+        "name": "BST_BPMN_EndSignalEvent",
+        "type": 0,
+        "array": 0,
+        "value": 215
+      },
+      {
+        "name": "BST_BPMN_StartMultipleBreak",
+        "type": 0,
+        "array": 0,
+        "value": 216
+      },
+      {
+        "name": "BST_BPMN_StartMultipleUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 217
+      },
+      {
+        "name": "BST_BPMN_IntermediaMultipleBreak",
+        "type": 0,
+        "array": 0,
+        "value": 218
+      },
+      {
+        "name": "BST_BPMN_IntermediaMultipleUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 219
+      },
+      {
+        "name": "BST_BPMN_ThrowMultipleEvent",
+        "type": 0,
+        "array": 0,
+        "value": 220
+      },
+      {
+        "name": "BST_BPMN_EndMultipleEvent",
+        "type": 0,
+        "array": 0,
+        "value": 221
+      },
+      {
+        "name": "BST_BPMN_StartParMultipleBreak",
+        "type": 0,
+        "array": 0,
+        "value": 222
+      },
+      {
+        "name": "BST_BPMN_StartParMultipleUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 223
+      },
+      {
+        "name": "BST_BPMN_IntermediaParMultipleBreak",
+        "type": 0,
+        "array": 0,
+        "value": 224
+      },
+      {
+        "name": "BST_BPMN_IntermediaParMultipleUnBreak",
+        "type": 0,
+        "array": 0,
+        "value": 225
+      },
+      {
+        "name": "BST_BPMN_ExclusiveGateway",
+        "type": 0,
+        "array": 0,
+        "value": 226
+      },
+      {
+        "name": "BST_BPMN_EventGateway",
+        "type": 0,
+        "array": 0,
+        "value": 227
+      },
+      {
+        "name": "BST_BPMN_ParallelGateway",
+        "type": 0,
+        "array": 0,
+        "value": 228
+      },
+      {
+        "name": "BST_BPMN_CompatibleGateway",
+        "type": 0,
+        "array": 0,
+        "value": 229
+      },
+      {
+        "name": "BST_BPMN_ExclusiveEventGateway",
+        "type": 0,
+        "array": 0,
+        "value": 230
+      },
+      {
+        "name": "BST_BPMN_ComplexGateway",
+        "type": 0,
+        "array": 0,
+        "value": 231
+      },
+      {
+        "name": "BST_BPMN_ParallelEventGateway",
+        "type": 0,
+        "array": 0,
+        "value": 232
+      },
+      {
+        "name": "BST_BPMN_DataObjectGroup",
+        "type": 0,
+        "array": 0,
+        "value": 233
+      },
+      {
+        "name": "BST_BPMN_DataIn",
+        "type": 0,
+        "array": 0,
+        "value": 234
+      },
+      {
+        "name": "BST_BPMN_OutputData",
+        "type": 0,
+        "array": 0,
+        "value": 235
+      },
+      {
+        "name": "BST_BPMN_FoldConversation",
+        "type": 0,
+        "array": 0,
+        "value": 236
+      },
+      {
+        "name": "BST_BPMN_CallConversation",
+        "type": 0,
+        "array": 0,
+        "value": 237
+      },
+      {
+        "name": "BST_BPMN_FoldCallConversation",
+        "type": 0,
+        "array": 0,
+        "value": 238
+      },
+      {
+        "name": "BST_BPMN_CallChoreography",
+        "type": 0,
+        "array": 0,
+        "value": 239
+      },
+      {
+        "name": "BST_BPMN_SubChoreography",
+        "type": 0,
+        "array": 0,
+        "value": 240
+      },
+      {
+        "name": "BST_SVG_Mark",
+        "type": 0,
+        "array": 0,
+        "value": 241
+      },
+      {
+        "name": "BST_BS_Pentagon",
+        "type": 0,
+        "array": 0,
+        "value": 242
+      },
+      {
+        "name": "BST_BPMN_Non_Interrupting_Start_Event",
+        "type": 0,
+        "array": 0,
+        "value": 243
+      },
+      {
+        "name": "BST_BPMN_Non_Interrupting_Intermediate_Event",
+        "type": 0,
+        "array": 0,
+        "value": 244
+      },
+      {
+        "name": "BST_SVG_ScientificMechanics",
+        "type": 0,
+        "array": 0,
+        "value": 245
+      },
+      {
+        "name": "BST_SVG_ScientificElectricity",
+        "type": 0,
+        "array": 0,
+        "value": 246
+      },
+      {
+        "name": "BST_UML_Database",
+        "type": 0,
+        "array": 0,
+        "value": 247
+      },
+      {
+        "name": "BST_UML_DirectData",
+        "type": 0,
+        "array": 0,
+        "value": 248
+      },
+      {
+        "name": "BST_UML_LifeBoundary",
+        "type": 0,
+        "array": 0,
+        "value": 249
+      },
+      {
+        "name": "BST_UML_LifeControl",
+        "type": 0,
+        "array": 0,
+        "value": 250
+      },
+      {
+        "name": "BST_UML_LifeEntity",
+        "type": 0,
+        "array": 0,
+        "value": 251
+      },
+      {
+        "name": "BST_UML_LifeMultiple",
+        "type": 0,
+        "array": 0,
+        "value": 252
+      },
+      {
+        "name": "BST_SVG_GoogleCloud",
+        "type": 0,
+        "array": 0,
+        "value": 253
+      },
+      {
+        "name": "BST_WF_Title",
+        "type": 0,
+        "array": 0,
+        "value": 254
+      },
+      {
+        "name": "BST_WF_TextBox",
+        "type": 0,
+        "array": 0,
+        "value": 255
+      },
+      {
+        "name": "BST_WF_Switch",
+        "type": 0,
+        "array": 0,
+        "value": 256
+      },
+      {
+        "name": "BST_WF_Checkbox",
+        "type": 0,
+        "array": 0,
+        "value": 257
+      },
+      {
+        "name": "BST_WF_Radio",
+        "type": 0,
+        "array": 0,
+        "value": 258
+      },
+      {
+        "name": "BST_WF_Search",
+        "type": 0,
+        "array": 0,
+        "value": 259
+      },
+      {
+        "name": "BST_WF_Text",
+        "type": 0,
+        "array": 0,
+        "value": 260
+      },
+      {
+        "name": "BST_WF_Tab",
+        "type": 0,
+        "array": 0,
+        "value": 261
+      },
+      {
+        "name": "BST_SVG_HuaweiCloud",
+        "type": 0,
+        "array": 0,
+        "value": 262
+      },
+      {
+        "name": "BST_SVG_ChinaMap",
+        "type": 0,
+        "array": 0,
+        "value": 263
+      },
+      {
+        "name": "BST_WF_PicTap",
+        "type": 0,
+        "array": 0,
+        "value": 264
+      },
+      {
+        "name": "BST_WF_PaperNum",
+        "type": 0,
+        "array": 0,
+        "value": 265
+      },
+      {
+        "name": "BST_BS_Cruz",
+        "type": 0,
+        "array": 0,
+        "value": 266
+      },
+      {
+        "name": "BST_JAM_ProbeButton",
+        "type": 0,
+        "array": 0,
+        "value": 267
+      },
+      {
+        "name": "BST_WF_Circle",
+        "type": 0,
+        "array": 0,
+        "value": 268
+      },
+      {
+        "name": "BST_WF_Rect",
+        "type": 0,
+        "array": 0,
+        "value": 269
+      },
+      {
+        "name": "BST_VSM_CustomerSupplier",
+        "type": 0,
+        "array": 0,
+        "value": 270
+      },
+      {
+        "name": "BST_VSM_ProcessResources",
+        "type": 0,
+        "array": 0,
+        "value": 271
+      },
+      {
+        "name": "BST_VSM_Workcell",
+        "type": 0,
+        "array": 0,
+        "value": 272
+      },
+      {
+        "name": "BST_VSM_Data",
+        "type": 0,
+        "array": 0,
+        "value": 273
+      },
+      {
+        "name": "BST_VSM_SharedProcess",
+        "type": 0,
+        "array": 0,
+        "value": 274
+      },
+      {
+        "name": "BST_VSM_Inventory",
+        "type": 0,
+        "array": 0,
+        "value": 275
+      },
+      {
+        "name": "BST_VSM_Supermarket",
+        "type": 0,
+        "array": 0,
+        "value": 276
+      },
+      {
+        "name": "BST_VSM_PhysicalPull",
+        "type": 0,
+        "array": 0,
+        "value": 277
+      },
+      {
+        "name": "BST_VSM_FirstInFirstOut",
+        "type": 0,
+        "array": 0,
+        "value": 278
+      },
+      {
+        "name": "BST_VSM_SafetyStock",
+        "type": 0,
+        "array": 0,
+        "value": 279
+      },
+      {
+        "name": "BST_VSM_ExternalTransportAirplane",
+        "type": 0,
+        "array": 0,
+        "value": 280
+      },
+      {
+        "name": "BST_VSM_ExternalTransportTruck",
+        "type": 0,
+        "array": 0,
+        "value": 281
+      },
+      {
+        "name": "BST_VSM_ExternalTransportShip",
+        "type": 0,
+        "array": 0,
+        "value": 282
+      },
+      {
+        "name": "BST_VSM_ExternalTransportForklift",
+        "type": 0,
+        "array": 0,
+        "value": 283
+      },
+      {
+        "name": "BST_VSM_ProductionControl",
+        "type": 0,
+        "array": 0,
+        "value": 284
+      },
+      {
+        "name": "BST_VSM_OtherInformation",
+        "type": 0,
+        "array": 0,
+        "value": 285
+      },
+      {
+        "name": "BST_VSM_PlainBox",
+        "type": 0,
+        "array": 0,
+        "value": 286
+      },
+      {
+        "name": "BST_VSM_SequentialPull",
+        "type": 0,
+        "array": 0,
+        "value": 287
+      },
+      {
+        "name": "BST_VSM_InventoryControlSystem",
+        "type": 0,
+        "array": 0,
+        "value": 288
+      },
+      {
+        "name": "BST_VSM_LoadLeveling",
+        "type": 0,
+        "array": 0,
+        "value": 289
+      },
+      {
+        "name": "BST_VSM_GoSee",
+        "type": 0,
+        "array": 0,
+        "value": 290
+      },
+      {
+        "name": "BST_VSM_GoSeeProduction",
+        "type": 0,
+        "array": 0,
+        "value": 291
+      },
+      {
+        "name": "BST_VSM_VerbalInformation",
+        "type": 0,
+        "array": 0,
+        "value": 292
+      },
+      {
+        "name": "BST_VSM_KaizenBurst",
+        "type": 0,
+        "array": 0,
+        "value": 293
+      },
+      {
+        "name": "BST_VSM_Operator",
+        "type": 0,
+        "array": 0,
+        "value": 294
+      },
+      {
+        "name": "BST_VSM_Timeline",
+        "type": 0,
+        "array": 0,
+        "value": 295
+      },
+      {
+        "name": "BST_VSM_QualityProblem",
+        "type": 0,
+        "array": 0,
+        "value": 296
+      },
+      {
+        "name": "BST_VSM_ProductionKanban",
+        "type": 0,
+        "array": 0,
+        "value": 297
+      },
+      {
+        "name": "BST_VSM_BatchProductionKanban",
+        "type": 0,
+        "array": 0,
+        "value": 298
+      },
+      {
+        "name": "BST_VSM_WithdrawalKanban",
+        "type": 0,
+        "array": 0,
+        "value": 299
+      },
+      {
+        "name": "BST_VSM_BatchWithdrawalKanban",
+        "type": 0,
+        "array": 0,
+        "value": 300
+      },
+      {
+        "name": "BST_VSM_SignalKanban",
+        "type": 0,
+        "array": 0,
+        "value": 301
+      },
+      {
+        "name": "BST_VSM_KanbanPost",
+        "type": 0,
+        "array": 0,
+        "value": 302
+      },
+      {
+        "name": "BST_VSM_ShipmentArrowRight",
+        "type": 0,
+        "array": 0,
+        "value": 303
+      },
+      {
+        "name": "BST_VSM_ShipmentArrowLeft",
+        "type": 0,
+        "array": 0,
+        "value": 304
+      },
+      {
+        "name": "BST_VSM_PushArrowRight",
+        "type": 0,
+        "array": 0,
+        "value": 305
+      },
+      {
+        "name": "BST_VSM_PushArrowLeft",
+        "type": 0,
+        "array": 0,
+        "value": 306
+      },
+      {
+        "name": "BST_VSM_ElectronicInformationArrowRight",
+        "type": 0,
+        "array": 0,
+        "value": 307
+      },
+      {
+        "name": "BST_VSM_ElectronicInformationArrowLeft",
+        "type": 0,
+        "array": 0,
+        "value": 308
+      }
+    ]
+  },
+  {
+    "name": "CalendarInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "themeType",
+        "type": 202,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "isStartOnSunday",
+        "type": -1,
+        "array": 0,
+        "value": 2
+      },
+      {
+        "name": "displayTime",
+        "type": -6,
+        "array": 0,
+        "value": 3
+      },
+      {
+        "name": "showHours",
+        "type": -4,
+        "array": 1,
+        "value": 4
+      },
+      {
+        "name": "timestampBindings",
+        "type": 200,
+        "array": 1,
+        "value": 5
+      }
+    ]
+  },
+  {
+    "name": "AIRobotInfo",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "robotParentNodeID",
+        "type": 70,
+        "array": 1,
+        "value": 1
+      },
+      {
+        "name": "robotChildNodeID",
+        "type": 70,
+        "array": 1,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "TimestampBinding",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "time",
+        "type": -6,
+        "array": 0,
+        "value": 1
+      },
+      {
+        "name": "data",
+        "type": 201,
+        "array": 0,
+        "value": 2
+      }
+    ]
+  },
+  {
+    "name": "CalendarTimestampData",
+    "kind": 2,
+    "fields": [
+      {
+        "name": "color",
+        "type": -4,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  },
+  {
+    "name": "CalendarThemeType",
+    "kind": 0,
+    "fields": [
+      {
+        "name": "Classic",
+        "type": 0,
+        "array": 0,
+        "value": 0
+      },
+      {
+        "name": "Business",
+        "type": 0,
+        "array": 0,
+        "value": 1
+      }
+    ]
+  }
+]

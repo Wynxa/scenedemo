@@ -8,6 +8,13 @@ class HazardRuntimePathsConfig:
     context_policy: str = ""
     model_cache_dir: str = ""
 
+    def __init__(self, **kwargs):
+        # Tolerate unknown keys (e.g. rule_extraction_service) for forward
+        # compatibility; known keys are applied, extras are ignored.
+        for key in ("checkpoint", "prototype_inventory", "context_policy", "model_cache_dir"):
+            if key in kwargs:
+                setattr(self, key, kwargs[key])
+
 
 @dataclass
 class HazardModelConfig:

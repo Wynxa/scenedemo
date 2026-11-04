@@ -308,7 +308,10 @@ body::after {
   background: var(--navy-800) !important;
   border: 1px solid var(--tech-border) !important;
 }
-.el-select-dropdown__item { color: var(--tech-text-secondary); }
+.el-select-dropdown__item { color: #c2e2f2; }
+.el-dropdown-menu__item { color: #c2e2f2 !important; }
+.el-select-dropdown__item.is-disabled,
+.el-dropdown-menu__item.is-disabled { color: var(--tech-text-faint) !important; }
 .el-select-dropdown__item.is-hovering,
 .el-dropdown-menu__item:not(.is-disabled):hover {
   background: rgba(25, 200, 255, 0.12) !important;
@@ -338,6 +341,22 @@ body::after {
   background: transparent;
   font-size: var(--text-sm);
 }
+.el-table,
+.el-table__inner-wrapper,
+.el-table__body-wrapper,
+.el-table__header-wrapper,
+.el-table table,
+.el-table tr,
+.el-table td.el-table__cell,
+.el-table th.el-table__cell {
+  background-color: transparent !important;
+}
+.el-table::before,
+.el-table::after,
+.el-table__inner-wrapper::before {
+  display: none !important;
+}
+
 .el-table th.el-table__cell {
   background: linear-gradient(180deg, rgba(18, 60, 96, 0.85), rgba(12, 48, 78, 0.75)) !important;
   border-bottom: 1px solid var(--tech-border) !important;
@@ -347,6 +366,13 @@ body::after {
   color: var(--tech-text-primary);
 }
 .el-table th.el-table__cell .cell { color: var(--tech-text-primary); }
+.el-table--striped .el-table__body tr.el-table__row--striped td.el-table__cell {
+  background: rgba(25, 200, 255, 0.035) !important;
+}
+.el-table__body tr > td.el-table__cell {
+  background-color: transparent;
+}
+
 .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
   background: rgba(25, 200, 255, 0.07) !important;
 }
@@ -399,8 +425,8 @@ body::after {
 .el-step__line { background-color: var(--tech-border-faint) !important; }
 .el-step__icon {
   background: rgba(10, 39, 65, 0.9);
-  border-color: var(--tech-border-faint);
-  color: var(--tech-text-faint);
+  border-color: var(--tech-border);
+  color: var(--tech-text-secondary);
 }
 .el-step__head.is-finish { color: var(--green-tech); border-color: var(--green-tech); }
 .el-step__head.is-process {
@@ -411,7 +437,8 @@ body::after {
 
 /* Progress */
 .el-progress__text { color: var(--tech-text-secondary) !important; }
-.el-progress-bar__outer { background-color: rgba(6, 21, 37, 0.8) !important; }
+.el-progress-bar__outer { background-color: rgba(40, 190, 255, 0.15) !important; }
+.el-progress-bar__inner { background: linear-gradient(90deg, #19c8ff, #49e6ff) !important; }
 
 /* Form */
 .el-form-item__label {
@@ -432,17 +459,19 @@ body::after {
 .el-pager li.btn-prev, .el-pager li.btn-next { background: rgba(12, 48, 78, 0.6) !important; }
 
 /* Checkbox / Radio */
-.el-checkbox__label { color: var(--tech-text-secondary) !important; }
+.el-checkbox__label { color: #c2e2f2 !important; }
+.el-checkbox__input.is-checked + .el-checkbox__label { color: var(--cyan-400) !important; }
 .el-radio-button__inner {
   background: rgba(10, 39, 65, 0.8) !important;
-  border-color: var(--tech-border-faint) !important;
-  color: var(--tech-text-secondary) !important;
+  border-color: var(--tech-border) !important;
+  color: #c2e2f2 !important;
 }
 .el-radio-button__original-radio:checked + .el-radio-button__inner {
-  background: rgba(25, 200, 255, 0.16) !important;
-  border-color: var(--cyan-500) !important;
-  color: var(--cyan-400) !important;
-  box-shadow: -1px 0 0 0 var(--cyan-500), var(--glow-cyan-soft) !important;
+  background: rgba(25, 200, 255, 0.28) !important;
+  border-color: var(--cyan-400) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+  box-shadow: -1px 0 0 0 var(--cyan-400), var(--glow-cyan-soft) !important;
 }
 .el-checkbox__inner {
   background: rgba(6, 21, 37, 0.7);
@@ -682,3 +711,73 @@ body::after {
   50% { box-shadow: 0 0 14px rgba(25, 200, 255, 0.55); }
 }
 .tech-breathe { animation: tech-breathe 2.2s ease-in-out infinite; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   Page height fill: page roots stretch to viewport, last panel absorbs
+   ══════════════════════════════════════════════════════════════════════ */
+.cockpit-page, .rule-source-page, .video-pipeline-page, .pipeline-page,
+.dataset-page, .dataset-detail, .result-list-page, .result-detail,
+.task-page, .model-page, .model-compare, .model-training,
+.report-page, .report-detail, .rules-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.cockpit-page > .el-card:not(.page-steps),
+.rule-source-page > .el-card,
+.video-pipeline-page > .el-card,
+.pipeline-page > .el-card,
+.dataset-page > .el-card,
+.dataset-detail > .el-card,
+.result-list-page > .el-card,
+.result-detail > .el-card,
+.task-page > .el-card,
+.model-page > .el-card,
+.model-compare > .el-card,
+.model-training > .el-card,
+.report-page > .el-card,
+.report-detail > .el-card,
+.rules-page > .el-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.cockpit-page > .el-card:last-child,
+.rule-source-page > .el-card:last-child,
+.video-pipeline-page > .el-card:last-child,
+.pipeline-page > .el-card:last-child,
+.dataset-page > .el-card:last-child,
+.dataset-detail > .el-card:last-child,
+.result-list-page > .el-card:last-child,
+.result-detail > .el-card:last-child,
+.task-page > .el-card:last-child,
+.model-page > .el-card:last-child,
+.model-compare > .el-card:last-child,
+.model-training > .el-card:last-child,
+.report-page > .el-card:last-child,
+.report-detail > .el-card:last-child,
+.rules-page > .el-card:last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+.cockpit-page > .el-card:last-child > .el-card__body,
+.rule-source-page > .el-card:last-child > .el-card__body,
+.video-pipeline-page > .el-card:last-child > .el-card__body,
+.pipeline-page > .el-card:last-child > .el-card__body,
+.dataset-page > .el-card:last-child > .el-card__body,
+.dataset-detail > .el-card:last-child > .el-card__body,
+.result-list-page > .el-card:last-child > .el-card__body,
+.result-detail > .el-card:last-child > .el-card__body,
+.task-page > .el-card:last-child > .el-card__body,
+.model-page > .el-card:last-child > .el-card__body,
+.model-compare > .el-card:last-child > .el-card__body,
+.model-training > .el-card:last-child > .el-card__body,
+.report-page > .el-card:last-child > .el-card__body,
+.report-detail > .el-card:last-child > .el-card__body,
+.rules-page > .el-card:last-child > .el-card__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}

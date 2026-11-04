@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "video": {
+      "x": 24,
+      "y": 130,
+      "w": 260,
+      "h": 132,
+      "table": "video_asset",
+      "fields": [
+        "PK id"
+      ]
+    },
+    "frame": {
+      "x": 444,
+      "y": 130,
+      "w": 260,
+      "h": 132,
+      "table": "video_frame",
+      "fields": [
+        "PK id · FK video_id",
+        "FK image_asset_id"
+      ]
+    },
+    "image": {
+      "x": 864,
+      "y": 130,
+      "w": 260,
+      "h": 132,
+      "table": "image_asset",
+      "fields": [
+        "PK id",
+        "dataset_id"
+      ]
+    },
+    "dataset": {
+      "x": 1284,
+      "y": 130,
+      "w": 260,
+      "h": 132,
+      "table": "dataset",
+      "fields": [
+        "PK id"
+      ]
+    },
+    "rule": {
+      "x": 24,
+      "y": 440,
+      "w": 260,
+      "h": 132,
+      "table": "hazard_rule",
+      "fields": [
+        "PK id · context_id",
+        "version"
+      ]
+    },
+    "model": {
+      "x": 444,
+      "y": 440,
+      "w": 260,
+      "h": 132,
+      "table": "model_registry",
+      "fields": [
+        "PK id · version"
+      ]
+    },
+    "task": {
+      "x": 864,
+      "y": 440,
+      "w": 260,
+      "h": 132,
+      "table": "inference_task",
+      "fields": [
+        "PK id · FK image_id",
+        "FK parent_task_id"
+      ]
+    },
+    "stage": {
+      "x": 1284,
+      "y": 440,
+      "w": 260,
+      "h": 132,
+      "table": "inference_stage_run",
+      "fields": [
+        "PK id · FK task_id",
+        "model_id"
+      ]
+    },
+    "user": {
+      "x": 24,
+      "y": 770,
+      "w": 260,
+      "h": 132,
+      "table": "sys_user",
+      "fields": [
+        "PK user_id"
+      ]
+    },
+    "report": {
+      "x": 444,
+      "y": 770,
+      "w": 260,
+      "h": 132,
+      "table": "evaluation_report",
+      "fields": [
+        "PK id · task_id",
+        "creator_id"
+      ]
+    },
+    "object": {
+      "x": 864,
+      "y": 770,
+      "w": 260,
+      "h": 132,
+      "table": "detected_object",
+      "fields": [
+        "PK id · FK stage_run_id",
+        "FK task_id"
+      ]
+    },
+    "relation": {
+      "x": 1284,
+      "y": 770,
+      "w": 260,
+      "h": 132,
+      "table": "scene_graph_relation",
+      "fields": [
+        "PK id · FK stage_run_id",
+        "FK subject_object_id",
+        "FK object_object_id"
+      ]
+    },
+    "summary": {
+      "x": 444,
+      "y": 1100,
+      "w": 260,
+      "h": 132,
+      "table": "hazard_image_summary",
+      "fields": [
+        "PK id · FK task_id"
+      ]
+    },
+    "risk": {
+      "x": 864,
+      "y": 1100,
+      "w": 260,
+      "h": 132,
+      "table": "hazard_reasoning_result",
+      "fields": [
+        "PK id · FK stage_run_id",
+        "FK worker_object_id",
+        "context_id"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "from": "video",
+      "to": "frame",
+      "relation": "包含",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "image",
+      "to": "frame",
+      "relation": "对应",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "dataset",
+      "to": "image",
+      "relation": "归属",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "business_reference"
+    },
+    {
+      "from": "image",
+      "to": "task",
+      "relation": "分析",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "task",
+      "to": "stage",
+      "relation": "包含",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "stage",
+      "to": "object",
+      "relation": "产生",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "stage",
+      "to": "relation",
+      "relation": "记录",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "stage",
+      "to": "risk",
+      "relation": "输出",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "object",
+      "to": "relation",
+      "relation": "主体",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "object",
+      "to": "relation",
+      "relation": "客体",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "object",
+      "to": "risk",
+      "relation": "工人",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "task",
+      "to": "summary",
+      "relation": "汇总",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "kind": "foreign_key"
+    },
+    {
+      "from": "model",
+      "to": "stage",
+      "relation": "引用",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "business_reference"
+    },
+    {
+      "from": "task",
+      "to": "report",
+      "relation": "生成",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "business_reference"
+    },
+    {
+      "from": "user",
+      "to": "report",
+      "relation": "创建",
+      "cardinality": [
+        "0..1",
+        "N"
+      ],
+      "kind": "business_reference"
+    },
+    {
+      "from": "rule",
+      "to": "risk",
+      "relation": "上下文关联",
+      "cardinality": [
+        "N",
+        "N"
+      ],
+      "kind": "business_reference"
+    }
+  ],
+  "native_roundtrip": "PASS",
+  "source_unchanged": true
+}

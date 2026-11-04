@@ -1,0 +1,1970 @@
+[
+  {
+    "k": "rect",
+    "x": 0,
+    "y": 0,
+    "w": 1800,
+    "h": 1530,
+    "fill": "#FFFFFF",
+    "stroke": "#FFFFFF",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 40,
+    "y": 20,
+    "w": 1500,
+    "h": 54,
+    "s": "施工现场不安全行为识别与风险推理系统",
+    "size": 36,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "left"
+  },
+  {
+    "k": "text",
+    "x": 42,
+    "y": 80,
+    "w": 1500,
+    "h": 30,
+    "s": "系统架构  /  SceneDemo   ·   依据当前代码与本地算法配置整理   ·   2026.11",
+    "size": 18,
+    "color": "#52667E",
+    "bold": false,
+    "align": "left"
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 130,
+    "w": 1500,
+    "h": 116,
+    "fill": "#F5F8FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 130,
+    "w": 150,
+    "h": 116,
+    "fill": "#E4EDFA",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 143,
+    "w": 134,
+    "h": 26,
+    "s": "01",
+    "size": 16,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 163.0,
+    "w": 134,
+    "h": 45,
+    "s": "用户接入层",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 201,
+    "w": 134,
+    "h": 30,
+    "s": "Browser / B/S",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 215.0,
+    "y": 154,
+    "w": 313.0,
+    "h": 68,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 223.0,
+    "y": 162,
+    "w": 297.0,
+    "h": 32,
+    "s": "图像输入",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 225.0,
+    "y": 197,
+    "w": 293.0,
+    "h": 19,
+    "s": "单张图像 / 图像数据集",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 544.0,
+    "y": 154,
+    "w": 313.0,
+    "h": 68,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 552.0,
+    "y": 162,
+    "w": 297.0,
+    "h": 32,
+    "s": "视频输入",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 554.0,
+    "y": 197,
+    "w": 293.0,
+    "h": 19,
+    "s": "上传视频 / 抽帧采样",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 873.0,
+    "y": 154,
+    "w": 313.0,
+    "h": 68,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 881.0,
+    "y": 162,
+    "w": 297.0,
+    "h": 32,
+    "s": "规范文档输入",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 883.0,
+    "y": 197,
+    "w": 293.0,
+    "h": 19,
+    "s": "PDF / DOCX / TXT / MD",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1202.0,
+    "y": 154,
+    "w": 313.0,
+    "h": 68,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1210.0,
+    "y": 162,
+    "w": 297.0,
+    "h": 32,
+    "s": "浏览器访问",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1212.0,
+    "y": 197,
+    "w": 293.0,
+    "h": 19,
+    "s": "工作台 / 智慧监控大屏",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 282,
+    "w": 1500,
+    "h": 132,
+    "fill": "#F5F8FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 282,
+    "w": 150,
+    "h": 132,
+    "fill": "#E4EDFA",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 295,
+    "w": 134,
+    "h": 26,
+    "s": "02",
+    "size": 16,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 323.0,
+    "w": 134,
+    "h": 45,
+    "s": "前端展示层",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 369,
+    "w": 134,
+    "h": 30,
+    "s": "Vue 3 + Vite",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 215.0,
+    "y": 306,
+    "w": 313.0,
+    "h": 84,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 223.0,
+    "y": 314,
+    "w": 297.0,
+    "h": 32,
+    "s": "检测与推理",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 225.0,
+    "y": 349,
+    "w": 293.0,
+    "h": 35,
+    "s": "检测任务 / 场景图 / 视频链路",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 544.0,
+    "y": 306,
+    "w": 313.0,
+    "h": 84,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 552.0,
+    "y": 314,
+    "w": 297.0,
+    "h": 32,
+    "s": "结果与报告",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 554.0,
+    "y": 349,
+    "w": 293.0,
+    "h": 35,
+    "s": "目标框 / 关系图 / 风险结果",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 873.0,
+    "y": 306,
+    "w": 313.0,
+    "h": 84,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 881.0,
+    "y": 314,
+    "w": 297.0,
+    "h": 32,
+    "s": "规则管理",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 883.0,
+    "y": 349,
+    "w": 293.0,
+    "h": 35,
+    "s": "规则来源 / 危险规则库",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1202.0,
+    "y": 306,
+    "w": 313.0,
+    "h": 84,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1210.0,
+    "y": 314,
+    "w": 297.0,
+    "h": 32,
+    "s": "模型与看板",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1212.0,
+    "y": 349,
+    "w": 293.0,
+    "h": 35,
+    "s": "模型注册 / 对比 / 统计大屏",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 216,
+    "y": 391,
+    "w": 1300,
+    "h": 20,
+    "s": "Vue Router  ·  Pinia  ·  Element Plus  ·  Axios  ·  ECharts",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        870,
+        246
+      ],
+      [
+        870,
+        280
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        870,
+        414
+      ],
+      [
+        870,
+        452
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "text",
+    "x": 900,
+    "y": 417,
+    "w": 560,
+    "h": 28,
+    "s": "REST / JSON  ·  JWT 鉴权  ·  Socket.IO 进度通知",
+    "size": 15,
+    "color": "#4879BE",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 454,
+    "w": 1500,
+    "h": 166,
+    "fill": "#F5F8FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 454,
+    "w": 150,
+    "h": 166,
+    "fill": "#E4EDFA",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 467,
+    "w": 134,
+    "h": 26,
+    "s": "03",
+    "size": 16,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 512.0,
+    "w": 134,
+    "h": 45,
+    "s": "后端服务层",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 575,
+    "w": 134,
+    "h": 30,
+    "s": "Flask :5000",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 215.0,
+    "y": 480,
+    "w": 313.0,
+    "h": 90,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 223.0,
+    "y": 488,
+    "w": 297.0,
+    "h": 32,
+    "s": "资源与业务 API",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 225.0,
+    "y": 523,
+    "w": 293.0,
+    "h": 41,
+    "s": "认证 / 数据集 / 图像 / 视频",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 544.0,
+    "y": 480,
+    "w": 313.0,
+    "h": 90,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 552.0,
+    "y": 488,
+    "w": 297.0,
+    "h": 32,
+    "s": "任务与结果编排",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 554.0,
+    "y": 523,
+    "w": 293.0,
+    "h": 41,
+    "s": "任务状态 / 分阶段结果入库",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 873.0,
+    "y": 480,
+    "w": 313.0,
+    "h": 90,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 881.0,
+    "y": 488,
+    "w": 297.0,
+    "h": 32,
+    "s": "规则来源与发布",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 883.0,
+    "y": 523,
+    "w": 293.0,
+    "h": 41,
+    "s": "解析 / 抽取 / 编译 / 校验",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1202.0,
+    "y": 480,
+    "w": 313.0,
+    "h": 90,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1210.0,
+    "y": 488,
+    "w": 297.0,
+    "h": 32,
+    "s": "模型与报告服务",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1212.0,
+    "y": 523,
+    "w": 293.0,
+    "h": 41,
+    "s": "注册 / 激活 / 报告导出",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 215,
+    "y": 582,
+    "w": 1300,
+    "h": 24,
+    "fill": "#EAF0F8",
+    "stroke": "#EAF0F8",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 215,
+    "y": 582,
+    "w": 1300,
+    "h": 24,
+    "s": "图像链路：有界后台线程池（默认 1 worker）     视频链路：后台线程逐帧执行     模型实例缓存复用",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        870,
+        620
+      ],
+      [
+        870,
+        654
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 656,
+    "w": 1500,
+    "h": 422,
+    "fill": "#F5F8FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 656,
+    "w": 150,
+    "h": 422,
+    "fill": "#E4EDFA",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 669,
+    "w": 134,
+    "h": 26,
+    "s": "04",
+    "size": 16,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 842.0,
+    "w": 134,
+    "h": 45,
+    "s": "算法与规则层",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1033,
+    "w": 134,
+    "h": 30,
+    "s": "PyTorch / CPU、GPU",
+    "size": 13,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 217,
+    "y": 670,
+    "w": 1280,
+    "h": 27,
+    "s": "A  视觉推理主链路    ·    算法适配器在 Flask 进程内加载模型",
+    "size": 18,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "left"
+  },
+  {
+    "k": "rect",
+    "x": 220,
+    "y": 710,
+    "w": 294,
+    "h": 92,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 228,
+    "y": 718,
+    "w": 278,
+    "h": 32,
+    "s": "图像 / 视频采样帧",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 230,
+    "y": 753,
+    "w": 274,
+    "h": 43,
+    "s": "OpenCV 抽帧 → 图像资产",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 552,
+    "y": 710,
+    "w": 294,
+    "h": 92,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 560,
+    "y": 718,
+    "w": 278,
+    "h": 32,
+    "s": "分层目标检测",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 562,
+    "y": 753,
+    "w": 274,
+    "h": 43,
+    "s": "STW PPE + YOLO / NMS",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 884,
+    "y": 710,
+    "w": 294,
+    "h": 92,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 892,
+    "y": 718,
+    "w": 278,
+    "h": 32,
+    "s": "场景图生成",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 894,
+    "y": 753,
+    "w": 274,
+    "h": 43,
+    "s": "HTCL：对象 → 关系三元组",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1216,
+    "y": 710,
+    "w": 294,
+    "h": 92,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1224,
+    "y": 718,
+    "w": 278,
+    "h": 32,
+    "s": "风险推理",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1226,
+    "y": 753,
+    "w": 274,
+    "h": 43,
+    "s": "上下文策略 + BERT 双编码器",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        514,
+        756
+      ],
+      [
+        549,
+        756
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        846,
+        756
+      ],
+      [
+        881,
+        756
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        1178,
+        756
+      ],
+      [
+        1213,
+        756
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "text",
+    "x": 220,
+    "y": 812,
+    "w": 1284,
+    "h": 30,
+    "s": "输出：检测对象 / 边界框 → 主体–谓词–客体关系 → 工人级风险、置信度与图像级汇总 → 展示与报告",
+    "size": 17,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 217,
+    "y": 866,
+    "w": 1280,
+    "h": 28,
+    "s": "B  规范知识转规则链路    ·    Candidate-Path 为独立 HTTP 服务（默认 :5100）",
+    "size": 18,
+    "color": "#287D83",
+    "bold": true,
+    "align": "left"
+  },
+  {
+    "k": "rect",
+    "x": 220,
+    "y": 912,
+    "w": 230,
+    "h": 94,
+    "fill": "#F5FBFA",
+    "stroke": "#287D83",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 228,
+    "y": 920,
+    "w": 214,
+    "h": 32,
+    "s": "文档解析与分条",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 230,
+    "y": 955,
+    "w": 210,
+    "h": 45,
+    "s": "扫描页可选 Qwen OCR",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 485,
+    "y": 912,
+    "w": 230,
+    "h": 94,
+    "fill": "#F5FBFA",
+    "stroke": "#287D83",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 493,
+    "y": 920,
+    "w": 214,
+    "h": 32,
+    "s": "规范要素抽取",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 495,
+    "y": 955,
+    "w": 210,
+    "h": 45,
+    "s": "Candidate-Path NER",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 750,
+    "y": 912,
+    "w": 230,
+    "h": 94,
+    "fill": "#F5FBFA",
+    "stroke": "#287D83",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 758,
+    "y": 920,
+    "w": 214,
+    "h": 32,
+    "s": "规则编译与校验",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 760,
+    "y": 955,
+    "w": 210,
+    "h": 45,
+    "s": "PPE / 视觉谓词映射",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1015,
+    "y": 912,
+    "w": 230,
+    "h": 94,
+    "fill": "#F5FBFA",
+    "stroke": "#287D83",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1023,
+    "y": 920,
+    "w": 214,
+    "h": 32,
+    "s": "人工编辑与发布",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1025,
+    "y": 955,
+    "w": 210,
+    "h": 45,
+    "s": "草稿 / 版本快照 / 回滚",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1280,
+    "y": 912,
+    "w": 230,
+    "h": 94,
+    "fill": "#F5FBFA",
+    "stroke": "#287D83",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1288,
+    "y": 920,
+    "w": 214,
+    "h": 32,
+    "s": "生效策略 JSON",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1290,
+    "y": 955,
+    "w": 210,
+    "h": 45,
+    "s": "active / context policies",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        450,
+        959
+      ],
+      [
+        482,
+        959
+      ]
+    ],
+    "color": "#287D83",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        715,
+        959
+      ],
+      [
+        747,
+        959
+      ]
+    ],
+    "color": "#287D83",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        980,
+        959
+      ],
+      [
+        1012,
+        959
+      ]
+    ],
+    "color": "#287D83",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        1245,
+        959
+      ],
+      [
+        1277,
+        959
+      ]
+    ],
+    "color": "#287D83",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        1395,
+        912
+      ],
+      [
+        1395,
+        858
+      ],
+      [
+        1488,
+        858
+      ],
+      [
+        1488,
+        804
+      ]
+    ],
+    "color": "#287D83",
+    "dash": false,
+    "head": true
+  },
+  {
+    "k": "text",
+    "x": 1186,
+    "y": 850,
+    "w": 200,
+    "h": 25,
+    "s": "运行时读取规则",
+    "size": 15,
+    "color": "#287D83",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 220,
+    "y": 1031,
+    "w": 1284,
+    "h": 26,
+    "s": "规则发布更新当前上下文策略；风险推理同时读取模型权重、风险原型库和规则配置。",
+    "size": 17,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "line",
+    "points": [
+      [
+        870,
+        1078
+      ],
+      [
+        870,
+        1112
+      ]
+    ],
+    "color": "#4879BE",
+    "dash": false,
+    "head": false
+  },
+  {
+    "k": "text",
+    "x": 898,
+    "y": 1081,
+    "w": 560,
+    "h": 27,
+    "s": "SQLAlchemy 持久化 / 本地文件读写",
+    "size": 15,
+    "color": "#4879BE",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 1114,
+    "w": 1500,
+    "h": 148,
+    "fill": "#F5F8FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 1114,
+    "w": 150,
+    "h": 148,
+    "fill": "#E4EDFA",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1127,
+    "w": 134,
+    "h": 26,
+    "s": "05",
+    "size": 16,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1163.0,
+    "w": 134,
+    "h": 45,
+    "s": "数据资源层",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1217,
+    "w": 134,
+    "h": 30,
+    "s": "结构化数据 + 文件",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 215.0,
+    "y": 1140,
+    "w": 313.0,
+    "h": 94,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 223.0,
+    "y": 1148,
+    "w": 297.0,
+    "h": 32,
+    "s": "关系数据库",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 225.0,
+    "y": 1183,
+    "w": 293.0,
+    "h": 45,
+    "s": "MySQL / SQLAlchemy\n用户、资产、任务、阶段结果、报告",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 544.0,
+    "y": 1140,
+    "w": 313.0,
+    "h": 94,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 552.0,
+    "y": 1148,
+    "w": 297.0,
+    "h": 32,
+    "s": "媒体与结果文件",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 554.0,
+    "y": 1183,
+    "w": 293.0,
+    "h": 45,
+    "s": "uploads / 视频帧 / 可视化图\n报告导出文件",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 873.0,
+    "y": 1140,
+    "w": 313.0,
+    "h": 94,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 881.0,
+    "y": 1148,
+    "w": 297.0,
+    "h": 32,
+    "s": "模型资源",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 883.0,
+    "y": 1183,
+    "w": 293.0,
+    "h": 45,
+    "s": "checkpoints / resources\n检测、场景图、推理及 NER 权重",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1202.0,
+    "y": 1140,
+    "w": 313.0,
+    "h": 94,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1210.0,
+    "y": 1148,
+    "w": 297.0,
+    "h": 32,
+    "s": "规则与知识资源",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1212.0,
+    "y": 1183,
+    "w": 293.0,
+    "h": 45,
+    "s": "生效策略 / 草稿 / 历史版本\n视觉词表、上下文目录、风险原型",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 1298,
+    "w": 1500,
+    "h": 120,
+    "fill": "#F5F8FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "rect",
+    "x": 40,
+    "y": 1298,
+    "w": 150,
+    "h": 120,
+    "fill": "#E4EDFA",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1311,
+    "w": 134,
+    "h": 26,
+    "s": "06",
+    "size": 16,
+    "color": "#4879BE",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1333.0,
+    "w": 134,
+    "h": 45,
+    "s": "运行支撑层",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 48,
+    "y": 1373,
+    "w": 134,
+    "h": 30,
+    "s": "本地运行 / 容器部署",
+    "size": 14,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 215.0,
+    "y": 1323,
+    "w": 422.6666666666667,
+    "h": 70,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 223.0,
+    "y": 1331,
+    "w": 406.6666666666667,
+    "h": 32,
+    "s": "基础运行环境",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 225.0,
+    "y": 1366,
+    "w": 402.6666666666667,
+    "h": 21,
+    "s": "Python / Node.js / CPU 或 CUDA",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 653.6666666666667,
+    "y": 1323,
+    "w": 422.6666666666667,
+    "h": 70,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 661.6666666666667,
+    "y": 1331,
+    "w": 406.6666666666667,
+    "h": 32,
+    "s": "访问与静态服务",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 663.6666666666667,
+    "y": 1366,
+    "w": 402.6666666666667,
+    "h": 21,
+    "s": "Vite 开发代理 / Nginx 部署",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1092.3333333333335,
+    "y": 1323,
+    "w": 422.6666666666667,
+    "h": 70,
+    "fill": "#FFFFFF",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1100.3333333333335,
+    "y": 1331,
+    "w": 406.6666666666667,
+    "h": 32,
+    "s": "异步扩展配置",
+    "size": 21,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1102.3333333333335,
+    "y": 1366,
+    "w": 402.6666666666667,
+    "h": 21,
+    "s": "Redis + Celery（容器方案）",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1570,
+    "y": 130,
+    "w": 190,
+    "h": 490,
+    "fill": "#F2F6FC",
+    "stroke": "#4879BE",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 152,
+    "w": 166,
+    "h": 44,
+    "s": "通用支撑",
+    "size": 25,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 222,
+    "w": 166,
+    "h": 28,
+    "s": "身份与访问",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 253,
+    "w": 170,
+    "h": 42,
+    "s": "登录 / JWT / 路由守卫",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 313,
+    "w": 166,
+    "h": 28,
+    "s": "任务可追溯",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 344,
+    "w": 170,
+    "h": 42,
+    "s": "阶段状态 / 错误记录",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 404,
+    "w": 166,
+    "h": 28,
+    "s": "模型与配置",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 435,
+    "w": 170,
+    "h": 42,
+    "s": "运行参数 / 权重路径",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 495,
+    "w": 166,
+    "h": 28,
+    "s": "规则版本",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 526,
+    "w": 170,
+    "h": 42,
+    "s": "快照 / 哈希 / 回滚",
+    "size": 15,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "rect",
+    "x": 1570,
+    "y": 656,
+    "w": 190,
+    "h": 762,
+    "fill": "#F7F9FC",
+    "stroke": "#B5C9E2",
+    "lw": 1.5,
+    "dash": false
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 674,
+    "w": 166,
+    "h": 42,
+    "s": "实现边界",
+    "size": 24,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 748,
+    "w": 166,
+    "h": 30,
+    "s": "视频处理",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 787,
+    "w": 170,
+    "h": 52,
+    "s": "抽帧后逐帧推理\n按帧查看结果",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 873,
+    "w": 166,
+    "h": 30,
+    "s": "模型训练",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 912,
+    "w": 170,
+    "h": 52,
+    "s": "训练任务为演示占位\n注册与推理已实现",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 998,
+    "w": 166,
+    "h": 30,
+    "s": "外部模型",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 1037,
+    "w": 170,
+    "h": 52,
+    "s": "Qwen 为可选辅助\n用于 OCR 与补全",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 1123,
+    "w": 166,
+    "h": 30,
+    "s": "任务调度",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 1162,
+    "w": 170,
+    "h": 52,
+    "s": "主推理使用线程池\nCelery 为扩展配置",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1582,
+    "y": 1248,
+    "w": 166,
+    "h": 30,
+    "s": "部署关系",
+    "size": 20,
+    "color": "#1E3452",
+    "bold": true,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 1580,
+    "y": 1287,
+    "w": 170,
+    "h": 52,
+    "s": "三段视觉算法\n在后端进程内调用",
+    "size": 16,
+    "color": "#52667E",
+    "bold": false,
+    "align": "center"
+  },
+  {
+    "k": "text",
+    "x": 42,
+    "y": 1445,
+    "w": 1716,
+    "h": 30,
+    "s": "箭头表示数据流或调用方向；数据与基础运行环境为上层提供支撑。规则发布经生效 JSON 文件桥接至风险推理。",
+    "size": 17,
+    "color": "#52667E",
+    "bold": false,
+    "align": "left"
+  },
+  {
+    "k": "text",
+    "x": 42,
+    "y": 1483,
+    "w": 1716,
+    "h": 26,
+    "s": "依据：frontend/src/router · backend/app/api、services、models · backend/algorithms · 当前 algorithm_runtime.json · docker-compose.yml",
+    "size": 14,
+    "color": "#52667E",
+    "bold": false,
+    "align": "left"
+  }
+]
