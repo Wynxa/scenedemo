@@ -3,6 +3,9 @@
 basedir = os.path.abspath(os.path.dirname(__file__))
 project_root = os.path.dirname(basedir)
 
+from dotenv import load_dotenv
+load_dotenv(os.path.join(project_root, ".env"), override=False)
+
 
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-in-production")
@@ -14,10 +17,17 @@ class Config:
     MAX_CONTENT_LENGTH = 100 * 1024 * 1024
     UPLOAD_FOLDER = os.path.join(project_root, "uploads")
     ALLOWED_IMAGE_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "bmp", "webp"}
+    ALLOWED_VIDEO_EXTENSIONS = {"mp4", "avi", "mov", "mkv", "wmv", "flv"}
+    MAX_VIDEO_SIZE = 200 * 1024 * 1024
+
+    # Video frame sampling
+    VIDEO_DEFAULT_SAMPLE_FPS = 1.0
+    VIDEO_MAX_FRAMES = 60
+    VIDEO_MIN_FRAMES = 5
 
     CHECKPOINT_FOLDER = os.path.join(project_root, "checkpoints")
     ENGINE_PATH = os.path.join(project_root, "engine")
-    ALGORITHM_RUNTIME_CONFIG = os.path.join(project_root, "instance", "algorithm_runtime.json")
+    ALGORITHM_RUNTIME_CONFIG = os.environ.get("ALGORITHM_RUNTIME_CONFIG", os.path.join(project_root, "instance", "algorithm_runtime.json"))
     ALGORITHM_SERVICES_ROOT = os.path.join(project_root, "algorithms")
 
     AUTO_INIT_DB = os.environ.get("AUTO_INIT_DB", "true")

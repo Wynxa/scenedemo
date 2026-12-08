@@ -1,0 +1,20 @@
+{
+  "original_nodes": 220,
+  "blank_template_nodes": 94,
+  "filled_text_nodes": 76,
+  "modified_geometry_nodes": 0,
+  "modified_colour_nodes": 0,
+  "modified_font_style_nodes": 0,
+  "modified_arrow_nodes": 0,
+  "native_roundtrip": "PASS",
+  "source_unchanged": true,
+  "bottom_up_order": [
+    "软硬件运行环境",
+    "基础设施与输入资源",
+    "技术框架",
+    "数据接入和算法与规则",
+    "基础数据与分析结果",
+    "后端服务体系",
+    "业务应用"
+  ]
+}

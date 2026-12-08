@@ -73,7 +73,7 @@
                 </el-tag>
               </div>
               <div class="worker-meta">
-                <span>置信度: {{ (det.confidence * 100).toFixed(1) }}%</span>
+                <span>置信度: {{ (det.confidence * 100).toFixed(2) }}%</span>
                 <span>风险: {{ det.riskSeverity.toFixed(2) }}</span>
               </div>
               <el-progress
@@ -102,12 +102,12 @@
                 <span class="risk-label">{{ riskLabels[riskKey] || riskKey }}</span>
                 <el-progress :percentage="Math.round(prob * 100)" :stroke-width="10"
                   :color="prob > 0.6 ? '#f56c6c' : '#e6a23c'" />
-                <span class="risk-value">{{ (prob * 100).toFixed(1) }}%</span>
+                <span class="risk-value">{{ (prob * 100).toFixed(2) }}%</span>
               </div>
               <div class="severity-gauge">
                 <span>综合风险等级</span>
                 <span class="severity-value" :style="{ color: selectedDet.riskSeverity > 0.7 ? '#f56c6c' : '#e6a23c' }">
-                  {{ (selectedDet.riskSeverity * 100).toFixed(1) }}%
+                  {{ (selectedDet.riskSeverity * 100).toFixed(2) }}%
                 </span>
               </div>
             </div>

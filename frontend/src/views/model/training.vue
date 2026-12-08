@@ -17,8 +17,8 @@
         <el-table-column label="指标" min-width="250">
           <template #default="{ row }">
             <template v-if="row.metricsJson?.behavior_f1">
-              行为F1: {{ (row.metricsJson.behavior_f1 * 100).toFixed(1) }}% |
-              风险F1: {{ ((row.metricsJson.risk_f1 || 0) * 100).toFixed(1) }}% |
+              行为F1: {{ (row.metricsJson.behavior_f1 * 100).toFixed(2) }}% |
+              风险F1: {{ ((row.metricsJson.risk_f1 || 0) * 100).toFixed(2) }}% |
               MAE: {{ row.metricsJson.severity_mae?.toFixed(4) }}
             </template>
             <span v-else style="color:#999">训练中...</span>

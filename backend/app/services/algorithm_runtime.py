@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 import json
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -37,7 +38,7 @@ def _expand_tokens(value: Any, backend_root: Path) -> Any:
 def load_algorithm_runtime_config(config_path: str | Path | None = None) -> AlgorithmRuntimeConfig:
     backend_root = Path(__file__).resolve().parents[2]
     if config_path is None:
-        config_path = backend_root / "instance" / "algorithm_runtime.json"
+        config_path = os.environ.get("ALGORITHM_RUNTIME_CONFIG") or backend_root / "instance" / "algorithm_runtime.json"
     config_path = Path(config_path)
     payload = json.loads(config_path.read_text(encoding="utf-8-sig"))
     payload = _expand_tokens(payload, backend_root)

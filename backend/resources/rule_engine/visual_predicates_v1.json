@@ -1,0 +1,24 @@
+{
+  "predicates": ["operating", "next_to", "using", "near", "standing_on"],
+  "objects": ["excavator", "unprotected_edge", "tools", "rebar_zone", "scaffold", "bricklaying_zone"],
+  "ppe": ["helmet", "vest", "gloves"],
+  "ppe_aliases": {
+    "安全帽": "helmet", "头盔": "helmet",
+    "安全带": "helmet_notes", "反光衣": "vest", "反光背心": "vest", "马甲": "vest",
+    "手套": "gloves", "防护手套": "gloves"
+  },
+  "predicate_aliases": {
+    "操作": "operating", "驾驶": "operating", "运转": "operating",
+    "临近": "next_to", "靠近": "next_to", "接近": "next_to", "邻近": "next_to",
+    "使用": "using", "站": "standing_on", "站立": "standing_on",
+    "位于": "near", "在旁": "near"
+  },
+  "object_aliases": {
+    "挖掘机": "excavator", "机械": "excavator", "吊车": "excavator",
+    "临边": "unprotected_edge", "边缘": "unprotected_edge", "坑边": "unprotected_edge", "洞口": "unprotected_edge",
+    "工具": "tools", "手持电动工具": "tools",
+    "钢筋": "rebar_zone", "钢筋作业区": "rebar_zone",
+    "脚手架": "scaffold", "架体": "scaffold",
+    "砌筑作业面": "bricklaying_zone", "砌体": "bricklaying_zone"
+  }
+}

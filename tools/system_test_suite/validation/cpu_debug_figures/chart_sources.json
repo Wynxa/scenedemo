@@ -1,0 +1,22 @@
+{
+  "charts": [
+    {
+      "name": "concurrency_curves",
+      "debug_or_partial": true
+    },
+    {
+      "name": "stability_curves",
+      "debug_or_partial": true
+    }
+  ],
+  "language": "Chinese",
+  "performance_source": "E:\\MasterDegree\\Experiment\\HTCL\\output\\scenedemo_system_tests_20261201\\validation_runs\\performance",
+  "performance_notes": [
+    "Each point averages per-round statistics; bars are the observed min/max across rounds, not a confidence interval.",
+    "Mean/P95 use successful observed completions only. See round_summary.csv for failures/rejections; throughput window includes reconciliation drain."
+  ],
+  "stability_source": "E:\\MasterDegree\\Experiment\\HTCL\\output\\scenedemo_system_tests_20261201\\validation_runs\\stability",
+  "stability_notes": [
+    "Raw samples only; no smoothing or replacement of missing values with zero. Drain after the planned time window is retained in the original log."
+  ]
+}

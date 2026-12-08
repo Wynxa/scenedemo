@@ -177,7 +177,7 @@ def load_word_vectors(root: str, wv_type: str, dim: int | str) -> tuple[dict[str
         fname_pt = fname + ".pt"
         print("loading word vectors from", fname_pt)
         try:
-            return torch.load(fname_pt, map_location=torch.device("cpu"))
+            return torch.load(fname_pt, map_location=torch.device("cpu"), weights_only=False)
         except Exception as exc:
             print("Error loading the model from {}{}".format(fname_pt, str(exc)))
             sys.exit(-1)

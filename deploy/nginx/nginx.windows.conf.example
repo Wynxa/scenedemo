@@ -1,0 +1,102 @@
+# SceneDemo 非 Docker 部署示例（Windows + Nginx）
+#
+# 使用方式：
+# 1. 将本文件复制为 <NGINX_HOME>/conf/nginx.conf，或将 http { ... } 内的内容合并到现有 nginx.conf。
+# 2. 将下方 E:/Deploy/scenedemo 替换为新机器上的实际项目路径。
+# 3. 先执行 `npm run build` 生成 frontend/dist，再启动 Flask 后端（127.0.0.1:5000）。
+# 4. 执行 nginx.exe -t，确认无误后执行 nginx.exe 或 nginx.exe -s reload。
+
+worker_processes  1;
+
+events {
+    worker_connections  1024;
+}
+
+http {
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    sendfile        on;
+    keepalive_timeout  65;
+    client_max_body_size 100m;
+
+    # Socket.IO / WebSocket 的连接头映射。
+    map $http_upgrade $connection_upgrade {
+        default upgrade;
+        ''      close;
+    }
+
+    upstream scenedemo_backend {
+        server 127.0.0.1:5000;
+        keepalive 16;
+    }
+
+    server {
+        listen 80;
+        server_name _;
+        charset utf-8;
+
+        # Vue 构建产物；请替换为新机器中的绝对路径。
+        root E:/Deploy/scenedemo/frontend/dist;
+        index index.html;
+
+        access_log logs/scenedemo.access.log;
+        error_log  logs/scenedemo.error.log warn;
+
+        # Vue Router history 模式回退。
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+
+        # Flask REST API；推理可能耗时较长，因此读写超时设为 15 分钟。
+        location /api/ {
+            proxy_pass http://scenedemo_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_connect_timeout 30s;
+            proxy_send_timeout 900s;
+            proxy_read_timeout 900s;
+        }
+
+        # Flask-SocketIO 默认路径。即使当前前端未启用实时订阅，保留该代理以支持检测任务进度推送。
+        location /socket.io/ {
+            proxy_pass http://scenedemo_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_read_timeout 900s;
+        }
+
+        # 为现有 /ws 路由约定保留的 WebSocket 代理。
+        location /ws/ {
+            proxy_pass http://scenedemo_backend;
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection $connection_upgrade;
+            proxy_set_header Host $host;
+            proxy_read_timeout 900s;
+        }
+
+        # 上传图像由 Flask 的 /uploads 路由读取，不能改为 Nginx 静态 root。
+        location /uploads/ {
+            proxy_pass http://scenedemo_backend;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_read_timeout 900s;
+        }
+
+        # Vite 打包后的带哈希静态资源可长期缓存。
+        location /assets/ {
+            try_files $uri =404;
+            expires 30d;
+            add_header Cache-Control "public, immutable";
+        }
+    }
+}

@@ -1,0 +1,28 @@
+test_closed_loop_respects_inflight_limit (test_protocol.ProtocolTests.test_closed_loop_respects_inflight_limit) ... measure 4/4 C=2
+ok
+test_completion_wait_is_longer_than_enqueue_ack (test_protocol.ProtocolTests.test_completion_wait_is_longer_than_enqueue_ack) ... ok
+test_http_200_with_business_429_is_failure (test_protocol.ProtocolTests.test_http_200_with_business_429_is_failure) ... ok
+test_missing_gpu_is_null_not_zero (test_protocol.ProtocolTests.test_missing_gpu_is_null_not_zero) ... ok
+test_overload_is_not_counted_as_completed (test_protocol.ProtocolTests.test_overload_is_not_counted_as_completed) ... ok
+test_explicit_restart_repeats_and_never_uses_shell (test_restart_and_recovery.RecoveryTests.test_explicit_restart_repeats_and_never_uses_shell) ... Cold restart 1/3
+Cold restart 2/3
+Cold restart 3/3
+ok
+test_remote_target_cannot_restart_local_services (test_restart_and_recovery.RecoveryTests.test_remote_target_cannot_restart_local_services) ... ok
+test_stability_stops_when_post_outcome_has_no_task_id (test_restart_and_recovery.RecoveryTests.test_stability_stops_when_post_outcome_has_no_task_id) ... Stability warmup: 0 requests
+ok
+test_unknown_post_is_found_by_unique_name_without_retry (test_restart_and_recovery.RecoveryTests.test_unknown_post_is_found_by_unique_name_without_retry) ... ok
+test_unresolved_unknown_post_is_not_assumed_absent (test_restart_and_recovery.RecoveryTests.test_unresolved_unknown_post_is_not_assumed_absent) ... ok
+test_accuracy_requires_explicit_diagnostic_or_complete_review (test_scoring.ScoringTests.test_accuracy_requires_explicit_diagnostic_or_complete_review) ... ok
+test_global_matching_avoids_greedy_false_miss (test_scoring.ScoringTests.test_global_matching_avoids_greedy_false_miss) ... ok
+test_missed_unsafe_is_fn_and_missed_safe_is_not_fake_tn (test_scoring.ScoringTests.test_missed_unsafe_is_fn_and_missed_safe_is_not_fake_tn) ... ok
+test_pooled_counts_not_mean_of_percentages (test_scoring.ScoringTests.test_pooled_counts_not_mean_of_percentages) ... ok
+test_spurious_and_safe_worker_alarms_both_count (test_scoring.ScoringTests.test_spurious_and_safe_worker_alarms_both_count) ... ok
+test_unfinished_review_and_unknown_confirmation_are_rejected (test_scoring.ScoringTests.test_unfinished_review_and_unknown_confirmation_are_rejected) ... ok
+test_unlabeled_worker_and_duplicate_overlap_are_ignored (test_scoring.ScoringTests.test_unlabeled_worker_and_duplicate_overlap_are_ignored) ... ok
+test_unreported_hazard_is_not_silently_safe (test_scoring.ScoringTests.test_unreported_hazard_is_not_silently_safe) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.981s
+
+OK

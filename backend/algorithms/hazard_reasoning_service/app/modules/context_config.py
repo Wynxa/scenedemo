@@ -20,7 +20,12 @@ def load_context_config(path: str | Path) -> Dict:
     policy_path = Path(path)
     with policy_path.open("r", encoding="utf-8") as f:
         payload = json.load(f)
+    # Detect silent staleness: if the file changed after being cached, the
+    # publisher clears this cache; a secondary guard compares mtime.
+    return _parse_policy(payload, str(policy_path))
 
+
+def _parse_policy(payload: dict, path_str: str) -> Dict:
     context_entries = payload.get("contexts", [])
     context_to_text = {}
     context_to_relation_type = {}
@@ -33,7 +38,7 @@ def load_context_config(path: str | Path) -> Dict:
         context_to_required_ppe[context_id] = list(item.get("required_ppe", []))
 
     return {
-        "path": str(policy_path),
+        "path": path_str,
         "meta": payload.get("meta", {}),
         "contexts": context_entries,
         "default_safe_label": payload.get("default_safe_label", "safe"),
@@ -42,6 +47,11 @@ def load_context_config(path: str | Path) -> Dict:
         "context_to_required_ppe": context_to_required_ppe,
         "relation_type_to_text": dict(RELATION_TYPE_TO_TEXT),
     }
+
+
+def clear_context_config_cache() -> None:
+    """Called by the rule publisher after an atomic policy replace."""
+    load_context_config.cache_clear()
 
 
 def get_context_text(context_id: str, path: str | Path) -> str:

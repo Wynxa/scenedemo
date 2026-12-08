@@ -11,6 +11,7 @@ from app.models.inference import (
     SceneGraphRelation,
 )
 from app.models.model_registry import ModelRegistry
+from app.models.video import VideoAsset
 from app.utils.response import success
 from app.utils.auth import login_required
 
@@ -76,13 +77,39 @@ def get_stats():
     unsafe_images = HazardImageSummary.query.filter_by(has_unsafe_behavior=True).count()
     safe_images = total_summaries - unsafe_images
 
-    # Recent inference tasks
+    # Recent inference tasks (top-level only, exclude frame children)
     recent_tasks = (
         InferenceTask.query
+        .filter(InferenceTask.parent_task_id.is_(None))
         .order_by(InferenceTask.create_time.desc())
         .limit(8)
         .all()
     )
+
+    # Video / rule additions for cockpit overview
+    video_tasks = InferenceTask.query.filter_by(pipeline_type="video_pipeline").count()
+    image_tasks = InferenceTask.query.filter(
+        InferenceTask.parent_task_id.is_(None),
+        InferenceTask.pipeline_type != "video_pipeline",
+    ).count()
+    total_videos = VideoAsset.query.count()
+    high_risk_warnings = (
+        HazardReasoningResult.query
+        .filter(HazardReasoningResult.pred_score > 0.7)
+        .filter(HazardReasoningResult.unsafe_behavior_category != "safe")
+        .count()
+    )
+    try:
+        from app.services.rule_publish_service import list_versions, ACTIVE_PATH
+        rule_active_version = None
+        if ACTIVE_PATH.exists():
+            import json as _json
+            with open(ACTIVE_PATH, encoding="utf-8") as _fh:
+                rule_active_version = (_json.load(_fh).get("meta") or {}).get("version")
+        rule_version_count = len(list_versions())
+    except Exception:
+        rule_active_version = None
+        rule_version_count = 0
 
     return success({
         "totalImages": total_images,
@@ -101,6 +128,12 @@ def get_stats():
         "predicateDistribution": predicate_dist,
         "hazardDistribution": hazard_dist,
         "recentTasks": [t.to_dict() for t in recent_tasks],
+        "videoTasks": video_tasks,
+        "imageTasks": image_tasks,
+        "totalVideos": total_videos,
+        "highRiskWarnings": high_risk_warnings,
+        "ruleActiveVersion": rule_active_version,
+        "ruleVersionCount": rule_version_count,
     })
 
 

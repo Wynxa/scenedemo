@@ -45,12 +45,13 @@
             <span class="field-label">置信度</span>
             <span class="field-value mono">
               <el-progress
-                :percentage="(w.predScore || 0) * 100"
+                :percentage="Number(((w.predScore || 0) * 100).toFixed(2))"
                 :stroke-width="6"
-                :color="w.predScore > 0.5 ? '#ef4444' : '#22c55e'"
+                :show-text="false"
+                :color="w.predScore > 0.5 ? '#ff5c68' : '#21d6a3'"
                 style="width: 120px; display: inline-flex"
               />
-              <span style="margin-left: 8px">{{ ((w.predScore || 0) * 100).toFixed(1) }}%</span>
+              <span style="margin-left: 8px">{{ formatPct(w.predScore) }}</span>
             </span>
           </div>
 
@@ -83,6 +84,12 @@
 </template>
 
 <script setup>
+function formatPct(value) {
+  const n = Number(value)
+  if (!Number.isFinite(n)) return '-'
+  return (n * 100).toFixed(2) + '%'
+}
+
 import { WarningFilled, UserFilled } from '@element-plus/icons-vue'
 
 defineProps({
@@ -117,7 +124,7 @@ function formatCategory(cat) {
   align-items: center;
   gap: 12px;
   padding: 60px 0;
-  color: #94a3b8;
+  color: var(--tech-text-secondary);
 }
 
 .hazard-grid {
@@ -127,7 +134,7 @@ function formatCategory(cat) {
 }
 
 .hazard-card {
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--tech-border-faint);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -148,7 +155,7 @@ function formatCategory(cat) {
   gap: 6px;
   font-weight: 600;
   font-size: 14px;
-  color: #1e293b;
+  color: var(--tech-text-primary);
 }
 
 .hc-body {
@@ -165,12 +172,12 @@ function formatCategory(cat) {
 
 .field-label {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--tech-text-secondary);
 }
 
 .field-value {
   font-size: 13px;
-  color: #334155;
+  color: var(--tech-text-primary);
   font-weight: 500;
   max-width: 60%;
   text-align: right;
@@ -192,7 +199,7 @@ function formatCategory(cat) {
 
 .ppe-title {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--tech-text-secondary);
   margin-bottom: 4px;
 }
 
@@ -205,10 +212,10 @@ function formatCategory(cat) {
 .hc-scene {
   margin-top: 8px;
   padding: 8px 10px;
-  background: #f8fafc;
+  background: rgba(6, 21, 37, 0.5);
   border-radius: 4px;
   font-size: 12px;
-  color: #64748b;
+  color: var(--tech-text-secondary);
   line-height: 1.5;
 }
 </style>

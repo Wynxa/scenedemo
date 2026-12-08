@@ -44,15 +44,19 @@ def _behavior_label(category):
     return BEHAVIOR_LABEL_MAP.get(category, category or "未知")
 
 
-def _hazard_to_result_row(h):
+def _hazard_to_result_row(h, task_type="image", source_task_id=None):
     """Convert a HazardReasoningResult to the format the frontend result list expects."""
     return {
         "id": h.id,
+        "taskId": source_task_id,
+        "taskType": task_type,
         "imageId": h.image_id,
         "primaryBehavior": h.unsafe_behavior_category or "unknown",
         "primaryRisk": h.pred_major_label or "",
         "riskSeverity": round(h.pred_score, 4) if h.pred_score else 0.0,
         "confidence": round(h.pred_score, 4) if h.pred_score else 0.0,
+        "approvalStatus": "approved",
+        "timestamp": h.create_time.strftime("%Y-%m-%d %H:%M:%S") if h.create_time else None,
     }
 
 
@@ -153,21 +157,35 @@ def list_tasks():
     query = InferenceTask.query
     if status:
         query = query.filter_by(status=status)
+    # Only top-level business tasks (video frames hang under parents).
+    query = query.filter(InferenceTask.parent_task_id.is_(None))
     query = query.order_by(InferenceTask.create_time.desc())
 
     pagination = query.paginate(page=page, per_page=page_size, error_out=False)
 
     rows = []
     for t in pagination.items:
+        if t.pipeline_type == "video_pipeline":
+            child_ids = [c.id for c in InferenceTask.query.filter_by(parent_task_id=t.id).all()]
+            total_images = len(child_ids)
+            processed = sum(
+                1 for cid in child_ids
+                if (c := db.session.get(InferenceTask, cid)) and c.status == "completed"
+            )
+        else:
+            total_images = 1
+            processed = 1 if t.status == "completed" else 0
         rows.append({
             "id": t.id,
             "taskName": t.task_name,
             "imageId": t.image_id,
             "pipelineType": t.pipeline_type,
+            "taskType": "video" if t.pipeline_type == "video_pipeline" else "image",
             "status": t.status,
+            "approvalStatus": t.approval_status or ("approved" if t.status == "completed" else "pending"),
             "progress": 100 if t.status == "completed" else 0,
-            "totalImages": 1,
-            "processedImages": 1 if t.status == "completed" else 0,
+            "totalImages": total_images,
+            "processedImages": processed,
             "createTime": t.create_time.strftime("%Y-%m-%d %H:%M:%S") if t.create_time else None,
             "finishTime": t.finish_time.strftime("%Y-%m-%d %H:%M:%S") if t.finish_time else None,
         })
@@ -212,10 +230,28 @@ def list_results(task_id):
     page = request.args.get("pageNum", 1, type=int)
     page_size = request.args.get("pageSize", 20, type=int)
 
+    task = InferenceTask.query.get_or_404(task_id)
+
+    if task.pipeline_type == "video_pipeline":
+        # Video task: aggregate hazard results across all child frame tasks.
+        child_ids = [
+            row.id for row in InferenceTask.query.filter_by(parent_task_id=task.id).all()
+        ]
+        query = (
+            HazardReasoningResult.query.filter(HazardReasoningResult.task_id.in_(child_ids))
+            .order_by(HazardReasoningResult.id.desc())
+            if child_ids
+            else HazardReasoningResult.query.filter_by(task_id=-1)
+        )
+        pagination = query.paginate(page=page, per_page=page_size, error_out=False)
+        # Map hazard task_id -> its own frame task id for detail navigation.
+        rows = [_hazard_to_result_row(r, task_type="video", source_task_id=r.task_id) for r in pagination.items]
+        return table_data(rows=rows, total=pagination.total)
+
     query = HazardReasoningResult.query.filter_by(task_id=task_id).order_by(HazardReasoningResult.id.desc())
     pagination = query.paginate(page=page, per_page=page_size, error_out=False)
     return table_data(
-        rows=[_hazard_to_result_row(r) for r in pagination.items],
+        rows=[_hazard_to_result_row(r, task_type="image", source_task_id=task_id) for r in pagination.items],
         total=pagination.total,
     )
 
@@ -265,7 +301,9 @@ def single_detection():
         return error("不支持的图片格式", 400)
 
     try:
-        results = detect_single_image(file)
+        import os
+        from flask import current_app
+        results = detect_single_image(os.path.join(current_app.config["UPLOAD_FOLDER"], rel_path), file.filename)
     except Exception as e:
         return error(f"检测失败: {str(e)}", 500)
 

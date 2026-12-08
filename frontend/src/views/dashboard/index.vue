@@ -1,162 +1,433 @@
 <template>
-  <section class="command-center">
-    <header class="page-intro">
-      <div>
-        <p class="eyebrow">SAFE SCENE / CONTROL ROOM</p>
-        <h1>施工现场智能安全工作台</h1>
-        <p class="intro-copy">集中监控视觉检测、场景图构建与风险推理任务。</p>
-      </div>
-      <div class="intro-actions">
-        <div class="system-state"><i></i><span>服务在线</span><b>自动刷新 5s</b></div>
-        <el-button type="primary" @click="$router.push('/inference/pipeline')">
-          <el-icon><VideoPlay /></el-icon> 新建推理任务
-        </el-button>
-      </div>
-    </header>
+  <div class="cockpit-page">
+    <!-- Metric row -->
+    <div class="metric-row">
+      <MetricCard :value="stats.ruleVersionCount || 0" label="规则发布版本" tone="cyan" clickable @click="$router.push('/rules/source')" />
+      <MetricCard :value="stats.videoTasks || 0" label="视频推理任务" tone="cyan" clickable @click="$router.push('/inference/video')" />
+      <MetricCard :value="stats.imageTasks || 0" label="图像推理任务" tone="cyan" clickable @click="$router.push('/inference/pipeline')" />
+      <MetricCard :value="stats.highRiskWarnings || 0" label="高风险预警" tone="danger" clickable @click="$router.push('/detection/result')" />
+      <MetricCard :value="stats.totalHazardResults || 0" label="累计行为判定" tone="success" />
+      <MetricCard :value="stats.activeModels || 0" label="在线模型" tone="cyan" />
+    </div>
 
-    <section class="overview-grid">
-      <article class="metric-card accent-blue">
-        <span class="metric-label">已接入现场图像</span><strong>{{ stats.totalImages || 0 }}</strong>
-        <small>累计识别实体 {{ stats.totalObjects || 0 }} 个</small>
-      </article>
-      <article class="metric-card accent-teal">
-        <span class="metric-label">场景语义关系</span><strong>{{ stats.totalRelations || 0 }}</strong>
-        <small>模型服务 {{ stats.activeModels || 0 }} 个在线</small>
-      </article>
-      <article class="metric-card accent-amber">
-        <span class="metric-label">推理任务总量</span><strong>{{ stats.totalInferenceTasks || 0 }}</strong>
-        <small><em class="running-dot"></em>{{ stats.runningTasks || 0 }} 个任务正在执行</small>
-      </article>
-      <article class="metric-card accent-red">
-        <span class="metric-label">风险现场</span><strong>{{ stats.unsafeImages || 0 }}</strong>
-        <small>已完成评估 {{ stats.totalSummaries || 0 }} 张图像</small>
-      </article>
-    </section>
-
-    <section class="workspace-grid">
-      <article class="panel live-panel">
-        <div class="panel-head">
-          <div><p class="panel-kicker">LIVE INFERENCE</p><h2>实时推理态势</h2></div>
-          <span class="live-status" :class="{ idle: !activeTask }"><i></i>{{ activeTask ? '实时跟踪中' : '等待任务' }}</span>
-        </div>
-
-        <template v-if="activeTask">
-          <div class="task-banner">
-            <div class="task-ident"><span>任务</span><code>#{{ activeTask.id }}</code><b>{{ pipelineLabel(activeTask.pipelineType) }}</b></div>
-            <div class="task-state" :class="activeTask.status">{{ statusLabel(activeTask.status) }}</div>
-          </div>
-          <div class="stage-track" aria-label="推理阶段进度">
-            <div v-for="(stage, index) in stages" :key="stage.key" class="stage-item" :class="stageClass(stage, index)">
-              <div class="stage-marker"><el-icon v-if="stageState(stage, index) === 'completed'"><CircleCheckFilled /></el-icon><span v-else>{{ index + 1 }}</span></div>
-              <div><b>{{ stage.label }}</b><small>{{ stage.desc }}</small></div>
-            </div>
-          </div>
-          <div class="stream-row">
-            <div class="stream-visual"><span class="scan-line"></span><el-icon><DataAnalysis /></el-icon><b>推理数据流</b><small>{{ stageLabel(activeTask.currentStage) }}</small></div>
-            <div class="stream-output">
-              <span>当前输出</span>
-              <strong>{{ activeSummary ? (activeSummary.hasUnsafeBehavior ? '发现风险行为' : '未发现风险行为') : stageOutput }}</strong>
-              <small v-if="activeSummary">风险人员 {{ activeSummary.unsafeWorkerCount || 0 }} · {{ activeSummary.highestRiskCategory || '—' }}</small>
-              <small v-else>任务进度将随服务端阶段状态更新</small>
-            </div>
-          </div>
-          <div class="task-footer"><span>创建于 {{ activeTask.createTime || '—' }}</span><el-button text type="primary" @click="$router.push('/inference/pipeline')">打开推理工作区 <el-icon><ArrowRight /></el-icon></el-button></div>
+    <!-- Main grid -->
+    <div class="cockpit-grid">
+      <!-- Center: closed-loop pipeline -->
+      <TechPanel title="系统业务闭环" class="panel-loop">
+        <template #status>
+          <StatusBadge tone="cyan" v-if="stats.ruleActiveVersion">规则版本 {{ stats.ruleActiveVersion }}</StatusBadge>
         </template>
-        <div v-else class="empty-live"><el-icon><VideoPlay /></el-icon><strong>当前没有运行中的推理任务</strong><span>创建任务后，这里会实时显示检测、场景图和风险推理阶段。</span><el-button plain @click="$router.push('/inference/pipeline')">发起推理</el-button></div>
-      </article>
-
-      <aside class="panel alert-panel">
-        <div class="panel-head"><div><p class="panel-kicker">RISK WATCH</p><h2>风险告警概览</h2></div><el-icon class="warning-icon"><WarningFilled /></el-icon></div>
-        <div class="risk-score"><span>风险图像占比</span><strong>{{ riskRate }}<small>%</small></strong><div class="risk-bar"><i :style="{ width: `${riskRate}%` }"></i></div></div>
-        <div class="alert-list">
-          <div><span class="alert-chip critical"></span><p><b>高风险场景</b><small>{{ stats.unsafeImages || 0 }} 个已识别现场</small></p><strong>{{ stats.unsafeImages || 0 }}</strong></div>
-          <div><span class="alert-chip normal"></span><p><b>安全完成任务</b><small>风险核验已闭环</small></p><strong>{{ stats.safeImages || 0 }}</strong></div>
-          <div><span class="alert-chip queued"></span><p><b>待处理任务</b><small>等待进入推理队列</small></p><strong>{{ pendingCount }}</strong></div>
-        </div>
-      </aside>
-    </section>
-
-    <section class="bottom-grid">
-      <article class="panel chart-panel"><div class="panel-head"><div><p class="panel-kicker">VISION ASSETS</p><h2>识别实体分布</h2></div></div><div ref="entityChartRef" class="chart-box"></div></article>
-      <article class="panel queue-panel">
-        <div class="panel-head"><div><p class="panel-kicker">TASK QUEUE</p><h2>最近推理任务</h2></div><el-button text type="primary" @click="$router.push('/inference/pipeline')">查看工作区</el-button></div>
-        <div class="task-table">
-          <div v-for="task in recentTasks.slice(0, 5)" :key="task.id" class="task-row" :class="{ selected: activeTask?.id === task.id }">
-            <div class="task-number">{{ String(task.id).padStart(2, '0') }}</div><div class="task-meta"><b>{{ pipelineLabel(task.pipelineType) }}</b><small>{{ task.createTime || '—' }} · {{ stageLabel(task.currentStage) }}</small></div><span class="status-pill" :class="task.status"><i></i>{{ statusLabel(task.status) }}</span>
+        <div class="loop-wrap">
+          <div class="loop-row">
+            <template v-for="(stage, i) in pipelineStages.slice(0, 5)" :key="stage.name">
+              <div class="loop-node" :class="{ 'loop-node-danger': stage.danger }">
+                <div class="ln-icon">
+                  <el-icon :size="24"><component :is="stage.icon" /></el-icon>
+                </div>
+                <div class="ln-name">{{ stage.name }}</div>
+                <div class="ln-sub">{{ stage.sub }}</div>
+              </div>
+              <div v-if="i < 4" class="loop-arrow">
+                <span class="la-head">▶</span>
+              </div>
+            </template>
           </div>
-          <el-empty v-if="!recentTasks.length" description="暂无推理任务" :image-size="70" />
+          <div class="loop-connector">
+            <span class="lc-line" />
+            <span class="lc-down">▼</span>
+            <span class="lc-line" />
+          </div>
+          <div class="loop-row">
+            <template v-for="(stage, i) in pipelineStages.slice(5)" :key="stage.name">
+              <div class="loop-node" :class="{ 'loop-node-danger': stage.danger }">
+                <div class="ln-icon">
+                  <el-icon :size="24"><component :is="stage.icon" /></el-icon>
+                </div>
+                <div class="ln-name">{{ stage.name }}</div>
+                <div class="ln-sub">{{ stage.sub }}</div>
+              </div>
+              <div v-if="i < 4" class="loop-arrow">
+                <span class="la-head">▶</span>
+              </div>
+            </template>
+          </div>
         </div>
-      </article>
-    </section>
-  </section>
+        <div class="loop-caption">
+          <span class="cap-item"><span class="dot dot-cyan" />知识链：规范文本 → 结构化规则</span>
+          <span class="cap-item"><span class="dot dot-blue" />场景链：图像/视频 → 场景图</span>
+          <span class="cap-item"><span class="dot dot-green" />推理链：规则 × 场景 → 可追溯预警</span>
+        </div>
+      </TechPanel>
+
+      <!-- Right: risk distribution -->
+      <TechPanel title="风险等级分布" class="panel-risk">
+        <template #status><StatusBadge tone="info">行为判定</StatusBadge></template>
+        <div ref="riskChartRef" class="chart-box" />
+      </TechPanel>
+
+      <!-- Bottom left: recent tasks -->
+      <TechPanel title="最近推理任务" class="panel-tasks">
+        <template #status>
+          <StatusBadge tone="success" v-if="!stats.runningTasks">空闲</StatusBadge>
+          <StatusBadge tone="warning" v-else>{{ stats.runningTasks }} 个执行中</StatusBadge>
+        </template>
+        <el-table :data="recentTasks" size="small" class="dark-table" v-loading="loading">
+          <el-table-column prop="id" label="ID" width="55" />
+          <el-table-column label="类型" width="80">
+            <template #default="{ row }">
+              <StatusBadge :tone="row.pipelineType === 'video_pipeline' ? 'warning' : 'cyan'">
+                {{ row.pipelineType === 'video_pipeline' ? '视频' : '图像' }}
+              </StatusBadge>
+            </template>
+          </el-table-column>
+          <el-table-column prop="taskName" label="任务名称" min-width="180" show-overflow-tooltip />
+          <el-table-column label="状态" width="100">
+            <template #default="{ row }">
+              <StatusBadge :tone="row.status === 'completed' ? 'success' : row.status === 'failed' ? 'danger' : 'warning'">
+                {{ statusText(row.status) }}
+              </StatusBadge>
+            </template>
+          </el-table-column>
+          <el-table-column prop="createTime" label="创建时间" width="150" />
+        </el-table>
+      </TechPanel>
+
+      <!-- Bottom right: env status -->
+      <TechPanel title="系统运行状态" class="panel-env">
+        <div class="env-grid">
+          <div class="env-item">
+            <span class="env-label">规范文档</span>
+            <span class="env-value mono">{{ stats.totalImages ?? '-' }} 份图像资产</span>
+          </div>
+          <div class="env-item">
+            <span class="env-label">视频资产</span>
+            <span class="env-value mono">{{ stats.totalVideos ?? '-' }}</span>
+          </div>
+          <div class="env-item">
+            <span class="env-label">已完成任务</span>
+            <span class="env-value mono">{{ stats.completedTasks ?? '-' }}</span>
+          </div>
+          <div class="env-item">
+            <span class="env-label">失败任务</span>
+            <span class="env-value mono" :class="{ 'text-danger': (stats.failedTasks || 0) > 0 }">{{ stats.failedTasks ?? '-' }}</span>
+          </div>
+          <div class="env-item">
+            <span class="env-label">规则版本数</span>
+            <span class="env-value mono">{{ stats.ruleVersionCount ?? '-' }}</span>
+          </div>
+          <div class="env-item">
+            <span class="env-label">安全/不安全帧</span>
+            <span class="env-value mono">{{ stats.safeImages ?? 0 }} / <span class="text-warn">{{ stats.unsafeImages ?? 0 }}</span></span>
+          </div>
+        </div>
+        <div class="env-links">
+          <el-button size="small" @click="$router.push('/rules/source')">规则抽取</el-button>
+          <el-button size="small" @click="$router.push('/inference/video')">视频推理</el-button>
+          <el-button size="small" @click="$router.push('/detection/result')">预警追溯</el-button>
+          <el-button size="small" @click="$router.push('/screen')">监控大屏</el-button>
+        </div>
+      </TechPanel>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ArrowRight, CircleCheckFilled, DataAnalysis, VideoPlay, WarningFilled } from '@element-plus/icons-vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import * as echarts from 'echarts'
-import { getDashboardStats, getEntityDistribution } from '@/api/dashboard'
-import { getInferenceTask } from '@/api/infer'
+import {
+  Cpu, DataLine, Document, List, Picture, Share, Warning, WarningFilled,
+} from '@element-plus/icons-vue'
+import { getDashboardStats } from '@/api/dashboard'
+import TechPanel from '@/components/tech/TechPanel.vue'
+import MetricCard from '@/components/tech/MetricCard.vue'
+import StatusBadge from '@/components/tech/StatusBadge.vue'
 
-const entityChartRef = ref(null)
+const loading = ref(true)
 const stats = ref({})
-const recentTasks = ref([])
-const activeDetail = ref(null)
-let entityChart
-let refreshTimer
+const riskChartRef = ref(null)
+let riskChart = null
 
-const stages = [
-  { key: 'detector', label: '目标检测', desc: '实体与安全设施识别' },
-  { key: 'scene_graph', label: '场景图构建', desc: '关系抽取与结构化表达' },
-  { key: 'reasoning', label: '危险推理', desc: '规则匹配与风险判定' },
+const pipelineStages = [
+  { name: '规范文档', sub: 'PDF / 扫描件', icon: Document },
+  { name: '文本解析', sub: '文字层 + OCR', icon: Document },
+  { name: '要素抽取', sub: 'Candidate-Path', icon: Share },
+  { name: '规则 JSON', sub: '9 类上下文', icon: List },
+  { name: '规则发布', sub: '校验+冒烟', icon: List },
+  { name: '图像/视频', sub: '抽帧采样', icon: Picture },
+  { name: '目标检测', sub: 'YOLO', icon: Cpu },
+  { name: '场景图生成', sub: '关系推理', icon: Share },
+  { name: '危险推理', sub: '规则驱动', icon: Warning },
+  { name: '可追溯预警', sub: '证据链', icon: WarningFilled, danger: true },
 ]
-const activeTask = computed(() => recentTasks.value.find(task => task.status === 'running') || recentTasks.value.find(task => task.status === 'pending') || null)
-const activeSummary = computed(() => activeDetail.value?.summary || null)
-const pendingCount = computed(() => recentTasks.value.filter(task => task.status === 'pending').length)
-const riskRate = computed(() => { const total = Number(stats.value.totalSummaries || 0); return total ? Math.round((Number(stats.value.unsafeImages || 0) / total) * 100) : 0 })
-const stageOutput = computed(() => ({ detector: '正在提取现场实体', scene_graph: '正在构建语义关系', reasoning: '正在进行风险判定' })[activeTask.value?.currentStage] || '任务等待调度')
 
-const pipelineLabel = type => ({ full_pipeline: '全流程推理', scene_graph_only: '场景图推理', reasoning_only: '风险推理' })[type] || type || '推理任务'
-const stageLabel = stage => ({ detector: '目标检测', scene_graph: '场景图构建', reasoning: '危险推理' })[stage] || stage || '待调度'
-const statusLabel = status => ({ pending: '等待中', running: '运行中', completed: '已完成', failed: '失败' })[status] || status
-function stageState(stage, index) {
-  const row = activeDetail.value?.stageRuns?.find(item => item.stageName === stage.key)
-  if (row?.status === 'completed') return 'completed'
-  if (row?.status === 'failed') return 'failed'
-  if (activeTask.value?.currentStage === stage.key) return 'active'
-  const currentIndex = stages.findIndex(item => item.key === activeTask.value?.currentStage)
-  return currentIndex > index ? 'completed' : 'pending'
-}
-function stageClass(stage, index) { return `is-${stageState(stage, index)}` }
+const recentTasks = computed(() => (stats.value.recentTasks || []).slice(0, 8))
 
-async function refreshDashboard() {
-  try {
-    const data = await getDashboardStats()
-    stats.value = data || {}
-    recentTasks.value = data?.recentTasks || []
-    if (activeTask.value) activeDetail.value = await getInferenceTask(activeTask.value.id)
-    else activeDetail.value = null
-  } catch { /* keep last good operating view */ }
+const BEHAVIOR_LABELS = {
+  climbing_scaffold_frame: '攀爬脚手架', leaning_out: '身体探出',
+  standing_on_guardrail: '站立护栏', throwing_material: '抛掷物料',
+  leaning_outside_platform: '平台外探身', crossing_guardrail: '翻越护栏',
+  working_outside_guardrail: '护栏外作业', climbing_cross_brace: '攀爬交叉支撑',
+  unsafe_step_off: '不安全下步', missing_step: '踏空',
+  unstable_posture: '不稳定姿势', throwing_objects: '抛物行为',
+  general_work: '一般作业', rebar_work: '钢筋作业',
+  mechanical_operation: '机械操作', excavation_proximity: '开挖临近',
+  scaffold_work: '脚手架作业', safe: '安全', unknown: '未知',
 }
-async function renderEntityChart() {
-  try {
-    const data = await getEntityDistribution()
-    entityChart = echarts.init(entityChartRef.value)
-    entityChart.setOption({
-      grid: { left: 32, right: 14, top: 12, bottom: 26 }, tooltip: { trigger: 'axis' },
-      xAxis: { type: 'category', data: data.categories.map(item => item.replace('_', ' ')), axisLine: { lineStyle: { color: '#d6dde5' } }, axisLabel: { color: '#657387', fontSize: 10 } },
-      yAxis: { type: 'value', splitLine: { lineStyle: { color: '#edf1f4' } }, axisLabel: { color: '#8793a3', fontSize: 10 } },
-      series: [{ type: 'bar', data: data.values, barWidth: '45%', itemStyle: { color: '#237a8b', borderRadius: [3, 3, 0, 0] }, emphasis: { itemStyle: { color: '#e5962d' } } }],
-    })
-  } catch { /* unavailable data should not block the workspace */ }
+
+function statusText(s) {
+  return { pending: '等待中', running: '执行中', completed: '已完成', failed: '失败' }[s] || s
 }
-function onResize() { entityChart?.resize() }
-onMounted(async () => { await Promise.all([refreshDashboard(), renderEntityChart()]); refreshTimer = window.setInterval(refreshDashboard, 5000); window.addEventListener('resize', onResize) })
-onBeforeUnmount(() => { window.clearInterval(refreshTimer); window.removeEventListener('resize', onResize); entityChart?.dispose() })
+
+async function fetchStats() {
+  loading.value = true
+  try {
+    stats.value = await getDashboardStats()
+    await nextTick()
+    renderRiskChart()
+  } catch { /* keep defaults */ } finally {
+    loading.value = false
+  }
+}
+
+function renderRiskChart() {
+  if (!riskChartRef.value) return
+  if (!riskChart) {
+    riskChart = echarts.init(riskChartRef.value)
+  }
+  const raw = (stats.value.hazardDistribution || []).filter(d => d.name && d.name !== 'safe')
+  const data = raw.slice(0, 8).map(d => ({
+    name: BEHAVIOR_LABELS[d.name] || d.name,
+    value: d.value,
+  }))
+  riskChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 8, right: 30, top: 6, bottom: 0, containLabel: true },
+    xAxis: {
+      type: 'value',
+      axisLabel: { color: '#a9cfe3', fontSize: 12 },
+      splitLine: { lineStyle: { color: 'rgba(40,190,255,0.1)' } },
+    },
+    yAxis: {
+      type: 'category',
+      data: data.map(d => d.name).reverse(),
+      axisLabel: { color: '#c2e2f2', fontSize: 12 },
+      axisLine: { lineStyle: { color: 'rgba(40,190,255,0.3)' } },
+    },
+    tooltip: {
+      backgroundColor: '#0c304e', borderColor: 'rgba(40,190,255,0.45)',
+      textStyle: { color: '#eaf8ff', fontSize: 11 },
+    },
+    series: [{
+      type: 'bar',
+      data: data.map(d => d.value).reverse(),
+      barWidth: 12,
+      itemStyle: {
+        borderRadius: [0, 2, 2, 0],
+        color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+          { offset: 0, color: '#2d8cff' },
+          { offset: 1, color: '#49e6ff' },
+        ]),
+      },
+      label: { show: true, position: 'right', color: '#49e6ff', fontSize: 12, fontFamily: 'Consolas' },
+    }],
+  }, true)
+}
+
+function handleResize() {
+  riskChart?.resize()
+}
+
+onMounted(() => {
+  fetchStats()
+  window.addEventListener('resize', handleResize)
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', handleResize)
+  riskChart?.dispose()
+  riskChart = null
+})
 </script>
 
 <style scoped>
-.command-center{--ink:#18222d;--muted:#718095;--line:#dce3e9;--panel:#fff;--blue:#277b8b;--amber:#e79a30;--red:#c74c45;display:flex;flex-direction:column;gap:16px;color:var(--ink)}
-.page-intro,.panel-head,.intro-actions,.system-state,.task-banner,.task-footer,.task-row{display:flex;align-items:center}.page-intro{justify-content:space-between;padding:4px 2px 2px}.eyebrow,.panel-kicker{margin:0 0 5px;color:#278092;font:700 10px/1.2 var(--font-mono);letter-spacing:1.15px}.page-intro h1,.panel h2{margin:0;font-weight:700}.page-intro h1{font-size:23px;letter-spacing:.02em}.intro-copy{margin:6px 0 0;color:var(--muted);font-size:13px}.intro-actions{gap:14px}.system-state{gap:7px;color:#526174;font-size:12px}.system-state i,.live-status i,.running-dot,.status-pill i{width:7px;height:7px;border-radius:50%;background:#32a46b;display:inline-block;box-shadow:0 0 0 4px rgba(50,164,107,.11)}.system-state b{margin-left:5px;padding-left:11px;border-left:1px solid var(--line);font-weight:500;color:#8995a4}.overview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric-card{position:relative;min-height:118px;padding:17px 18px;background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden}.metric-card:before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent)}.accent-blue{--accent:#287f91}.accent-teal{--accent:#42a693}.accent-amber{--accent:#e6a136}.accent-red{--accent:#c74c45}.metric-label{color:#667589;font-size:12px}.metric-card strong{display:block;margin:6px 0 4px;font:700 30px/1 var(--font-mono)}.metric-card small{color:#8592a1;font-size:11px}.running-dot{margin-right:5px;background:#e6a136;box-shadow:0 0 0 4px rgba(230,161,54,.12)}
-.workspace-grid,.bottom-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.8fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:5px;box-shadow:0 1px 2px rgba(14,28,44,.025)}.panel-head{justify-content:space-between;padding:16px 18px 13px;border-bottom:1px solid #e9eef1}.panel h2{font-size:15px}.warning-icon{font-size:21px;color:var(--amber)}.live-status{display:flex;align-items:center;gap:6px;color:#21836f;font-size:11px;font-weight:600}.live-status.idle{color:#8a97a5}.live-status.idle i{background:#aab4be;box-shadow:none}.task-banner{justify-content:space-between;padding:12px 18px;background:#f7fafb;border-bottom:1px solid #e8eef1}.task-ident{display:flex;align-items:center;gap:8px;font-size:11px;color:#7a8898}.task-ident code{font-weight:700;color:#334254}.task-ident b{font-size:11px;color:#3b5662}.task-state,.status-pill{font-size:11px;font-weight:700}.task-state.running{color:#c27b12}.task-state.pending{color:#5c7188}.task-state.completed{color:#258358}.task-state.failed{color:var(--red)}.stage-track{display:grid;grid-template-columns:repeat(3,1fr);padding:23px 18px 17px}.stage-item{position:relative;display:flex;gap:10px;min-width:0}.stage-item:not(:last-child):after{content:"";position:absolute;top:13px;left:30px;width:calc(100% - 28px);height:1px;background:#d9e1e6}.stage-marker{z-index:1;display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;border-radius:50%;border:1px solid #cbd5dc;background:#fff;color:#8b98a5;font:700 11px var(--font-mono)}.stage-item b{display:block;font-size:12px}.stage-item small{display:block;margin-top:3px;padding-right:7px;color:#8490a0;font-size:10px;line-height:1.4}.stage-item.is-active .stage-marker{border-color:#e69a30;background:#e69a30;color:#fff;box-shadow:0 0 0 4px rgba(230,154,48,.13)}.stage-item.is-active b{color:#b66f0d}.stage-item.is-completed .stage-marker{border-color:#2b8c78;background:#2b8c78;color:#fff}.stage-item.is-completed:after{background:#2b8c78}.stage-item.is-failed .stage-marker{border-color:var(--red);color:var(--red)}.stream-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 18px 12px}.stream-visual{position:relative;min-height:91px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:#172b36;color:#a7d7dd}.stream-visual:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 21px,rgba(129,210,214,.07) 22px 23px),repeating-linear-gradient(0deg,transparent 0 21px,rgba(129,210,214,.07) 22px 23px)}.scan-line{position:absolute;width:100%;height:2px;background:#54d1c4;box-shadow:0 0 12px #54d1c4;animation:scan 2.4s linear infinite}.stream-visual :not(.scan-line){position:relative}.stream-visual .el-icon{font-size:21px}.stream-visual b{font-size:11px;margin-top:3px}.stream-visual small{font:10px var(--font-mono);color:#76aeb7}.stream-output{padding:14px;background:#f4f7f8;border-left:3px solid #2b8898}.stream-output span,.stream-output small{display:block;color:#788698;font-size:10px}.stream-output strong{display:block;margin:7px 0;font-size:14px}.task-footer{justify-content:space-between;padding:0 18px 12px;color:#8491a0;font:10px var(--font-mono)}.empty-live{display:flex;min-height:209px;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#788798;text-align:center;font-size:12px}.empty-live .el-icon{font-size:28px;color:#3d8d99}.empty-live strong{color:#3b4b5e;font-size:13px}.empty-live .el-button{margin-top:5px}.risk-score{padding:17px 18px;border-bottom:1px solid #e9eef1}.risk-score span{display:block;color:#718095;font-size:11px}.risk-score strong{display:block;margin:3px 0 10px;color:#c14c45;font:700 28px/1 var(--font-mono)}.risk-score strong small{font-size:13px}.risk-bar{height:5px;background:#edf0f2}.risk-bar i{display:block;height:100%;background:#c74c45}.alert-list>div{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid #edf1f3}.alert-list>div:last-child{border:none}.alert-chip{width:8px;height:28px;border-radius:1px}.critical{background:#c74c45}.normal{background:#3a9a77}.queued{background:#d79a34}.alert-list p{flex:1;margin:0}.alert-list b,.alert-list small{display:block}.alert-list b{font-size:12px}.alert-list small{margin-top:2px;color:#8995a4;font-size:10px}.alert-list strong{font:700 17px var(--font-mono)}.chart-box{height:212px}.queue-panel .panel-head{padding-bottom:12px}.task-table{padding:1px 18px 8px}.task-row{gap:11px;padding:11px 0;border-bottom:1px solid #edf1f3}.task-row:last-child{border:none}.task-row.selected{background:linear-gradient(90deg,rgba(39,123,139,.06),transparent);margin:0 -8px;padding-left:8px;padding-right:8px}.task-number{display:grid;place-items:center;width:28px;height:28px;background:#f0f4f5;color:#57818a;font:700 10px var(--font-mono)}.task-meta{flex:1;min-width:0}.task-meta b,.task-meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-meta b{font-size:11px}.task-meta small{margin-top:3px;color:#8995a3;font-size:10px}.status-pill{display:flex;align-items:center;gap:5px;color:#6f7d8d}.status-pill i{width:5px;height:5px;box-shadow:none;background:#aab4be}.status-pill.running{color:#b87009}.status-pill.running i{background:#e6a136}.status-pill.completed{color:#28835b}.status-pill.completed i{background:#2d9a6e}.status-pill.failed{color:#c74c45}.status-pill.failed i{background:#c74c45}@keyframes scan{0%{transform:translateY(-46px)}100%{transform:translateY(46px)}}@media(max-width:1100px){.overview-grid{grid-template-columns:repeat(2,1fr)}.workspace-grid,.bottom-grid{grid-template-columns:1fr}.alert-panel{display:none}}@media(max-width:680px){.page-intro{align-items:flex-start;gap:14px;flex-direction:column}.overview-grid{grid-template-columns:1fr}.intro-actions{width:100%;justify-content:space-between}.stage-track{grid-template-columns:1fr;gap:14px}.stage-item:after{display:none}.stream-row{grid-template-columns:1fr}.system-state b{display:none}}
+.cockpit-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.cockpit-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  grid-template-rows: minmax(280px, 1fr) minmax(260px, auto);
+  grid-template-areas:
+    'loop risk'
+    'tasks env';
+  gap: 14px;
+}
+
+.panel-loop { grid-area: loop; }
+.panel-risk { grid-area: risk; }
+.panel-tasks { grid-area: tasks; }
+.panel-env { grid-area: env; }
+
+/* Loop pipeline: two rows, S-shaped flow */
+.loop-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 10px 6px;
+  flex: 1;
+  justify-content: center;
+}
+
+.loop-row {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.loop-node {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 16px 8px;
+  border: 1px solid var(--tech-border-faint);
+  border-radius: var(--radius-md);
+  background: rgba(6, 21, 37, 0.55);
+  transition: all var(--transition-fast);
+}
+.loop-node:hover {
+  border-color: var(--tech-border);
+  box-shadow: var(--glow-cyan-soft);
+  transform: translateY(-2px);
+}
+.loop-node-danger {
+  border-color: rgba(255, 92, 104, 0.5);
+  background: rgba(255, 92, 104, 0.07);
+}
+.loop-node-danger:hover {
+  box-shadow: 0 0 12px rgba(255, 92, 104, 0.25);
+}
+.ln-icon { color: var(--cyan-400); }
+.loop-node-danger .ln-icon { color: var(--red-tech); }
+.ln-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tech-text-primary);
+  white-space: nowrap;
+}
+.ln-sub {
+  font-size: 12px;
+  color: var(--tech-text-secondary);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.loop-arrow {
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+.la-head {
+  font-size: 12px;
+  color: var(--cyan-500);
+  text-shadow: 0 0 6px rgba(25, 200, 255, 0.6);
+}
+
+.loop-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 22px;
+}
+.lc-line {
+  width: 40%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tech-border));
+}
+.lc-down {
+  color: var(--cyan-500);
+  font-size: 11px;
+  margin: 0 2px;
+  text-shadow: 0 0 6px rgba(25, 200, 255, 0.6);
+}
+
+.loop-caption {
+  display: flex;
+  gap: 22px;
+  justify-content: center;
+  padding: 8px 0 4px;
+  border-top: 1px dashed var(--tech-border-faint);
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--tech-text-secondary);
+}
+.cap-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--tech-text-primary); }
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-cyan { background: var(--cyan-400); box-shadow: 0 0 5px rgba(25,200,255,0.7); }
+.dot-blue { background: var(--blue-500); box-shadow: 0 0 5px rgba(45,140,255,0.7); }
+.dot-green { background: var(--green-tech); box-shadow: 0 0 5px rgba(33,214,163,0.7); }
+
+.chart-box {
+  height: 100%;
+  min-height: 220px;
+  width: 100%;
+}
+
+.panel-risk { display: flex; flex-direction: column; }
+.panel-risk :deep(.tech-panel-body) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+.panel-tasks { display: flex; flex-direction: column; }
+.panel-env { display: flex; flex-direction: column; }
+
+.text-danger { color: var(--red-tech) !important; }
+.text-warn { color: var(--amber-tech); }
+
+/* Env status */
+.env-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.env-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background: rgba(6, 21, 37, 0.5);
+  border: 1px solid var(--tech-border-faint);
+  border-radius: var(--radius-md);
+}
+.env-label { font-size: 12px; color: var(--tech-text-secondary); }
+.env-value { font-size: 15px; font-weight: 600; color: var(--tech-text-primary); }
+
+.env-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.env-links .el-button { flex: 1; }
+
+@media (max-width: 1366px) {
+  .metric-row { grid-template-columns: repeat(3, 1fr); }
+  .cockpit-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'loop' 'risk' 'tasks' 'env';
+  }
+}
 </style>

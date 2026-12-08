@@ -5,20 +5,30 @@
       <p>运行流水线后在此查看场景图</p>
     </div>
     <div v-else class="graph-layout">
+      <div class="graph-toolbar">
+        <el-button size="small" @click="resetView">
+          <el-icon><FullScreen /></el-icon>重置视图
+        </el-button>
+        <span class="graph-hint">拖拽平移 · 滚轮缩放</span>
+      </div>
       <svg
         ref="svgRef"
         class="graph-canvas"
-        :viewBox="`0 0 ${svgW} ${svgH}`"
+        :class="{ panning: isPanning }"
+        :viewBox="`${viewBoxX} ${viewBoxY} ${svgW / zoom} ${svgH / zoom}`"
         @mousemove="onMouseMove"
-        @mouseleave="hoveredNode = null"
+        @mouseleave="onMouseLeave"
+        @mousedown.prevent="onPanStart"
+        @wheel.prevent="onWheel"
       >
+        <g :transform="`translate(${panX}, ${panY})`">
         <!-- Relationship edges -->
         <line
           v-for="rel in positionedRels"
           :key="'r-' + rel.id"
           :x1="rel.x1" :y1="rel.y1"
           :x2="rel.x2" :y2="rel.y2"
-          :stroke="rel.isHazard ? '#ef4444' : '#cbd5e1'"
+          :stroke="rel.isHazard ? '#ff5c68' : 'rgba(40,190,255,0.5)'"
           :stroke-width="rel.isHazard ? 2 : 1"
           :stroke-dasharray="rel.score < 0.6 ? '4 2' : 'none'"
           :opacity="rel.isHazard ? 0.8 : 0.5"
@@ -30,8 +40,8 @@
           :x="(rel.x1 + rel.x2) / 2"
           :y="(rel.y1 + rel.y2) / 2 - 6"
           text-anchor="middle"
-          font-size="10"
-          fill="#94a3b8"
+          font-size="11.5"
+          fill="#c2e2f2"
           font-family="'JetBrains Mono', monospace"
         >{{ rel.predicateName }}</text>
 
@@ -55,7 +65,7 @@
             :y="nodeRadius(obj) + 14"
             text-anchor="middle"
             font-size="11"
-            fill="#475569"
+            fill="#eaf8ff"
             font-weight="500"
             :opacity="hoveredNode && hoveredNode.id !== obj.id ? 0.3 : 1"
           >{{ obj.labelName }}</text>
@@ -68,6 +78,7 @@
             font-weight="600"
           >⚠</text>
         </g>
+      </g>
       </svg>
 
       <!-- Tooltip -->
@@ -99,7 +110,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { PictureFilled } from '@element-plus/icons-vue'
+import { FullScreen, PictureFilled } from '@element-plus/icons-vue'
 
 const props = defineProps({
   objects: { type: Array, default: () => [] },
@@ -117,6 +128,69 @@ const tooltipPos = ref({ x: 0, y: 0 })
 const svgW = ref(800)
 const svgH = ref(500)
 const padding = 60
+
+// Pan & zoom state
+const viewBoxX = ref(0)
+const viewBoxY = ref(0)
+const panX = ref(0)
+const panY = ref(0)
+const zoom = ref(1)
+const isPanning = ref(false)
+let panStart = { x: 0, y: 0, vx: 0, vy: 0 }
+
+function onPanStart(e) {
+  isPanning.value = true
+  panStart = { x: e.clientX, y: e.clientY, vx: panX.value, vy: panY.value }
+  window.addEventListener('mousemove', onPanMove)
+  window.addEventListener('mouseup', onPanEnd)
+}
+
+function onPanMove(e) {
+  if (!isPanning.value) return
+  const rect = svgRef.value?.getBoundingClientRect()
+  if (!rect) return
+  const scale = svgW.value / zoom.value / rect.width
+  panX.value = panStart.vx + (e.clientX - panStart.x) * scale
+  panY.value = panStart.vy + (e.clientY - panStart.y) * scale
+}
+
+function onPanEnd() {
+  isPanning.value = false
+  window.removeEventListener('mousemove', onPanMove)
+  window.removeEventListener('mouseup', onPanEnd)
+}
+
+function onWheel(e) {
+  const factor = e.deltaY < 0 ? 1.15 : 1 / 1.15
+  const newZoom = Math.min(5, Math.max(0.5, zoom.value * factor))
+  if (newZoom === zoom.value) return
+  // Zoom toward the cursor position.
+  const rect = svgRef.value?.getBoundingClientRect()
+  if (rect) {
+    const mx = ((e.clientX - rect.left) / rect.width) * svgW.value
+    const my = ((e.clientY - rect.top) / rect.height) * svgH.value
+    const wx = viewBoxX.value + mx / zoom.value
+    const wy = viewBoxY.value + my / zoom.value
+    zoom.value = newZoom
+    viewBoxX.value = wx - mx / newZoom
+    viewBoxY.value = wy - my / newZoom
+  } else {
+    zoom.value = newZoom
+  }
+}
+
+function resetView() {
+  zoom.value = 1
+  viewBoxX.value = 0
+  viewBoxY.value = 0
+  panX.value = 0
+  panY.value = 0
+}
+
+function onMouseLeave() {
+  hoveredNode.value = null
+  onPanEnd()
+}
 
 // Position nodes using force-like layout
 const positionedNodes = computed(() => {
@@ -177,13 +251,13 @@ function nodeRadius(obj) {
 }
 
 function nodeColor(label) {
-  if (!label) return '#94a3b8'
+  if (!label) return '#8fb8cf'
   if (/worker|person|工人|人员/i.test(label)) return '#ff6b35'
   if (/helmet|vest|harness|belt|glove|goggle|安全帽|安全带|反光衣|手套|护目|ppe/i.test(label)) return '#22c55e'
   if (/scaffold|guardrail|edge|ladder|hole|opening|脚手架|栏杆|边缘|洞口/i.test(label)) return '#ef4444'
   if (/crane|excavator|machinery|vehicle|truck|吊车|挖掘机|机械|车辆/i.test(label)) return '#4a90d9'
   if (/material|brick|steel|concrete|pipe|材料|砖|钢筋/i.test(label)) return '#f59e0b'
-  return '#94a3b8'
+  return '#8fb8cf'
 }
 
 function isHazardWorker(obj) {
@@ -210,7 +284,7 @@ function onMouseMove(e) {
   align-items: center;
   gap: 12px;
   padding: 60px 0;
-  color: #94a3b8;
+  color: var(--tech-text-faint);
 }
 
 .graph-layout {
@@ -220,10 +294,25 @@ function onMouseMove(e) {
 .graph-canvas {
   width: 100%;
   height: auto;
-  background: #fafbfc;
-  border: 1px solid #e2e8f0;
+  background: rgba(4, 16, 29, 0.92);
+  border: 1px solid var(--tech-border-faint);
   border-radius: 8px;
-  cursor: crosshair;
+  cursor: grab;
+  user-select: none;
+}
+.graph-canvas.panning {
+  cursor: grabbing;
+}
+
+.graph-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.graph-hint {
+  font-size: 12px;
+  color: var(--tech-text-secondary);
 }
 
 .graph-node {
@@ -255,8 +344,8 @@ function onMouseMove(e) {
 }
 
 .tt-meta {
-  font-size: 11px;
-  color: #94a3b8;
+  font-size: 12px;
+  color: var(--tech-text-faint);
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -273,7 +362,7 @@ function onMouseMove(e) {
 }
 
 .tt-hazard-score {
-  font-size: 11px;
+  font-size: 12px;
   color: #f87171;
   font-family: 'JetBrains Mono', monospace;
 }

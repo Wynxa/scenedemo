@@ -13,6 +13,8 @@ from app.models.inference import (
     HazardImageSummary,
 )
 from app.models.rule import HazardRule
+from app.models.video import VideoAsset, VideoFrame
+from app.models.llm import LLMProvider
 
 __all__ = [
     "User",
@@ -31,4 +33,7 @@ __all__ = [
     "HazardReasoningResult",
     "HazardImageSummary",
     "HazardRule",
+    "VideoAsset",
+    "VideoFrame",
+    "LLMProvider",
 ]

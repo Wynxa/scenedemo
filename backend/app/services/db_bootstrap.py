@@ -159,30 +159,30 @@ def seed_default_records(*, app, User, ModelRegistry, HazardRule) -> bool:
             ModelRegistry(
                 name="Helmet-YOLO-Default",
                 version="1.0.0",
-                checkpoint_path="checkpoints/helmet_yolo.pt",
+                checkpoint_path="../weight/yolo/best.pt",
                 config_json=json.dumps(
                     {
-                        "confidenceThreshold": 0.5,
-                        "iouThreshold": 0.45,
-                        "imageSize": 640,
-                        "classNames": ["helmet", "person", "vest"],
+                        "confidenceThreshold": 0.25,
+                        "iouThreshold": 0.5,
+                        "imageSize": 1280,
+                        "classNames": ["worker", "excavator", "scaffold", "rebar_zone"],
                     },
                     ensure_ascii=False,
                 ),
                 service_type="yolo_detection",
                 runtime_type="local_python",
-                metrics_json=json.dumps(
-                    {
-                        "mAP50": 0.912,
-                        "mAP50_95": 0.687,
-                        "precision": 0.894,
-                        "recall": 0.876,
-                    },
-                    ensure_ascii=False,
-                ),
+                metrics_json=None,
                 status="active",
             )
         )
+        changed = True
+
+    if default_model and default_model.checkpoint_path == "checkpoints/helmet_yolo.pt":
+        default_model.checkpoint_path = "../weight/yolo/best.pt"
+        default_model.config_json = json.dumps({"confidenceThreshold": 0.25,
+            "iouThreshold": 0.5, "imageSize": 1280,
+            "classNames": ["worker", "excavator", "scaffold", "rebar_zone"]})
+        default_model.metrics_json = None
         changed = True
 
     if sync_hazard_rules_from_builtin(app=app, HazardRule=HazardRule):
@@ -193,7 +193,7 @@ def seed_default_records(*, app, User, ModelRegistry, HazardRule) -> bool:
 
 def sync_hazard_rules_from_builtin(*, app, HazardRule) -> bool:
     project_root = Path(app.root_path).parent
-    rule_file = project_root / "resources" / "hazard_reasoning" / "hazard_context_policies_v4.json"
+    rule_file = project_root / "resources" / "hazard_reasoning" / "rules" / "active" / "hazard_context_policies.json"
     if not rule_file.exists():
         LOGGER.warning("Hazard rule seed file not found: %s", rule_file)
         return False

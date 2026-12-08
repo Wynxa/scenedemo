@@ -1,0 +1,270 @@
+{
+  "attempts": [
+    {
+      "name": "st-functional-157668a3-overload-0",
+      "accepted": true,
+      "task_id": 35
+    },
+    {
+      "name": "st-functional-157668a3-overload-1",
+      "accepted": true,
+      "task_id": 42
+    },
+    {
+      "name": "st-functional-157668a3-overload-2",
+      "accepted": true,
+      "task_id": 36
+    },
+    {
+      "name": "st-functional-157668a3-overload-3",
+      "accepted": true,
+      "task_id": 37
+    },
+    {
+      "name": "st-functional-157668a3-overload-4",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-5",
+      "accepted": true,
+      "task_id": 39
+    },
+    {
+      "name": "st-functional-157668a3-overload-6",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-7",
+      "accepted": true,
+      "task_id": 41
+    },
+    {
+      "name": "st-functional-157668a3-overload-8",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-9",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-10",
+      "accepted": true,
+      "task_id": 38
+    },
+    {
+      "name": "st-functional-157668a3-overload-11",
+      "accepted": true,
+      "task_id": 40
+    },
+    {
+      "name": "st-functional-157668a3-overload-12",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-13",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-14",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    },
+    {
+      "name": "st-functional-157668a3-overload-15",
+      "accepted": false,
+      "business_code": 429,
+      "http_status": 200
+    }
+  ],
+  "reconciliation": {
+    "terminal": true,
+    "unresolved_task_ids": [],
+    "last_states": {
+      "35": "completed",
+      "36": "completed",
+      "37": "completed",
+      "38": "completed",
+      "39": "completed",
+      "40": "completed",
+      "41": "completed",
+      "42": "completed"
+    },
+    "unresolved_submission_names": [],
+    "lookup_note": "unknown POST outcomes searched in at most 5000 recent tasks"
+  },
+  "rejected_pending_tasks": [
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 44,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-6"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-6"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 48,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-4"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-4"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 49,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-8"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-8"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 47,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-13"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-13"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 50,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-12"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-12"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 45,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-15"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-15"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 46,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-9"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-9"
+    },
+    {
+      "approvalStatus": "pending",
+      "approvedTime": null,
+      "createTime": "2026-12-01 19:41:33",
+      "creatorId": 1,
+      "currentStage": "detector",
+      "errorMessage": null,
+      "finishTime": null,
+      "id": 43,
+      "imageId": 1,
+      "parentTaskId": null,
+      "pipelineType": "full_pipeline",
+      "requestJson": {
+        "imageId": 1,
+        "taskName": "st-functional-157668a3-overload-14"
+      },
+      "resultSummaryJson": {},
+      "status": "pending",
+      "taskName": "st-functional-157668a3-overload-14"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "command": "preflight",
+  "dataset": {
+    "ok": true,
+    "verified_files": 564,
+    "images": 522,
+    "reference_workers": 1963,
+    "ignored_workers": 47
+  },
+  "backend_health": {
+    "status": "ok"
+  },
+  "authenticated": true,
+  "gpu": {
+    "available": false,
+    "error": "nvidia-smi not found"
+  }
+}

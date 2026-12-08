@@ -85,6 +85,10 @@ class InferenceOrchestrator:
             task.error_message = error_message
         if status in {"completed", "failed"}:
             task.finish_time = datetime.now()
+        # Auto-approval: completed tasks are approved automatically (demo mode).
+        if status == "completed" and task.approval_status != "approved":
+            task.approval_status = "approved"
+            task.approved_time = datetime.now()
         db.session.commit()
         return task
 
@@ -206,6 +210,8 @@ class InferenceOrchestrator:
 
     @staticmethod
     def execute_full_pipeline(task: InferenceTask) -> dict:
+        if task.pipeline_type != "full_pipeline":
+            return InferenceOrchestrator._execute_partial_pipeline(task)
         if task.image is None:
             raise ValueError("任务未关联图片")
 
@@ -271,3 +277,51 @@ class InferenceOrchestrator:
             "sceneGraph": scene_graph_payload,
             "reasoning": hazard_payload,
         }
+
+    @staticmethod
+    def _execute_partial_pipeline(task: InferenceTask) -> dict:
+        """Execute an individual stage, resolving its upstream image evidence."""
+        from pathlib import Path
+        from flask import current_app
+
+        stages = {"detector_only": "detector", "scene_graph_only": "scene_graph", "reasoning_only": "reasoning"}
+        if task.pipeline_type not in stages or task.image is None:
+            raise ValueError("未知推理类型或任务未关联图片")
+        stage_name = stages[task.pipeline_type]
+        stage = task.stage_runs.filter_by(stage_name=stage_name).one()
+        request = json.loads(task.request_json or "{}")
+        path = Path(task.image.file_path)
+        if not path.is_absolute():
+            path = Path(current_app.config["UPLOAD_FOLDER"]) / path
+        adapters = get_algorithm_adapters()
+        InferenceOrchestrator.update_task_status(task, status="running", current_stage=stage_name)
+        InferenceOrchestrator.update_stage_run(stage, status="running")
+        objects = request.get("objects")
+        detector = ({"image_id": str(task.image_id), "image_path": str(path), "objects": objects}
+                    if objects is not None else adapters.run_detector(str(path), str(task.image_id)))
+        DetectedObject.query.filter_by(task_id=task.id).delete()
+        rows = InferenceOrchestrator.save_detector_objects(task_id=task.id, stage_run_id=stage.id,
+            image_id=task.image_id, objects=detector["objects"])
+        object_map = {int(obj.get("object_id", i)): int(row.id)
+                      for i, (obj, row) in enumerate(zip(detector["objects"], rows))}
+        result = {"detector": detector}
+        output = detector
+        if stage_name != "detector":
+            scene = request.get("sceneGraph") or adapters.run_scene_graph(str(path), str(task.image_id), detector["objects"])
+            SceneGraphRelation.query.filter_by(task_id=task.id).delete()
+            InferenceOrchestrator.save_scene_graph_relations(task_id=task.id, stage_run_id=stage.id,
+                image_id=task.image_id, relationships=scene["relationships"], object_id_map=object_map)
+            result["sceneGraph"] = output = scene
+            if stage_name == "reasoning":
+                hazard = adapters.run_hazard_reasoning(scene)
+                HazardReasoningResult.query.filter_by(task_id=task.id).delete()
+                HazardImageSummary.query.filter_by(task_id=task.id).delete()
+                InferenceOrchestrator.save_hazard_results(task_id=task.id, stage_run_id=stage.id,
+                    image_id=task.image_id, worker_results=hazard.get("worker_results", []),
+                    image_level_result=hazard.get("image_level_result", {}), object_id_map=object_map)
+                result["reasoning"] = output = hazard
+        task.result_summary_json = json.dumps({"unsafeBehaviorResults": output.get("unsafe_behavior_results", []),
+            "imageLevelResult": output.get("image_level_result", {}), "objectCount": len(detector["objects"])}, ensure_ascii=False)
+        InferenceOrchestrator.update_stage_run(stage, status="completed", output_payload=output)
+        InferenceOrchestrator.update_task_status(task, status="completed", current_stage="done")
+        return result

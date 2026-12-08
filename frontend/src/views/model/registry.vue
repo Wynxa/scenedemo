@@ -41,7 +41,7 @@
         <el-table-column label="指标" width="140">
           <template #default="{ row }">
             <span v-if="row.metricsJson?.mAP50" class="metric">
-              mAP50 {{ (row.metricsJson.mAP50 * 100).toFixed(1) }}%
+              mAP50 {{ (row.metricsJson.mAP50 * 100).toFixed(2) }}%
             </span>
             <span v-else class="cfg-empty">-</span>
           </template>
@@ -206,7 +206,7 @@
                 {{ d.labelName }}
               </el-tag>
               <code class="mono bbox">{{ fmtBbox(d.bbox) }}</code>
-              <span class="detect-conf">{{ (d.confidence * 100).toFixed(1) }}%</span>
+              <span class="detect-conf">{{ (d.confidence * 100).toFixed(2) }}%</span>
             </div>
           </div>
         </div>
@@ -357,23 +357,23 @@ onMounted(fetchList)
 
 <style scoped>
 .toolbar { display: flex; justify-content: space-between; align-items: center; }
-.page-desc { font-size: 13px; color: #94a3b8; }
-.model-name { font-weight: 600; color: #1e293b; }
-.model-version { font-size: 11px; color: #94a3b8; margin-left: 6px; font-family: 'JetBrains Mono', monospace; }
-.mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; background: #f1f5f9; padding: 2px 6px; border-radius: 3px; color: #334155; }
-.cfg-text { font-size: 12px; color: #475569; }
-.cfg-empty { font-size: 12px; color: #cbd5e1; }
+.page-desc { font-size: 13px; color: var(--tech-text-faint); }
+.model-name { font-weight: 600; color: var(--tech-text-primary); }
+.model-version { font-size: 12px; color: var(--tech-text-secondary); margin-left: 6px; font-family: 'JetBrains Mono', monospace; }
+.mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace; font-size: 12px; background: rgba(6, 21, 37, 0.6); padding: 2px 6px; border-radius: 3px; color: var(--tech-text-primary); }
+.cfg-text { font-size: 12px; color: var(--tech-text-primary); }
+.cfg-empty { font-size: 12px; color: var(--tech-text-secondary); }
 .metric { font-size: 12px; color: #22c55e; font-weight: 500; font-family: 'JetBrains Mono', monospace; }
 
 .detect-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
 .detect-preview { max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 4px; }
-.detect-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #94a3b8; padding: 30px 0; font-size: 13px; }
-.detect-right { border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; overflow-y: auto; max-height: 400px; min-height: 200px; }
-.detect-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 50px 0; color: #94a3b8; font-size: 13px; }
-.detect-summary { font-size: 13px; color: #475569; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; }
+.detect-placeholder { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--tech-text-faint); padding: 30px 0; font-size: 13px; }
+.detect-right { border: 1px solid var(--tech-border-faint); border-radius: 8px; padding: 12px; overflow-y: auto; max-height: 400px; min-height: 200px; }
+.detect-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 50px 0; color: var(--tech-text-faint); font-size: 13px; }
+.detect-summary { font-size: 13px; color: var(--tech-text-secondary); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; }
 .detect-summary strong { color: #ff6b35; font-size: 16px; font-family: 'JetBrains Mono', monospace; }
 .detect-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; }
-.detect-idx { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; font-size: 11px; font-weight: 600; color: #64748b; font-family: 'JetBrains Mono', monospace; }
+.detect-idx { width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; background: rgba(6, 21, 37, 0.6); border-radius: 50%; font-size: 11px; font-weight: 600; color: var(--tech-text-secondary); font-family: 'JetBrains Mono', monospace; }
 .detect-conf { font-size: 12px; font-weight: 600; color: #22c55e; font-family: 'JetBrains Mono', monospace; margin-left: auto; }
 .bbox { font-size: 11px; }
 </style>

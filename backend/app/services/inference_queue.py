@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from threading import BoundedSemaphore
 
 from app.extensions import db
-from app.models.inference import InferenceTask
+from app.models.inference import InferenceTask, InferenceStageRun
 from app.services.inference_service import InferenceOrchestrator
 
 
@@ -42,6 +42,9 @@ class InferenceQueue:
                     InferenceOrchestrator.execute_full_pipeline(task)
                 except Exception as exc:
                     db.session.rollback()
+                    stage = InferenceStageRun.query.filter_by(task_id=task.id, stage_name=task.current_stage).first()
+                    if stage is not None:
+                        InferenceOrchestrator.update_stage_run(stage, status="failed", error_message=str(exc))
                     InferenceOrchestrator.update_task_status(
                         task, status="failed", current_stage=task.current_stage, error_message=str(exc)
                     )

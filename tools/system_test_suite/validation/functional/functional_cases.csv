@@ -1,0 +1,13 @@
+﻿case_id,name,status,elapsed_s,error
+F01,未登录访问,passed,0.029954500030726194,
+F02,图像上传与查询,passed,0.37870989996008575,
+F03,完整推理链路,passed,97.6925149000017,
+F04,检测输出与框坐标,passed,15.093684600084089,
+F05,R3关系与几何分支,passed,32.99322129995562,
+F06,六类状态与安全负例,passed,0.00020539993420243263,
+F07,报告一致性,passed,1.338266700040549,
+F08,视频抽帧,passed,1.3553483000723645,
+F09,视频选帧,passed,19.171523099998012,
+F10,视频续跑与忙状态,passed,123.63248889998067,
+F11,错误文件输入,failed,0.5599407000700012,"AssertionError: [{'file': 'functional/truncated_from_test_image.jpg', 'defect': 'invalid file upload accepted', 'width': 0}]"
+F12,队列过载,failed,62.594305900041945,AssertionError: Queue rejected 8 calls but left 8 pending database tasks

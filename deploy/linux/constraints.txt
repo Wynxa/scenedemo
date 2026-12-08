@@ -1,0 +1,7 @@
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.13.0
+ultralytics==8.4.92
+numpy>=1.26,<3
+gunicorn==23.0.0
+simple-websocket>=1.0,<2

@@ -1,0 +1,190 @@
+{
+  "contexts": [
+    {
+      "context_id": "dangerous_approach_to_excavator",
+      "context_text": "dangerous approach to excavator",
+      "description": "Workers next to excavators are treated as hazardous close-range exposure and must wear helmet and vest.",
+      "match_mode": "any",
+      "priority": 120,
+      "relation_type": "hazardous_proximity",
+      "required_ppe": [
+        "helmet",
+        "vest"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "excavator",
+          "predicate": "next_to"
+        }
+      ]
+    },
+    {
+      "context_id": "dangerous_approach_to_edge",
+      "context_text": "dangerous approach to edge",
+      "description": "Workers next to unprotected edges are treated as hazardous close-range exposure and must wear helmet and vest.",
+      "match_mode": "any",
+      "priority": 115,
+      "relation_type": "hazardous_proximity",
+      "required_ppe": [
+        "helmet",
+        "vest"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "unprotected_edge",
+          "predicate": "next_to"
+        }
+      ]
+    },
+    {
+      "context_id": "tool_operation",
+      "context_text": "tool operation",
+      "description": "Workers using tools must wear helmet, vest, and gloves.",
+      "match_mode": "any",
+      "priority": 100,
+      "relation_type": "tool_operation",
+      "required_ppe": [
+        "helmet",
+        "vest",
+        "gloves"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "tools",
+          "predicate": "using"
+        }
+      ]
+    },
+    {
+      "context_id": "rebar_work",
+      "context_text": "rebar work",
+      "description": "Workers in rebar work context must wear helmet, vest, and gloves.",
+      "match_mode": "any",
+      "priority": 90,
+      "relation_type": "work_context",
+      "required_ppe": [
+        "helmet",
+        "vest",
+        "gloves"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "rebar_zone",
+          "predicate": "near"
+        },
+        {
+          "object_name": "rebar_zone",
+          "predicate": "standing_on"
+        }
+      ]
+    },
+    {
+      "context_id": "scaffold_work",
+      "context_text": "scaffold work",
+      "description": "Workers standing on scaffolds are in scaffold work context and must wear helmet and vest.",
+      "match_mode": "any",
+      "priority": 85,
+      "relation_type": "work_context",
+      "required_ppe": [
+        "helmet",
+        "vest"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "scaffold",
+          "predicate": "standing_on"
+        }
+      ]
+    },
+    {
+      "context_id": "bricklaying_work",
+      "context_text": "bricklaying work",
+      "description": "Workers in bricklaying work context must wear helmet, vest, and gloves.",
+      "match_mode": "any",
+      "priority": 80,
+      "relation_type": "work_context",
+      "required_ppe": [
+        "helmet",
+        "vest",
+        "gloves"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "bricklaying_zone",
+          "predicate": "near"
+        }
+      ]
+    },
+    {
+      "context_id": "edge_work_context",
+      "context_text": "edge work context",
+      "description": "Workers near unprotected edges are in edge-work context and should wear helmet and vest.",
+      "match_mode": "any",
+      "priority": 70,
+      "relation_type": "work_context",
+      "required_ppe": [
+        "helmet",
+        "vest"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "unprotected_edge",
+          "predicate": "near"
+        }
+      ]
+    },
+    {
+      "context_id": "general_work",
+      "context_text": "general work",
+      "description": "2.0.12 冬期施工期间或作业环境温度较低的，应为作业人员配\n备防寒类防护用品。",
+      "match_mode": "default",
+      "priority": 10,
+      "provenance": {
+        "clause_path": "2.0.12",
+        "document_name": "JGJ_184_-2009.pdf",
+        "extractor": "candidate-path-full-construction seed-2026",
+        "source_text": "2.0.12 冬期施工期间或作业环境温度较低的，应为作业人员配\n备防寒类防护用品。",
+        "template_id": "PPE_CONTEXT_REQUIRED"
+      },
+      "relation_type": "general_work",
+      "required_ppe": [
+        "helmet",
+        "vest"
+      ],
+      "trigger_relations": []
+    },
+    {
+      "context_id": "mechanical_operation",
+      "context_text": "mechanical operation",
+      "description": "3.0.1 架子工、起重吊装工、信号指挥工的劳动防护用晶配备\n应符合下列规定：\n1 架子工、塔式起重机操作人员、起重吊装工应配备灵便\n紧口的工作服、系带防滑鞋和工作手套。\n2 信号指挥工应配备专用标志服装。在自然强光环境条件\n作业时，应配备",
+      "match_mode": "any",
+      "priority": 130,
+      "provenance": {
+        "clause_path": "3.0.1",
+        "document_name": "JGJ_184_-2009.pdf",
+        "extractor": "candidate-path-full-construction seed-2026",
+        "source_text": "3.0.1 架子工、起重吊装工、信号指挥工的劳动防护用晶配备\n应符合下列规定：\n1 架子工、塔式起重机操作人员、起重吊装工应配备灵便\n紧口的工作服、系带防滑鞋和工作手套。\n2 信号指挥工应配备专用标志服装。在自然强光环境条件\n作业时，应配备有色防护眼镜。",
+        "template_id": "PPE_CONTEXT_REQUIRED"
+      },
+      "relation_type": "mechanical_operation",
+      "required_ppe": [
+        "gloves",
+        "helmet",
+        "vest"
+      ],
+      "trigger_relations": [
+        {
+          "object_name": "excavator",
+          "predicate": "operating"
+        }
+      ]
+    }
+  ],
+  "default_safe_label": "safe",
+  "meta": {
+    "description": "Compiled from JGJ_184_-2009.pdf (2 clauses)",
+    "generated_at": "2026-11-03T11:31:50+0800",
+    "source_module": "rule_source_demo",
+    "version": "doc-054461b11f8d"
+  }
+}

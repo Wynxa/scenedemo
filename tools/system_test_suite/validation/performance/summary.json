@@ -1,0 +1,105 @@
+{
+  "command": "performance",
+  "completed_protocol": false,
+  "started_at": "2026-12-01T19:47:35.344+08:00",
+  "rounds": [
+    {
+      "submissions": 2,
+      "completed": 2,
+      "statuses": {
+        "completed": 2
+      },
+      "mean_s": 7.863715250045061,
+      "median_s": 7.863715250045061,
+      "p95_s": 8.132316965074278,
+      "wall_s": 15.73143870010972,
+      "throughput_images_s": 0.1271339537423269,
+      "rejected": 0,
+      "failed": 0,
+      "server_failed": 0,
+      "client_timeouts": 0,
+      "network_errors": 0,
+      "api_errors": 0,
+      "protocol_errors": 0,
+      "profiled_successes": 2,
+      "reconciliation": {
+        "terminal": true,
+        "unresolved_task_ids": [],
+        "last_states": {},
+        "unresolved_submission_names": [],
+        "lookup_note": "unknown POST outcomes searched in at most 5000 recent tasks"
+      },
+      "concurrency": 1,
+      "round": 1,
+      "seed": 42,
+      "database_task_count_before": 32
+    },
+    {
+      "submissions": 2,
+      "completed": 2,
+      "statuses": {
+        "completed": 2
+      },
+      "mean_s": 11.740108199999668,
+      "median_s": 11.740108199999668,
+      "p95_s": 15.127594260044862,
+      "wall_s": 15.505097800050862,
+      "throughput_images_s": 0.12898983455579618,
+      "rejected": 0,
+      "failed": 0,
+      "server_failed": 0,
+      "client_timeouts": 0,
+      "network_errors": 0,
+      "api_errors": 0,
+      "protocol_errors": 0,
+      "profiled_successes": 2,
+      "reconciliation": {
+        "terminal": true,
+        "unresolved_task_ids": [],
+        "last_states": {},
+        "unresolved_submission_names": [],
+        "lookup_note": "unknown POST outcomes searched in at most 5000 recent tasks"
+      },
+      "concurrency": 2,
+      "round": 1,
+      "seed": 42,
+      "database_task_count_before": 34
+    }
+  ],
+  "expected_images_per_round": 522,
+  "requested_concurrency": [
+    1,
+    2
+  ],
+  "requested_rounds": 1,
+  "warmup_per_condition": 0,
+  "database_fixture_id": "not_declared",
+  "notes": [
+    "No database reset is performed. Task counts are recorded; use matching independent DB snapshots for strict cross-condition comparisons.",
+    "HTTP enqueue acknowledgement is not inference completion. Every attempt is logged; no hidden retry.",
+    "P95 is interpolated within each round; error bars are min/max across round statistics."
+  ],
+  "resources": {
+    "samples": 32,
+    "window_s": null,
+    "requested_interval_s": 1,
+    "peaks": {
+      "gpu_memory_used_mib": null,
+      "backend_rss_bytes": 3928539136,
+      "ner_rss_bytes": null,
+      "gpu_util_percent": null
+    },
+    "backend_pids": [
+      21644
+    ],
+    "ner_pids": [],
+    "errors": [],
+    "gpu_samples": 0,
+    "backend_rss_samples": 32,
+    "ner_rss_samples": 0,
+    "rss_note": "sum of configured PIDs; RSS can include shared pages; CPU percent may exceed 100 on multicore"
+  },
+  "server_cuda_observed": false,
+  "all_tasks_completed": true,
+  "finished_at": "2026-12-01T19:48:06.619+08:00"
+}

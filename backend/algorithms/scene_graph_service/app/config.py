@@ -29,6 +29,7 @@ class RuntimePathsConfig:
     opts_config_file: str = ""
     glove_dir: str = ""
     conflict_groups_json: str = ""
+    geometry_config_file: str = ""
 
 
 @dataclass

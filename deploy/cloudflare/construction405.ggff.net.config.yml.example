@@ -1,0 +1,17 @@
+# construction405.ggff.net 的本地管理型 Cloudflare Tunnel 配置。
+#
+# 使用前只需替换：
+# - <TUNNEL_UUID>：`cloudflared tunnel create scenedemo-gpu-server` 输出的 UUID
+# - <WINDOWS_USER>：运行 cloudflared 的 Windows 用户名
+#
+# 请复制为 config.yml，而非直接编辑本示例文件。deploy/cloudflare/.gitignore
+# 已忽略 config.yml 和凭据 JSON，防止 Tunnel 密钥进入 Git。
+
+tunnel: <TUNNEL_UUID>
+credentials-file: C:/Users/<WINDOWS_USER>/.cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: construction405.ggff.net
+    service: http://127.0.0.1:80
+
+  - service: http_status:404

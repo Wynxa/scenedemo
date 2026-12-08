@@ -1,4 +1,4 @@
-﻿{
+{
   "detector": {
     "runtime_config": {
       "device": "cpu",
@@ -10,7 +10,11 @@
           "weight_path": "__PROJECT_ROOT__/weight/stw/best.pt",
           "conf": 0.25,
           "imgsz": 1280,
-          "target_labels": ["helmet", "gloves", "vest"]
+          "target_labels": [
+            "helmet",
+            "gloves",
+            "vest"
+          ]
         },
         "yolo_general": {
           "name": "yolo_general",
@@ -18,7 +22,12 @@
           "weight_path": "__PROJECT_ROOT__/weight/yolo/best.pt",
           "conf": 0.25,
           "imgsz": 1280,
-          "target_labels": ["worker", "excavator", "scaffold", "rebar_zone"]
+          "target_labels": [
+            "worker",
+            "excavator",
+            "scaffold",
+            "rebar_zone"
+          ]
         }
       }
     }
@@ -30,17 +39,26 @@
         "roidb_file": "__BACKEND_ROOT__/resources/scene_graph/VG-SGG-with-attri.h5",
         "dict_file": "__BACKEND_ROOT__/resources/scene_graph/VG-SGG-dicts-with-attri.json",
         "image_file": "__BACKEND_ROOT__/resources/scene_graph/image_data.json",
-        "weight_file": "__BACKEND_ROOT__/resources/scene_graph/model_0006000.pth",
-        "config_file": "__BACKEND_ROOT__/algorithms/scene_graph_service/vendor/projects/construction_predcls/configs/construction_relation_base.yaml",
-        "opts_config_file": "__BACKEND_ROOT__/algorithms/scene_graph_service/vendor/projects/construction_predcls/configs/construction_htcl_predcls_opts.yaml",
+        "weight_file": "__BACKEND_ROOT__/resources/scene_graph/r3_shared_4k/model_final.pth",
+        "config_file": "__BACKEND_ROOT__/resources/scene_graph/r3_shared_4k/config.yml",
+        "opts_config_file": "",
         "glove_dir": "__BACKEND_ROOT__/resources/scene_graph",
-        "conflict_groups_json": "__BACKEND_ROOT__/algorithms/scene_graph_service/vendor/projects/construction_predcls/config/construction_conflict_groups_v2_near_nextto.json"
+        "conflict_groups_json": "__BACKEND_ROOT__/algorithms/scene_graph_service/vendor/projects/construction_predcls/config/construction_conflict_groups_v2_near_nextto.json",
+        "geometry_config_file": "__BACKEND_ROOT__/resources/scene_graph/r3_shared_4k/geometry_patch.json"
       },
       "preprocess": {
-        "min_size": 600,
-        "max_size": 1000,
-        "pixel_mean": [102.9801, 115.9465, 122.7717],
-        "pixel_std": [1.0, 1.0, 1.0],
+        "min_size": 800,
+        "max_size": 1333,
+        "pixel_mean": [
+          102.9801,
+          115.9465,
+          122.7717
+        ],
+        "pixel_std": [
+          1.0,
+          1.0,
+          1.0
+        ],
         "to_bgr255": true
       },
       "device": "cpu",

@@ -1,8 +1,9 @@
-<template>
+﻿<template>
   <div class="layout-shell">
-    <!-- Sidebar -->
-    <aside class="sidebar" :class="{ collapsed: isCollapse }">
-      <div class="sidebar-brand" @click="$router.push('/dashboard')">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <!-- Brand -->
+      <div class="topbar-brand" @click="$router.push('/dashboard')">
         <div class="brand-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
@@ -10,173 +11,136 @@
             <polyline points="22 8.5 12 15.5 2 8.5" />
           </svg>
         </div>
-        <span v-show="!isCollapse" class="brand-text">SafeScene</span>
+        <span class="brand-text">智慧施工高危行为预警系统</span>
+        <span class="brand-sub">SMART CONSTRUCTION RISK WARNING</span>
       </div>
 
-      <!-- Main Nav -->
-      <nav class="sidebar-nav">
+      <!-- Nav -->
+      <nav class="topbar-nav">
         <router-link to="/dashboard" class="nav-item" :class="{ active: $route.path === '/dashboard' }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <rect x="3" y="3" width="7" height="7" rx="1.5" />
-            <rect x="14" y="3" width="7" height="7" rx="1.5" />
-            <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">工作台</span>
+          系统首页
         </router-link>
 
-        <div class="nav-section-label" v-show="!isCollapse">场景图推理</div>
+        <el-dropdown trigger="hover" @command="onNavCmd">
+          <span class="nav-item nav-dropdown" :class="{ active: $route.path.startsWith('/inference') }">
+            场景图推理            <el-icon class="nav-caret"><ArrowDown /></el-icon>
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="/inference/pipeline">
+                <el-icon><Share /></el-icon>推理流水线              </el-dropdown-item>
+              <el-dropdown-item command="/inference/video">
+                <el-icon><VideoCamera /></el-icon>视频链路推理
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
 
-        <router-link to="/inference/pipeline" class="nav-item" :class="{ active: $route.path.startsWith('/inference') }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <circle cx="12" cy="12" r="3" />
-            <circle cx="5" cy="5" r="2" />
-            <circle cx="19" cy="5" r="2" />
-            <circle cx="5" cy="19" r="2" />
-            <circle cx="19" cy="19" r="2" />
-            <line x1="7.2" y1="6.8" x2="9.5" y2="9.5" />
-            <line x1="16.8" y1="6.8" x2="14.5" y2="9.5" />
-            <line x1="7.2" y1="17.2" x2="9.5" y2="14.5" />
-            <line x1="16.8" y1="17.2" x2="14.5" y2="14.5" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">推理流水线</span>
-        </router-link>
+        <el-dropdown trigger="hover" @command="onNavCmd">
+          <span class="nav-item nav-dropdown" :class="{ active: $route.path.startsWith('/rules') }">
+            规则库管理
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="/rules/source">
+                <el-icon><MagicStick /></el-icon>规则来源
+              </el-dropdown-item>
+              <el-dropdown-item command="/rules" divided>
+                <el-icon><List /></el-icon>危险规则库
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
 
-        <router-link to="/rules" class="nav-item" :class="{ active: $route.path === '/rules' }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
-            <polyline points="14 2 14 8 20 8" />
-            <line x1="16" y1="13" x2="8" y2="13" />
-            <line x1="16" y1="17" x2="8" y2="17" />
-            <polyline points="10 9 9 9 8 9" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">危险规则库</span>
-        </router-link>
-
-        <div class="nav-section-label" v-show="!isCollapse">资源管理</div>
-
-        <router-link to="/detection/dataset" class="nav-item" :class="{ active: $route.path.startsWith('/detection/dataset') }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-            <circle cx="8.5" cy="8.5" r="1.5" />
-            <polyline points="21 15 16 10 5 21" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">图像数据集</span>
-        </router-link>
-
-        <router-link to="/model/registry" class="nav-item" :class="{ active: $route.path.startsWith('/model') }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
-            <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-            <line x1="12" y1="22.08" x2="12" y2="12" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">模型注册</span>
-        </router-link>
-
-        <router-link to="/detection/task" class="nav-item" :class="{ active: $route.path === '/detection/task' }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">检测任务</span>
-        </router-link>
-
-        <router-link to="/detection/result" class="nav-item" :class="{ active: $route.path.startsWith('/detection/result') }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
-            <path d="M22 12A10 10 0 0 0 12 2v10Z" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">检测结果</span>
-        </router-link>
-
-        <router-link to="/report" class="nav-item" :class="{ active: $route.path === '/report' }">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="nav-icon">
-            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2Z" />
-            <polyline points="14 2 14 8 20 8" />
-          </svg>
-          <span v-show="!isCollapse" class="nav-label">评估报告</span>
-        </router-link>
+        <el-dropdown trigger="hover" @command="onNavCmd">
+          <span
+            class="nav-item nav-dropdown"
+            :class="{ active: $route.path.startsWith('/detection') || $route.path.startsWith('/model') || $route.path === '/report' }"
+          >
+            资源管理
+            <el-icon class="nav-caret"><ArrowDown /></el-icon>
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="/detection/dataset">
+                <el-icon><Picture /></el-icon>图像数据集              </el-dropdown-item>
+              <el-dropdown-item command="/model/registry">
+                <el-icon><Cpu /></el-icon>模型注册
+              </el-dropdown-item>
+              <el-dropdown-item command="/detection/task">
+                <el-icon><DataLine /></el-icon>检测任务              </el-dropdown-item>
+              <el-dropdown-item command="/detection/result">
+                <el-icon><DataAnalysis /></el-icon>检测结果              </el-dropdown-item>
+              <el-dropdown-item command="/report" divided>
+                <el-icon><Document /></el-icon>评估报告
+              </el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </nav>
 
-      <!-- Bottom collapse toggle -->
-      <button class="sidebar-toggle" @click="isCollapse = !isCollapse">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon"
-          :style="{ transform: isCollapse ? 'rotate(180deg)' : '' }">
-          <polyline points="15 18 9 12 15 6" />
-        </svg>
-      </button>
-    </aside>
+      <!-- Right actions -->
+      <div class="topbar-actions">
+        <router-link to="/screen" class="header-screen" title="智慧监控大屏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <rect x="2" y="3" width="20" height="14" rx="1.5" />
+            <line x1="8" y1="21" x2="16" y2="21" />
+            <line x1="12" y1="17" x2="12" y2="21" />
+          </svg>
+          <span>监控大屏</span>
+        </router-link>
 
-    <!-- Main Area -->
-    <div class="main-area">
-      <!-- Header -->
-      <header class="header">
-        <div class="header-breadcrumb">
-          <span class="bc-item">工作台</span>
-          <template v-if="pageTitle !== '工作台'">
+        <div class="header-divider"></div>
+
+        <span class="topbar-crumb">
+          <span class="bc-item">系统首页</span>
+          <template v-if="pageTitle !== '系统首页'">
             <span class="bc-sep">/</span>
             <span class="bc-current">{{ pageTitle }}</span>
           </template>
-        </div>
+        </span>
 
-        <div class="header-actions">
-          <!-- Big screen entry -->
-          <router-link to="/screen" class="header-screen" title="智慧监控大屏">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
-              <rect x="2" y="3" width="20" height="14" rx="1.5" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
-            </svg>
-            <span>监控大屏</span>
-          </router-link>
+        <div class="header-divider"></div>
 
-          <div class="header-divider"></div>
+        <el-dropdown trigger="click" @command="onUserCmd">
+          <button class="user-btn">
+            <div class="user-avatar">{{ userInitial }}</div>
+            <span class="user-name">{{ userName }}</span>
+          </button>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="logout">退出登录</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
+      </div>
+    </header>
 
-          <!-- Quick action: new pipeline -->
-          <router-link to="/inference/pipeline" class="header-btn" title="新建推理">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
-            </svg>
-          </router-link>
-
-          <div class="header-divider"></div>
-
-          <!-- User -->
-          <el-dropdown trigger="click" @command="onUserCmd">
-            <button class="user-btn">
-              <div class="user-avatar">{{ userInitial }}</div>
-              <span class="user-name">{{ userName }}</span>
-            </button>
-            <template #dropdown>
-              <el-dropdown-menu>
-                <el-dropdown-item command="logout">退出登录</el-dropdown-item>
-              </el-dropdown-menu>
-            </template>
-          </el-dropdown>
-        </div>
-      </header>
-
-      <!-- Content -->
-      <main class="content">
-        <router-view />
-      </main>
-    </div>
+    <!-- Content -->
+    <main class="content">
+      <router-view />
+    </main>
   </div>
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import { ElIcon } from 'element-plus'
+import { ArrowDown, Cpu, DataAnalysis, DataLine, Document, List, MagicStick, Picture, Share, VideoCamera } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
-const isCollapse = ref(false)
 
-const pageTitle = computed(() => route.meta?.title || '工作台')
+const pageTitle = computed(() => route.meta?.title || '系统首页')
 const userName = computed(() => userStore.userInfo?.realName || userStore.userInfo?.username || '用户')
 const userInitial = computed(() => (userName.value || 'U')[0].toUpperCase())
+
+function onNavCmd(path) {
+  if (path) router.push(path)
+}
 
 function onUserCmd(cmd) {
   if (cmd === 'logout') {
@@ -188,144 +152,159 @@ function onUserCmd(cmd) {
 <style scoped>
 .layout-shell {
   display: flex;
+  flex-direction: column;
   height: 100vh;
   background: var(--color-bg);
 }
 
-/* ── Sidebar ── */
-.sidebar {
-  width: var(--sidebar-width);
+/* 鈹€鈹€ Topbar 鈹€鈹€ */
+.topbar {
+  position: relative;
+  height: var(--header-height);
   display: flex;
-  flex-direction: column;
-  background: var(--color-sidebar);
-  transition: width var(--transition-normal);
-  overflow: hidden;
+  align-items: center;
+  gap: 20px;
+  padding: 0 26px;
+  background: linear-gradient(180deg, #0a2741 0%, #071b2e 100%);
+  border-bottom: 1px solid var(--tech-border-faint);
   flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0, 8, 16, 0.55);
 }
-.sidebar.collapsed { width: var(--sidebar-collapsed); }
 
-.sidebar-brand {
+.topbar-brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 16px 18px;
   cursor: pointer;
   color: #fff;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-right: 8px;
+  flex-shrink: 0;
 }
 .brand-icon {
-  width: 32px; height: 32px;
+  width: 34px; height: 34px;
   display: flex; align-items: center; justify-content: center;
   background: var(--color-primary);
   border-radius: var(--radius-lg);
   color: #fff;
   flex-shrink: 0;
 }
-.brand-icon svg { width: 20px; height: 20px; }
+.brand-icon svg { width: 21px; height: 21px; }
 .brand-text {
-  font-size: var(--text-lg);
+  font-size: 1.05rem;
   font-weight: var(--font-bold);
-  letter-spacing: -0.3px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #eaf8ff 30%, #49e6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--tech-text-secondary);
+  font-family: var(--font-mono);
   white-space: nowrap;
 }
 
-/* ── Navigation ── */
-.sidebar-nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 10px 10px;
+/* Cyan scan line under the whole topbar */
+.topbar::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(25, 200, 255, 0.6) 18%, rgba(73, 230, 255, 0.9) 50%, rgba(25, 200, 255, 0.6) 82%, transparent 100%);
+  box-shadow: 0 0 8px rgba(25, 200, 255, 0.5);
+  pointer-events: none;
 }
 
-.nav-section-label {
-  padding: 16px 10px 6px;
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  color: rgba(255,255,255,0.25);
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+/* 鈹€鈹€ Nav 鈹€鈹€ */
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* el-dropdown wraps .nav-item in an extra element; prevent that wrapper
+   (and everything else in the bar) from being squeezed. */
+.topbar > *,
+.topbar-nav > *,
+.topbar-actions > * {
+  flex-shrink: 0;
+}
+.topbar-nav .el-dropdown,
+.topbar-actions .el-dropdown {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
 }
 
 .nav-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 10px;
-  height: 38px;
+  gap: 5px;
+  height: 40px;
+  padding: 0 20px;
   border-radius: var(--radius-md);
   text-decoration: none;
   color: var(--color-sidebar-text);
-  font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-size: 1rem;
+  font-weight: var(--font-semibold);
   transition: all var(--transition-fast);
-  margin-bottom: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  outline: none;
+  flex-shrink: 0;
 }
 .nav-item:hover {
   background: var(--color-sidebar-hover);
-  color: #e2e8f0;
+  color: #eaf8ff;
 }
 .nav-item.active {
   background: var(--color-sidebar-active);
   color: var(--color-primary);
+  position: relative;
 }
-.nav-icon {
-  width: 18px; height: 18px;
-  flex-shrink: 0;
-  opacity: 0.7;
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  left: 16px; right: 16px; bottom: 2px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan-500), var(--cyan-400));
+  border-radius: 1px;
+  box-shadow: 0 0 6px rgba(25, 200, 255, 0.6);
 }
-.nav-item.active .nav-icon { opacity: 1; }
-.nav-label { white-space: nowrap; }
-
-/* ── Sidebar Toggle ── */
-.sidebar-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  border: none;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  background: transparent;
-  color: rgba(255,255,255,0.3);
-  cursor: pointer;
-  transition: color var(--transition-fast);
-}
-.sidebar-toggle:hover { color: rgba(255,255,255,0.6); }
-.sidebar-toggle svg { transition: transform var(--transition-normal); }
-
-/* ── Main Area ── */
-.main-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+.nav-caret {
+  font-size: 13px;
+  opacity: 0.6;
 }
 
-/* ── Header ── */
-.header {
-  height: var(--header-height);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 22px;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  flex-shrink: 0;
-}
-
-.header-breadcrumb {
+/* 鈹€鈹€ Right actions 鈹€鈹€ */
+.topbar-actions {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--text-sm);
+  flex-shrink: 0;
+  margin-left: auto;
 }
-.bc-item { color: var(--color-text-tertiary); }
-.bc-sep { color: var(--color-slate-300); margin: 0 2px; }
-.bc-current { color: var(--color-text-primary); font-weight: var(--font-medium); }
 
-.header-actions {
-  display: flex;
+.topbar-crumb {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+@media (max-width: 1100px) {
+  .topbar-crumb { display: none; }
+}
+.bc-item { color: rgba(255, 255, 255, 0.35); }
+.bc-sep { color: rgba(255, 255, 255, 0.25); margin: 0 2px; }
+.bc-current { color: #eaf8ff; font-weight: var(--font-medium); }
 
 .header-btn {
   width: 34px; height: 34px;
@@ -342,24 +321,25 @@ function onUserCmd(cmd) {
 
 .header-screen {
   display: inline-flex; align-items: center; gap: 7px;
-  height: 34px; padding: 0 14px;
+  height: 38px; padding: 0 16px;
   border-radius: var(--radius-md);
   color: #fff;
   background: linear-gradient(135deg, #f97316, #ea580c);
   border: none;
-  font-size: 13px; font-weight: var(--font-semibold);
+  font-size: 0.9rem; font-weight: var(--font-semibold);
   letter-spacing: .02em;
   cursor: pointer;
   text-decoration: none;
   box-shadow: 0 2px 8px rgba(249, 115, 22, .28);
   transition: all var(--transition-fast);
+  white-space: nowrap;
 }
 .header-screen:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(249, 115, 22, .4); }
 .header-screen svg { opacity: .95; }
 
 .header-divider {
   width: 1px; height: 22px;
-  background: var(--color-border);
+  background: rgba(255, 255, 255, 0.1);
   margin: 0 6px;
 }
 
@@ -372,23 +352,36 @@ function onUserCmd(cmd) {
   cursor: pointer;
   transition: background var(--transition-fast);
 }
-.user-btn:hover { background: var(--color-slate-100); }
+.user-btn:hover { background: var(--color-sidebar-hover); }
 
 .user-avatar {
-  width: 30px; height: 30px;
+  width: 32px; height: 32px;
   border-radius: var(--radius-full);
   background: var(--color-primary);
   color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-weight: var(--font-bold);
 }
-.user-name { font-size: var(--text-sm); font-weight: var(--font-medium); color: var(--color-text-primary); }
+.user-name { font-size: 0.9rem; font-weight: var(--font-medium); color: #eaf8ff; }
 
-/* ── Content ── */
+/* 鈹€鈹€ Content 鈹€鈹€ */
 .content {
   flex: 1;
   padding: 18px 22px;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
 }
+.content > * {
+  width: 100%;
+}
+.content > * {
+  flex: 1;
+  min-height: 0;
+}
+/* login-page is not under .content; guard not needed */
 </style>
+
+
+

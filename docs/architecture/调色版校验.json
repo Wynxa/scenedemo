@@ -1,0 +1,22 @@
+{
+  "palette": {
+    "pink": "#FF69B4",
+    "cyan": "#00FFFF",
+    "yellow": "#FFDA00",
+    "green": "#32CD32",
+    "orange": "#FF5E0E"
+  },
+  "module_counts": {
+    "pink": 6,
+    "cyan": 17,
+    "yellow": 15,
+    "green": 14,
+    "orange": 8
+  },
+  "recoloured_arrows": 6,
+  "recoloured_braces": 3,
+  "unchanged_gray_and_white_nodes": 25,
+  "source_unchanged": true,
+  "layout_text_and_font_unchanged": true,
+  "native_roundtrip": "PASS"
+}

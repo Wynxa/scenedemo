@@ -20,7 +20,8 @@ def generate_evaluation_report(task_id, model_id=None):
     )
     from app import create_app
 
-    app = create_app()
+    from flask import current_app, has_app_context
+    app = current_app._get_current_object() if has_app_context() else create_app()
     with app.app_context():
         task = InferenceTask.query.get(task_id)
         if not task:
