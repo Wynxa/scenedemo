@@ -1,0 +1,79 @@
+{
+  "command": "stability",
+  "completed_protocol": false,
+  "target_duration_s": 3.0,
+  "started_at": "2026-12-01T19:50:40.476+08:00",
+  "submissions": 1,
+  "completed": 1,
+  "statuses": {
+    "completed": 1
+  },
+  "mean_s": 8.306243499973789,
+  "median_s": 8.306243499973789,
+  "p95_s": 8.306243499973789,
+  "wall_s": 8.307786299963482,
+  "throughput_images_s": 0.12036900852931132,
+  "rejected": 0,
+  "failed": 0,
+  "server_failed": 0,
+  "client_timeouts": 0,
+  "network_errors": 0,
+  "api_errors": 0,
+  "protocol_errors": 0,
+  "profiled_successes": 1,
+  "finished_at": "2026-12-01T19:50:48.786+08:00",
+  "actual_elapsed_s": 8.309664399945177,
+  "resources": {
+    "samples": 6,
+    "window_s": 3.0,
+    "requested_interval_s": 0.5,
+    "peaks": {
+      "gpu_memory_used_mib": null,
+      "backend_rss_bytes": 3702435840,
+      "ner_rss_bytes": null,
+      "gpu_util_percent": null
+    },
+    "backend_pids": [
+      21644
+    ],
+    "ner_pids": [],
+    "errors": [],
+    "gpu_samples": 0,
+    "backend_rss_samples": 6,
+    "ner_rss_samples": 0,
+    "rss_note": "sum of configured PIDs; RSS can include shared pages; CPU percent may exceed 100 on multicore"
+  },
+  "resources_including_drain": {
+    "samples": 17,
+    "window_s": null,
+    "requested_interval_s": 0.5,
+    "peaks": {
+      "gpu_memory_used_mib": null,
+      "backend_rss_bytes": 3702435840,
+      "ner_rss_bytes": null,
+      "gpu_util_percent": null
+    },
+    "backend_pids": [
+      21644
+    ],
+    "ner_pids": [],
+    "errors": [],
+    "gpu_samples": 0,
+    "backend_rss_samples": 17,
+    "ner_rss_samples": 0,
+    "rss_note": "sum of configured PIDs; RSS can include shared pages; CPU percent may exceed 100 on multicore"
+  },
+  "reconciliation": {
+    "terminal": true,
+    "unresolved_task_ids": [],
+    "last_states": {},
+    "unresolved_submission_names": [],
+    "lookup_note": "unknown POST outcomes searched in at most 5000 recent tasks"
+  },
+  "drain_over_target_s": 5.309664399945177,
+  "unique_images_seen": 1,
+  "cycles_started": 1,
+  "resource_coverage_complete": false,
+  "all_tasks_completed": true,
+  "server_cuda_observed": false
+}

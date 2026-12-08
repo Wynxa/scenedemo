@@ -1,0 +1,33 @@
+{
+  "command": "functional",
+  "complete": false,
+  "cases": [
+    {
+      "case_id": "F01",
+      "name": "未登录访问",
+      "started_at": "2026-12-01T19:53:45.458+08:00",
+      "status": "passed",
+      "details": {
+        "http_status": 200,
+        "business_code": 401
+      },
+      "elapsed_s": 0.028901999932713807
+    },
+    {
+      "case_id": "F02",
+      "name": "图像上传与查询",
+      "started_at": "2026-12-01T19:53:45.489+08:00",
+      "status": "passed",
+      "details": {
+        "image_id": "train_005686",
+        "server_image_id": 44,
+        "download_sha256_match": true
+      },
+      "elapsed_s": 0.2023531999439001
+    }
+  ],
+  "passed": 2,
+  "failed": 0,
+  "blocked": 0,
+  "ok": true
+}

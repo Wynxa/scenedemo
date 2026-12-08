@@ -26,11 +26,11 @@
 |---|---|
 | `weight/stw/best.pt` | STW-YOLO PPE 检测权重。 |
 | `weight/yolo/best.pt` | 通用 YOLO 场景主体检测权重。 |
-| `backend/resources/scene_graph/model_0006000.pth` | HTCL 场景图模型权重。 |
+| `backend/resources/scene_graph/r3_shared_4k/` | 新 R3 的 model_final.pth、config.yml 与 geometry_patch.json，三者须一起迁移。 |
 | `backend/resources/scene_graph/glove.6B.300d.pt` | 场景图词向量资源。 |
 | `backend/resources/scene_graph/VG-SGG-with-attri.h5` | 场景图数据资源。 |
 | `backend/resources/hazard_reasoning/best_model.pt` | 危险行为推理模型权重。 |
-| `backend/resources/hf_models/bert-base-uncased/` | 本地 BERT 模型完整目录；至少应包含模型权重、配置和 tokenizer 文件。 |
+| `backend/resources/hf_models/bert-base-uncased/` | 本地 BERT 配置和 tokenizer 目录；双编码器 checkpoint 已包含其骨干参数，可离线回填，不要求额外下载独立 BERT 权重。 |
 | `backend/instance/algorithm_runtime.json` | 可复制现有文件，或从示例重新生成后改为 GPU 配置。 |
 | `backend/.env` | 仅在希望沿用旧机数据库与密钥配置时复制；不应提交 Git。 |
 
@@ -166,3 +166,6 @@ MySQL → Redis → Flask 后端（GPU）→ Nginx → 浏览器访问
 2. `python run.py` 是当前可直接启动 Socket.IO 的方式；正式长期运行时建议将其配置为 Windows 服务或计划任务，确保重启后自动恢复。
 3. 训练任务当前为占位模拟流程；GPU 部署的主要价值在于完整推理链路，而不是当前训练任务页面。
 4. 生产环境中应将 Flask 仅绑定到 `127.0.0.1:5000`，由 Nginx 对外开放 80/443 端口，并在防火墙中限制数据库和 Redis 的外部访问。
+
+
+部署完成后执行仓库根目录的 `python tools/verify_deployment.py --hash`。规则抽取还需要 `backend/algorithms/rule_extraction_service/artifacts/` 下的 best.pt、bert_config/pytorch_model.bin、tokenizer 和 lexicon_cache；仅迁移视觉权重不能运行规则抽取。完整接口验收命令见 README 的“新 R3 部署验收”。

@@ -1,0 +1,28 @@
+{
+  "validation_date": "2026-12-01",
+  "unit_tests_passed": 18,
+  "compileall_passed": true,
+  "real_models": true,
+  "server_torch": "2.4.1+cpu",
+  "isolated_sqlite": true,
+  "functional": {
+    "passed": 10,
+    "failed": 2,
+    "blocked": 0,
+    "failed_case_ids": [
+      "F11",
+      "F12"
+    ]
+  },
+  "accuracy_debug_images": 3,
+  "accuracy_resume_no_additional_post": true,
+  "missing_risk_worker_path_exercised": true,
+  "performance_debug_completed_requests": 4,
+  "stability_debug_completed_requests": 1,
+  "plot_generation_passed": true,
+  "full_522_accuracy_executed": false,
+  "gpu_5060ti_measured": false,
+  "full_30min_stability_executed": false,
+  "real_linux_service_restart_executed": false,
+  "business_code_changed": false
+}

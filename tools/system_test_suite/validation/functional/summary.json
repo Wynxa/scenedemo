@@ -1,0 +1,195 @@
+{
+  "command": "functional",
+  "complete": true,
+  "cases": [
+    {
+      "case_id": "F01",
+      "name": "未登录访问",
+      "started_at": "2026-12-01T19:36:40.777+08:00",
+      "status": "passed",
+      "details": {
+        "http_status": 200,
+        "business_code": 401
+      },
+      "elapsed_s": 0.029954500030726194
+    },
+    {
+      "case_id": "F02",
+      "name": "图像上传与查询",
+      "started_at": "2026-12-01T19:36:40.809+08:00",
+      "status": "passed",
+      "details": {
+        "image_id": "train_005686",
+        "server_image_id": 1,
+        "download_sha256_match": true
+      },
+      "elapsed_s": 0.37870989996008575
+    },
+    {
+      "case_id": "F03",
+      "name": "完整推理链路",
+      "started_at": "2026-12-01T19:36:41.188+08:00",
+      "status": "passed",
+      "details": {
+        "completed_task_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "ground_truth_was_not_supplied": true
+      },
+      "elapsed_s": 97.6925149000017
+    },
+    {
+      "case_id": "F04",
+      "name": "检测输出与框坐标",
+      "started_at": "2026-12-01T19:38:18.883+08:00",
+      "status": "passed",
+      "details": {
+        "object_count": 45
+      },
+      "elapsed_s": 15.093684600084089
+    },
+    {
+      "case_id": "F05",
+      "name": "R3关系与几何分支",
+      "started_at": "2026-12-01T19:38:33.978+08:00",
+      "status": "passed",
+      "details": {
+        "geometry_observations": [
+          {
+            "image_id": "test_000011",
+            "meta": {
+              "geometry_enabled": true,
+              "predictor": "PENET_HTCL_GEOMETRY",
+              "relation_runtime": "service_owned_relation_head",
+              "runner": "htcl_service_hybrid",
+              "visual_runtime": "configured_backbone_fpn"
+            }
+          },
+          {
+            "image_id": "test_000008",
+            "meta": {
+              "geometry_enabled": true,
+              "predictor": "PENET_HTCL_GEOMETRY",
+              "relation_runtime": "service_owned_relation_head",
+              "runner": "htcl_service_hybrid",
+              "visual_runtime": "configured_backbone_fpn"
+            }
+          },
+          {
+            "image_id": "test_001166",
+            "meta": {
+              "geometry_enabled": true,
+              "predictor": "PENET_HTCL_GEOMETRY",
+              "relation_runtime": "service_owned_relation_head",
+              "runner": "htcl_service_hybrid",
+              "visual_runtime": "configured_backbone_fpn"
+            }
+          },
+          {
+            "image_id": "test_000340",
+            "meta": {
+              "geometry_enabled": true,
+              "predictor": "PENET_HTCL_GEOMETRY",
+              "relation_runtime": "service_owned_relation_head",
+              "runner": "htcl_service_hybrid",
+              "visual_runtime": "configured_backbone_fpn"
+            }
+          }
+        ]
+      },
+      "elapsed_s": 32.99322129995562
+    },
+    {
+      "case_id": "F06",
+      "name": "六类状态与安全负例",
+      "started_at": "2026-12-01T19:39:06.972+08:00",
+      "status": "passed",
+      "details": {
+        "worker_outputs_checked": 10,
+        "observed_labels": [
+          "general_work_unsafe",
+          "mechanical_operation_unsafe",
+          "rebar_work_unsafe",
+          "safe"
+        ],
+        "note": "Six reference categories are inputs, not an assertion that the model predicts all six correctly; accuracy is scored separately"
+      },
+      "elapsed_s": 0.00020539993420243263
+    },
+    {
+      "case_id": "F07",
+      "name": "报告一致性",
+      "started_at": "2026-12-01T19:39:06.973+08:00",
+      "status": "passed",
+      "details": {
+        "report_id": 1,
+        "task_id": 1,
+        "xlsx": "E:\\MasterDegree\\Experiment\\HTCL\\output\\scenedemo_system_tests_20261201\\validation_runs\\functional\\evidence\\report_1.xlsx"
+      },
+      "elapsed_s": 1.338266700040549
+    },
+    {
+      "case_id": "F08",
+      "name": "视频抽帧",
+      "started_at": "2026-12-01T19:39:08.314+08:00",
+      "status": "passed",
+      "details": {
+        "video_id": 1,
+        "extracted": 20
+      },
+      "elapsed_s": 1.3553483000723645
+    },
+    {
+      "case_id": "F09",
+      "name": "视频选帧",
+      "started_at": "2026-12-01T19:39:09.670+08:00",
+      "status": "passed",
+      "details": {
+        "selected_frame_ids": [
+          1,
+          2,
+          3
+        ],
+        "unselected_untouched": 17
+      },
+      "elapsed_s": 19.171523099998012
+    },
+    {
+      "case_id": "F10",
+      "name": "视频续跑与忙状态",
+      "started_at": "2026-12-01T19:39:28.843+08:00",
+      "status": "passed",
+      "details": {
+        "completed": 20,
+        "original_first_task_ids_preserved": true,
+        "busy_rejection_observed": true
+      },
+      "elapsed_s": 123.63248889998067
+    },
+    {
+      "case_id": "F11",
+      "name": "错误文件输入",
+      "started_at": "2026-12-01T19:41:32.477+08:00",
+      "status": "failed",
+      "error": "AssertionError: [{'file': 'functional/truncated_from_test_image.jpg', 'defect': 'invalid file upload accepted', 'width': 0}]",
+      "elapsed_s": 0.5599407000700012
+    },
+    {
+      "case_id": "F12",
+      "name": "队列过载",
+      "started_at": "2026-12-01T19:41:33.039+08:00",
+      "status": "failed",
+      "error": "AssertionError: Queue rejected 8 calls but left 8 pending database tasks",
+      "elapsed_s": 62.594305900041945
+    }
+  ],
+  "passed": 10,
+  "failed": 2,
+  "blocked": 0,
+  "ok": false
+}

@@ -1,6 +1,6 @@
 """
 WSGI entry point for production deployment (gunicorn).
-Usage: gunicorn wsgi:app --worker-class eventlet -w 1 --bind 0.0.0.0:5000
+Usage: gunicorn wsgi:app --worker-class gthread --threads 8 -w 1 --bind 0.0.0.0:5000
 """
 
 import os

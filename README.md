@@ -1,3 +1,5 @@
+> Ubuntu / RTX 5060 Ti 16GB 部署入口：[完整部署说明](DEPLOY_UBUNTU_RTX5060TI16GB_CN.md)。包含 Linux 脚本、预构建前端和全部现有模型。
+
 # SceneDemo — 智慧施工高危行为预警系统
 
 施工安全全链路演示系统：规范文本抽取结构化规则 → 图像/视频现场感知 → 规则驱动的高危行为推理 → 可追溯预警。
@@ -15,7 +17,7 @@
 | Node.js | 18+，含 npm | 前端构建与开发服务器 |
 | MySQL | 8.x | 需先创建空库 `scene_behavior` |
 | GPU（可选） | 与驱动匹配的 CUDA 版 PyTorch | CPU 也可运行，但场景图阶段明显更慢（单图约数分钟） |
-| 磁盘 | 预留 ≥ 10 GB | 权重约 5.4 GB（其中场景图模型 3.6 GB） |
+| 磁盘 | 预留 ≥ 10 GB | 所需文件以 `python tools/verify_deployment.py` 检查结果为准 |
 
 主要 Python 依赖（见 `backend/requirements.txt`）：
 
@@ -83,7 +85,9 @@ scenedemo/
 
 | 文件放置路径 | 约大小 | 用途 |
 | --- | ---: | --- |
-| `backend/resources/scene_graph/model_0006000.pth` | 3.6 GB | 关系识别主权重 |
+| `backend/resources/scene_graph/r3_shared_4k/model_final.pth` | 1.66 GiB | 新划分 R3 完整关系模型（4,000 步） |
+| `backend/resources/scene_graph/r3_shared_4k/config.yml` | < 1 MB | 与权重配套的骨干、FPN 和关系头配置 |
+| `backend/resources/scene_graph/r3_shared_4k/geometry_patch.json` | < 1 MB | near / next_to 几何残差配置 |
 | `backend/resources/scene_graph/glove.6B.300d.pt` | 466 MB | 词向量（预处理缓存） |
 | `backend/resources/scene_graph/VG-SGG-with-attri.h5` | 5 MB | 关系类别字典与标注数据 |
 | `backend/resources/scene_graph/VG-SGG-dicts-with-attri.json` | < 1 MB | 类别 / 谓词字典（随仓库或随权重归档） |
@@ -149,7 +153,7 @@ INFERENCE_QUEUE_SIZE=8
 FLASK_ENV=development
 ```
 
-程序不自动读取 `.env`，需在启动前注入到 shell 环境（PowerShell 示例）：
+程序自动读取 `backend/.env`，已设置的进程环境变量优先。也可以在启动前注入到 shell 环境（PowerShell 示例）：
 
 ```powershell
 $env:DATABASE_URL='mysql+pymysql://root:你的密码@127.0.0.1:3306/scene_behavior'
@@ -176,7 +180,7 @@ cd ..\frontend;  npm ci
 ### 4.5 启动（三个进程）
 
 ```powershell
-# ① 要素抽取服务（5100）——需先加载 422 MB 权重，首次约 20 秒
+# ① 要素抽取服务（5100）——需先加载 422 MB 权重，首次加载时间取决于磁盘和 CPU；请等待 /health 的 model_loaded=true
 cd backend\algorithms\rule_extraction_service
 python -m app.api
 
@@ -228,3 +232,20 @@ npm run dev -- --host 0.0.0.0
 - `.gitignore` 已排除：`*.pt`、`*.pth`、`*.bin`、`*.pkl`、`backend/uploads/`、`backend/instance/algorithm_runtime.json`、`backend/algorithms/rule_extraction_service/artifacts/{best.pt,bert_config/pytorch_model.bin,lexicon_cache/*.pkl}`、`.env`。
 - 首次克隆后必须按第 3 节恢复权重，否则检测/场景图/推理/要素抽取均无法运行。
 - 规则集、原型清单、模板与词表（JSON/YAML）**随仓库版本管理**，属于可复现的配置资产。
+
+
+## 新 R3 部署验收
+
+场景图按配套 YAML 构建骨干和关系头，使用 32 组、每组宽度 8 的骨干和 256 通道 FPN。BG gate、冲突重入及几何分支均按训练配置启用，所有参与推理的子模块严格加载权重。旧权重可以保留，但默认运行配置已切换为 `r3_shared_4k`。
+
+```powershell
+python tools/verify_deployment.py --hash
+# 启动要素抽取服务后，检查真实模型链路
+python tools/verify_deployment.py --image C:/data/example.jpg --ner-text "进入施工现场必须正确佩戴安全帽。" --output backend/tmp/runtime_check.json
+# 独立数据库和规则副本中的接口验收（会自动启动并停止临时 NER 服务）
+python tools/verify_workflows.py --image C:/data/example.jpg --output-dir backend/tmp/workflow_check
+```
+
+迁移时需单独复制 `weight/stw/`、`weight/yolo/`、`backend/resources/scene_graph/`、`backend/resources/hazard_reasoning/`、`backend/resources/hf_models/bert-base-uncased/`，以及规则抽取的 `backend/algorithms/rule_extraction_service/artifacts/`。不要只复制 Git 仓库。双编码器仍使用本机已有的 exp2 权重，不代表已换成新划分双编码器。
+
+大模型 API Key 在原业务数据库中加密保存。迁移该配置需要同时迁移数据库并保留对应 `SECRET_KEY`，或在新机页面重新填写 API Key。模型训练页面的后端目前仍为模拟训练，不产生真实 checkpoint；上述验收覆盖推理、规则及业务接口，不将模拟训练算作真实训练通过。

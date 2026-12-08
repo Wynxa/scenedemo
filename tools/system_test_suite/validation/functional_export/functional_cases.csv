@@ -1,0 +1,3 @@
+﻿case_id,name,status,elapsed_s,error
+F01,未登录访问,passed,0.028901999932713807,
+F02,图像上传与查询,passed,0.2023531999439001,

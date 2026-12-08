@@ -1,0 +1,205 @@
+{
+  "command": "accuracy",
+  "completed_images": 1,
+  "requested_images": 1,
+  "requested_image_ids": [
+    "train_000050"
+  ],
+  "dataset_images": 522,
+  "scope": {
+    "reference_scope": "policy_reference_diagnostic",
+    "review_sha256": null,
+    "human_reviewed": false,
+    "weights_training_exposure_independence": "not certified by this tool"
+  },
+  "iou_threshold": 0.5,
+  "matching": "maximum valid cardinality, then maximum total IoU, stable sorted input order",
+  "aggregate": {
+    "batch": "total",
+    "images_scored": 1,
+    "TP": 0,
+    "FP": 3,
+    "FN": 2,
+    "eligible_workers": 2,
+    "all_worker_boxes": 3,
+    "ignored_workers": 1,
+    "matched_all_workers": 0,
+    "matched_eligible_workers": 0,
+    "spurious_alarm_FP": 3,
+    "precision_percent": 0.0,
+    "miss_rate_percent": 100.0,
+    "all_worker_detection_coverage_percent": 0.0,
+    "risk_worker_detection_coverage_percent": 0.0
+  },
+  "batches": [
+    {
+      "batch": 1,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 2,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 3,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 4,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 5,
+      "images_scored": 1,
+      "TP": 0,
+      "FP": 3,
+      "FN": 2,
+      "eligible_workers": 2,
+      "all_worker_boxes": 3,
+      "ignored_workers": 1,
+      "matched_all_workers": 0,
+      "matched_eligible_workers": 0,
+      "spurious_alarm_FP": 3,
+      "precision_percent": 0.0,
+      "miss_rate_percent": 100.0,
+      "all_worker_detection_coverage_percent": 0.0,
+      "risk_worker_detection_coverage_percent": 0.0
+    },
+    {
+      "batch": 6,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 7,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 8,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 9,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    },
+    {
+      "batch": 10,
+      "images_scored": 0,
+      "precision_percent": null,
+      "miss_rate_percent": null,
+      "all_worker_detection_coverage_percent": null,
+      "risk_worker_detection_coverage_percent": null
+    }
+  ],
+  "failed_images": [],
+  "prediction_contract_issues": [],
+  "matched_only_classification": {
+    "scope": "valid classified one-to-one matched risk-reference workers only; not end-to-end accuracy",
+    "labels": [
+      "dangerous_approach_to_excavator_unsafe",
+      "general_work_unsafe",
+      "mechanical_operation_unsafe",
+      "rebar_work_unsafe",
+      "safe",
+      "scaffold_work_unsafe"
+    ],
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classified_matches": 0,
+    "matched_only_accuracy_percent": null,
+    "matched_only_macro_f1_percent": 0.0,
+    "per_class_f1_percent": {
+      "dangerous_approach_to_excavator_unsafe": 0,
+      "general_work_unsafe": 0,
+      "mechanical_operation_unsafe": 0,
+      "rebar_work_unsafe": 0,
+      "safe": 0,
+      "scaffold_work_unsafe": 0
+    }
+  },
+  "full_dataset_scored": false,
+  "full_human_reviewed_counts_ready": false,
+  "independent_generalization_verified": false,
+  "independent_new_split_generalization_claim": "not certified; training exposure and checkpoint provenance require separate verification",
+  "definition": "unsafe alarm means predMajorLabel != safe; no extra report-only confidence threshold applied",
+  "finished_at": "2026-12-01T19:51:00.437+08:00"
+}

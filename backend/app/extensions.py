@@ -7,7 +7,7 @@ from celery import Celery
 db = SQLAlchemy()
 migrate = Migrate()
 cors = CORS()
-socketio = SocketIO(cors_allowed_origins="*")
+socketio = SocketIO(cors_allowed_origins="*", async_mode="threading")
 celery = Celery()
 
 

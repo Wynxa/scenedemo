@@ -1,5 +1,6 @@
 ﻿# Flask Core
 Flask>=3.0
+python-dotenv>=1.0
 Flask-CORS>=5.0
 Flask-SQLAlchemy>=3.1
 Flask-Migrate>=4.0
@@ -39,5 +40,7 @@ yacs
 einops
 timm
 opencv-python
+requests>=2.31
+jsonschema>=4.0
 pypdf>=4.0
 PyMuPDF>=1.24

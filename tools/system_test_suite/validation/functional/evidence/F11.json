@@ -1,0 +1,44 @@
+{
+  "details": [
+    {
+      "file": "functional/truncated_from_test_image.jpg",
+      "task": {
+        "request_id": "1bc2a7bd32714d90a0eef1c297551931",
+        "image_id": "derived_truncated",
+        "tag": "st-functional-157668a3-invalid",
+        "submitted_at": "2026-12-01T19:41:32.608+08:00",
+        "submit_monotonic_s": 794416.5081023,
+        "http_status": 200,
+        "business_code": 200,
+        "task_id": 34,
+        "status": "failed",
+        "task_status": "failed",
+        "error_type": null,
+        "error": "Truncated File Read",
+        "poll_interval_s": 0.1,
+        "poll_count": 2,
+        "queue_s": null,
+        "stage_timings_s": null,
+        "instrumentation": false,
+        "task_name": "st-functional-157668a3-invalid-1bc2a7bd3271",
+        "ack_latency_s": 0.11247010005172342,
+        "result_visible_monotonic_s": 794416.9306246,
+        "latency_s": 0.42252230003941804,
+        "transient_poll_errors": [],
+        "phase": "negative_fixture"
+      }
+    },
+    {
+      "file": "functional/unsupported_extension.txt",
+      "rejected": true,
+      "business_code": 400
+    }
+  ],
+  "defects": [
+    {
+      "file": "functional/truncated_from_test_image.jpg",
+      "defect": "invalid file upload accepted",
+      "width": 0
+    }
+  ]
+}
