@@ -88,6 +88,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { getDatasetList, createDataset, deleteDataset } from '@/api/dataset'
 import { getModelList } from '@/api/model'
+import { isPipelineModel } from '@/config/modelCatalog'
 import { createDetectionTask } from '@/api/detection'
 
 const router = useRouter()
@@ -142,7 +143,7 @@ async function handleDelete(row) {
 async function startDetection(row) {
   selectedDataset.value = row
   const res = await getModelList({ pageSize: 100 })
-  modelList.value = res.rows || []
+  modelList.value = (res.rows || []).filter((model) => !isPipelineModel(model.serviceType))
   taskModelId.value = modelList.value[0]?.id || null
   showTaskDialog.value = true
 }

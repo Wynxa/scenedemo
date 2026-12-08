@@ -1,0 +1,1 @@
+import{s as n}from"./request-Chez67Mm.js";function t(e){return n.get("/infer/task/list",{params:e})}function s(e){return n.get(`/infer/task/${e}`)}function a(e){return n.post("/infer/pipeline/run",e)}function i(e){return n.get(`/infer/task/${e}/scene-graph`)}function f(e){return n.get(`/infer/task/${e}/hazards`)}export{s as a,i as b,f as c,t as g,a as r};

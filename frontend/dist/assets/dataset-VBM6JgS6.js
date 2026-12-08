@@ -1,0 +1,1 @@
+import{s as e}from"./request-Chez67Mm.js";function n(t){return e.get("/dataset/list",{params:t})}function r(t){return e.post("/dataset",t)}function i(t){return e.get(`/dataset/${t}`)}function u(t){return e.delete(`/dataset/${t}`)}function g(t,a){return e.get(`/dataset/${t}/images`,{params:a})}export{i as a,g as b,r as c,u as d,n as g};

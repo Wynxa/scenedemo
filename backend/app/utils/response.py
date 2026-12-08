@@ -13,9 +13,12 @@ def error(msg="操作失败", code=500):
     return jsonify({"code": code, "msg": msg})
 
 
-def table_data(rows, total, msg="查询成功"):
+def table_data(rows, total, msg="查询成功", *, meta=None):
     """Paginated table response: {code: 200, msg, rows, total}"""
-    return jsonify({"code": 200, "msg": msg, "rows": rows, "total": total})
+    payload = {"code": 200, "msg": msg, "rows": rows, "total": total}
+    if meta is not None:
+        payload["meta"] = meta
+    return jsonify(payload)
 
 
 def unauthorized(msg="未登录或登录已过期"):

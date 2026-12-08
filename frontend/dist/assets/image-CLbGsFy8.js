@@ -1,0 +1,1 @@
+import{s as e}from"./request-Chez67Mm.js";function r(t){return e.get("/image/list",{params:t})}function o(t){return e.post("/image/upload",t,{headers:{"Content-Type":"multipart/form-data"}})}export{r as g,o as u};

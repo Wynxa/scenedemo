@@ -1,7 +1,7 @@
 import request from './request'
 
 export function getModelList(params) {
-  return request.get('/model/list', { params })
+  return request.get('/model/list', { params, includeTableMeta: true })
 }
 
 export function registerModel(data) {
@@ -18,6 +18,20 @@ export function updateModel(id, data) {
 
 export function activateModel(id) {
   return request.post(`/model/${id}/activate`)
+}
+
+export function deactivateModel(id) {
+  return request.post(`/model/${id}/deactivate`)
+}
+
+export function configurePipeline(id, data) {
+  return request.put(`/model/pipelines/${id}`, data)
+}
+
+export function detectWithModel(id, file) {
+  const data = new FormData()
+  data.append('file', file)
+  return request.post(`/model/${id}/detect`, data)
 }
 
 export function deleteModel(id) {

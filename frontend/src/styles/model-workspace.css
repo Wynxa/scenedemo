@@ -1,0 +1,69 @@
+.model-workspace, .model-workspace-popper {
+  color: var(--tech-text-primary);
+  --el-color-primary: var(--cyan-500);
+  --el-text-color-primary: var(--tech-text-primary);
+  --el-text-color-regular: var(--tech-text-primary);
+  --el-text-color-secondary: var(--tech-text-secondary);
+  --el-text-color-placeholder: var(--tech-text-secondary);
+  --el-text-color-disabled: var(--tech-text-faint);
+  --el-bg-color: var(--navy-850);
+  --el-bg-color-overlay: var(--navy-850);
+  --el-fill-color: var(--navy-800);
+  --el-fill-color-light: var(--navy-800);
+  --el-fill-color-lighter: var(--navy-850);
+  --el-fill-color-blank: var(--navy-900);
+  --el-border-color: var(--tech-border-faint);
+  --el-border-color-light: var(--tech-border-faint);
+  --el-border-color-lighter: var(--tech-border-faint);
+  --el-mask-color: rgba(4, 16, 29, 0.72);
+}
+
+.model-workspace .el-card {
+  --el-card-bg-color: var(--navy-850);
+  --el-card-border-color: var(--tech-border-faint);
+  color: var(--tech-text-primary);
+  border-color: var(--tech-border-faint);
+  background: var(--navy-850);
+}
+
+.model-workspace .el-card__header {
+  background: var(--navy-800);
+  border-color: var(--tech-border-faint);
+}
+
+.model-workspace .el-table {
+  --el-table-text-color: var(--tech-text-primary);
+  --el-table-border-color: var(--tech-border-faint);
+}
+
+.model-workspace .el-button--primary:not(.is-link):not(.is-plain) {
+  --el-button-bg-color: var(--cyan-500);
+  --el-button-border-color: var(--cyan-500);
+  --el-button-text-color: var(--navy-950);
+  --el-button-hover-bg-color: var(--cyan-400);
+  --el-button-hover-text-color: var(--navy-950);
+}
+
+.model-workspace .el-tag.el-tag--light {
+  color: var(--tech-text-primary);
+  background-color: var(--navy-700);
+  border-color: var(--tech-border-faint);
+}
+
+.model-workspace .el-tag.el-tag--success {
+  color: var(--green-tech);
+  background-color: rgba(33, 214, 163, 0.12);
+  border-color: rgba(33, 214, 163, 0.27);
+}
+
+.model-workspace .el-tag.el-tag--warning {
+  color: var(--amber-tech);
+  background-color: rgba(255, 184, 77, 0.13);
+  border-color: rgba(255, 184, 77, 0.27);
+}
+
+.model-workspace .el-tag.el-tag--danger {
+  color: var(--red-tech);
+  background-color: rgba(255, 92, 104, 0.12);
+  border-color: rgba(255, 92, 104, 0.25);
+}

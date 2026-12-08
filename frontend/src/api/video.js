@@ -47,3 +47,43 @@ export function getVideoStatus(id) {
 export function getWorkerReport(id) {
   return request.get(`/video/${id}/worker-report`)
 }
+
+const associationPath = '/video/association'
+
+export function getTrackletSets(videoId) {
+  return request.get(associationPath + '/tracklet-sets', { params: { videoId, pageSize: 100 } })
+}
+export function importTrackletSet(videoId, file) {
+  const data = new FormData()
+  data.append('videoId', videoId)
+  data.append('file', file)
+  return request.post(associationPath + '/tracklet-sets', data)
+}
+export function createAssociationTask(data) {
+  return request.post(associationPath + '/tasks', data)
+}
+export function getAssociationTasks(params) {
+  return request.get(associationPath + '/tasks', { params })
+}
+export function getAssociationTask(id) {
+  return request.get(associationPath + '/tasks/' + id)
+}
+export function getAssociationWindows(id, pageNum) {
+  return request.get(associationPath + '/tasks/' + id + '/windows', { params: { pageNum, pageSize: 20 } })
+}
+function associationWindowPath(id, windowKey) {
+  return associationPath + '/tasks/' + id + '/windows/' + encodeURIComponent(windowKey)
+}
+export function getAssociationWindow(id, windowKey) {
+  return request.get(associationWindowPath(id, windowKey))
+}
+export function getAssociationObservations(id, windowKey, nodeId, pageNum) {
+  return request.get(associationWindowPath(id, windowKey) + '/nodes/' + encodeURIComponent(nodeId) + '/observations',
+    { params: { pageNum, pageSize: 500 } })
+}
+export function getAssociationEvidence(id, windowKey, nodeAId, nodeBId) {
+  return request.get(associationWindowPath(id, windowKey) + '/evidence', { params: { nodeAId, nodeBId } })
+}
+export function getAssociationEvents(id, windowKey, slot, pageNum) {
+  return request.get(associationWindowPath(id, windowKey) + '/events', { params: { slot, pageNum, pageSize: 20 } })
+}

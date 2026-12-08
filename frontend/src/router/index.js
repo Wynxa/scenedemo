@@ -61,6 +61,12 @@ const routes = [
         meta: { title: '模型注册', icon: 'Cpu' },
       },
       {
+        path: 'model/registry/:id/trial',
+        name: 'ModelTrial',
+        component: () => import('@/views/model/trial.vue'),
+        meta: { title: '模型试跑', hidden: true },
+      },
+      {
         path: 'model/training',
         name: 'ModelTraining',
         component: () => import('@/views/model/training.vue'),

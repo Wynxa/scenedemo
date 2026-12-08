@@ -1,4 +1,4 @@
-﻿<template>
+<template>
   <div class="layout-shell">
     <!-- Top Navbar -->
     <header class="topbar">
@@ -55,7 +55,7 @@
         <el-dropdown trigger="hover" @command="onNavCmd">
           <span
             class="nav-item nav-dropdown"
-            :class="{ active: $route.path.startsWith('/detection') || $route.path.startsWith('/model') || $route.path === '/report' }"
+            :class="{ active: $route.path.startsWith('/detection') || ['/model/training', '/model/compare'].includes($route.path) || $route.path === '/report' }"
           >
             资源管理
             <el-icon class="nav-caret"><ArrowDown /></el-icon>
@@ -64,9 +64,6 @@
             <el-dropdown-menu>
               <el-dropdown-item command="/detection/dataset">
                 <el-icon><Picture /></el-icon>图像数据集              </el-dropdown-item>
-              <el-dropdown-item command="/model/registry">
-                <el-icon><Cpu /></el-icon>模型注册
-              </el-dropdown-item>
               <el-dropdown-item command="/detection/task">
                 <el-icon><DataLine /></el-icon>检测任务              </el-dropdown-item>
               <el-dropdown-item command="/detection/result">
@@ -77,6 +74,10 @@
             </el-dropdown-menu>
           </template>
         </el-dropdown>
+        <router-link to="/model/registry" class="nav-item"
+          :class="{ active: $route.path.startsWith('/model/registry') }">
+          模型注册
+        </router-link>
       </nav>
 
       <!-- Right actions -->
@@ -127,7 +128,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElIcon } from 'element-plus'
-import { ArrowDown, Cpu, DataAnalysis, DataLine, Document, List, MagicStick, Picture, Share, VideoCamera } from '@element-plus/icons-vue'
+import { ArrowDown, DataAnalysis, DataLine, Document, List, MagicStick, Picture, Share, VideoCamera } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 
 const route = useRoute()
@@ -299,8 +300,15 @@ function onUserCmd(cmd) {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-@media (max-width: 1100px) {
+@media (max-width: 1680px) {
+  .brand-sub { display: none; }
+}
+@media (max-width: 1380px) {
   .topbar-crumb { display: none; }
+}
+@media (max-width: 1120px) {
+  .topbar { gap: 12px; padding-inline: 14px; overflow-x: auto; }
+  .nav-item { padding-inline: 12px; }
 }
 .bc-item { color: rgba(255, 255, 255, 0.35); }
 .bc-sep { color: rgba(255, 255, 255, 0.25); margin: 0 2px; }

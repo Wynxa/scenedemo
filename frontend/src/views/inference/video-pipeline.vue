@@ -1,5 +1,11 @@
 <template>
   <div class="video-pipeline-page">
+    <el-tabs v-model="videoMode" class="video-mode-tabs">
+      <el-tab-pane label="单路视频推理" name="single" />
+      <el-tab-pane label="跨摄像头关联" name="association" />
+    </el-tabs>
+    <CrossCameraAssociation v-if="videoMode === 'association'" />
+    <div v-show="videoMode === 'single'">
     <el-steps :active="step" align-center finish-status="success" class="page-steps">
       <el-step title="上传视频" description="选择施工现场视频文件" />
       <el-step title="抽帧采样" description="按采样率抽取关键帧" />
@@ -244,6 +250,9 @@
                 <el-table-column prop="score" label="置信度" width="100">
                   <template #default="{ row }">{{ (row.score * 100).toFixed(2) }}%</template>
                 </el-table-column>
+                <el-table-column label="实际来源" min-width="140">
+                  <template #default="{ row }">{{ describeDetectionSource(row) }}</template>
+                </el-table-column>
               </el-table>
             </el-tab-pane>
             <el-tab-pane label="视频级汇总" name="summary">
@@ -271,6 +280,7 @@
         </div>
       </div>
     </el-card>
+    </div>
   </div>
 </template>
 
@@ -285,6 +295,10 @@ import {
 import { getTaskSceneGraph, getTaskHazards } from '@/api/infer'
 import VideoFramePlayer from './components/VideoFramePlayer.vue'
 import HazardResultsPanel from './components/HazardResultsPanel.vue'
+import CrossCameraAssociation from './components/CrossCameraAssociation.vue'
+import { describeDetectionSource } from '@/config/modelCatalog'
+
+const videoMode = ref('single')
 
 const step = ref(0)          // 0 upload / 1 sampling / 2 infer+play
 const video = ref(null)
@@ -634,6 +648,7 @@ onBeforeUnmount(stopPolling)
 </script>
 
 <style scoped>
+.video-mode-tabs { margin-bottom: 10px; }
 .video-pipeline-page {
   display: flex;
   flex-direction: column;

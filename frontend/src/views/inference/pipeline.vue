@@ -77,6 +77,11 @@
           </div>
         </div>
 
+        <el-alert v-if="ppeEnhancement?.status === 'applied'" class="ppe-status" type="success" :closable="false"
+          :title="'安全帽与背心检测已应用 · v' + (ppeEnhancement.configuredVersion || '—')" />
+        <el-alert v-else-if="ppeEnhancement?.status === 'fallback'" class="ppe-status" type="warning" :closable="false"
+          title="安全帽与背心检测已回退至 STW-YOLO" :description="ppeEnhancement.fallbackReason || ''" />
+
         <div v-if="taskResult" class="pipeline-summary">
           <div class="summary-stat">
             <span class="stat-value" :class="{ unsafe: taskResult.summary?.hasUnsafeBehavior }">
@@ -130,6 +135,9 @@
                 {{ (row.score * 100).toFixed(2) }}%
               </template>
             </el-table-column>
+            <el-table-column label="实际来源" min-width="155">
+              <template #default="{ row }">{{ describeDetectionSource(row) }}</template>
+            </el-table-column>
           </el-table>
         </el-tab-pane>
         <el-tab-pane label="原始数据" name="raw">
@@ -151,6 +159,7 @@ import { ElMessage } from 'element-plus'
 import { UploadFilled, VideoPlay, CircleCheckFilled, CircleCloseFilled } from '@element-plus/icons-vue'
 import { runPipelineSync, getInferenceTask, getTaskSceneGraph, getTaskHazards } from '@/api/infer'
 import { uploadImage } from '@/api/image'
+import { describeDetectionSource } from '@/config/modelCatalog'
 import SceneGraphView from './components/SceneGraphView.vue'
 import HazardResultsPanel from './components/HazardResultsPanel.vue'
 
@@ -171,6 +180,7 @@ const stageMetrics = ref([])
 const taskId = ref(null)
 const taskResult = ref(null)
 const activeTab = ref('sceneGraph')
+const ppeEnhancement = ref(null)
 const sceneGraphData = reactive({ objects: [], relations: [] })
 const hazardData = reactive({ workerResults: [], imageLevelResult: null })
 let taskPollTimer = null
@@ -185,6 +195,7 @@ function handleFileSelect(file) {
   }
   img.src = previewUrl.value
   taskId.value = null
+  ppeEnhancement.value = null
   taskResult.value = null
   sceneGraphData.objects = []
   sceneGraphData.relations = []
@@ -195,6 +206,7 @@ async function runPipeline() {
   if (!selectedFile.value) return
   running.value = true
   stageError.value = false
+  ppeEnhancement.value = null
   currentStageIdx.value = 0
   taskResult.value = null
 
@@ -220,6 +232,7 @@ async function runPipeline() {
     currentStageIdx.value = 3
 
     if (res.result) {
+      ppeEnhancement.value = res.result.detector?.ppeEnhancement || null
       taskResult.value = {
         detector: res.result.detector || {},
         sceneGraph: res.result.sceneGraph || {},
@@ -250,6 +263,7 @@ async function pollTask(id) {
   try {
     const data = await getInferenceTask(id)
     const task = data.task
+    ppeEnhancement.value = data.stageRuns?.find((stage) => stage.stageName === 'detector')?.outputJson?.ppeEnhancement || null
     const index = stages.findIndex(stage => stage.key === task.currentStage)
     currentStageIdx.value = task.status === 'completed' ? stages.length : Math.max(index, 0)
 
@@ -303,6 +317,7 @@ function objectTagType(label) {
 </script>
 
 <style scoped>
+.ppe-status { margin: 10px 0; }
 .pipeline-page {
   display: flex;
   flex-direction: column;

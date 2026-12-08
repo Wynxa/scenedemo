@@ -56,6 +56,7 @@
 import { ref, computed, watch, onMounted, nextTick } from 'vue'
 import * as echarts from 'echarts'
 import { getModelList } from '@/api/model'
+import { isPipelineModel } from '@/config/modelCatalog'
 
 const models = ref([])
 const modelAId = ref(null)
@@ -129,6 +130,6 @@ function updateDiffChart() {
 
 onMounted(async () => {
   const res = await getModelList({ pageSize: 100 })
-  models.value = res.rows || []
+  models.value = (res.rows || []).filter((model) => !isPipelineModel(model.serviceType))
 })
 </script>

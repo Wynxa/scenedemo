@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import json
 import logging
@@ -9,6 +9,7 @@ from sqlalchemy import inspect, text
 from werkzeug.security import generate_password_hash
 
 from app.extensions import db
+from app.services.pipeline_model_registry import sync_pipeline_model_records
 
 LOGGER = logging.getLogger(__name__)
 
@@ -48,6 +49,8 @@ def initialize_database(flask_app) -> None:
                 ModelRegistry=ModelRegistry,
                 HazardRule=HazardRule,
             )
+            if sync_pipeline_model_records():
+                changed = True
             if changed:
                 db.session.commit()
                 LOGGER.info("Database seed completed.")

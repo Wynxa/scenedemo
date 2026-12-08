@@ -33,7 +33,7 @@ service.interceptors.response.use(
     }
     // For table data, return {rows, total}
     if (rows !== undefined) {
-      return { rows, total }
+      return response.config.includeTableMeta ? { rows, total, meta: response.data.meta } : { rows, total }
     }
     return data
   },

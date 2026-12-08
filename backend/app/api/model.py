@@ -1,10 +1,11 @@
-﻿import json
+import json
 import os
 
 from flask import Blueprint, current_app, request
 
 from app.extensions import db
 from app.models.model_registry import ModelRegistry, TrainingTask
+from app.services.pipeline_model_registry import PIPELINE_MODEL_TYPES
 from app.utils.response import success, error, table_data
 from app.utils.auth import login_required
 from app.utils.file_utils import save_uploaded_file
@@ -18,11 +19,19 @@ def list_models():
     page = request.args.get("pageNum", 1, type=int)
     page_size = request.args.get("pageSize", 10, type=int)
 
-    query = ModelRegistry.query.order_by(ModelRegistry.create_time.desc())
+    query = ModelRegistry.query
+    service_type = request.args.get("serviceType")
+    status = request.args.get("status")
+    if service_type:
+        query = query.filter_by(service_type=service_type)
+    if status:
+        query = query.filter_by(status=status)
+    query = query.order_by(ModelRegistry.create_time.desc(), ModelRegistry.id.desc())
     pagination = query.paginate(page=page, per_page=page_size, error_out=False)
     return table_data(
         rows=[m.to_dict() for m in pagination.items],
         total=pagination.total,
+        meta={"filtering": True},
     )
 
 
@@ -30,6 +39,8 @@ def list_models():
 @login_required
 def register_model():
     data = request.get_json() or {}
+    if data.get("serviceType") in PIPELINE_MODEL_TYPES:
+        return error("全链路模型由运行配置登记", 409)
     model = ModelRegistry(
         name=data["name"],
         version=data.get("version", "1.0.0"),
@@ -55,7 +66,12 @@ def get_model(model_id):
 @login_required
 def activate_model(model_id):
     model = ModelRegistry.query.get_or_404(model_id)
-    ModelRegistry.query.filter(ModelRegistry.id != model_id).update({"status": "archived"})
+    if model.service_type in PIPELINE_MODEL_TYPES:
+        return error("全链路模型由运行配置管理", 409)
+    ModelRegistry.query.filter(
+        ModelRegistry.id != model_id,
+        ModelRegistry.service_type.is_(None) | ModelRegistry.service_type.notin_(PIPELINE_MODEL_TYPES),
+    ).update({"status": "archived"})
     model.status = "active"
     db.session.commit()
     return success(model.to_dict(), msg=f"模型 {model.name} 已激活")
@@ -65,6 +81,9 @@ def activate_model(model_id):
 @login_required
 def detect_with_registered_model(model_id):
     """Run YOLO detection using a registered model on an uploaded image."""
+    model = db.session.get(ModelRegistry, model_id)
+    if model is not None and model.service_type in PIPELINE_MODEL_TYPES:
+        return error("请在推理流水线中运行全链路模型", 409)
     if "file" not in request.files:
         return error("请上传图片", 400)
 
@@ -99,6 +118,8 @@ def update_model(model_id):
     """Update a registered model's metadata and config."""
     model = ModelRegistry.query.get_or_404(model_id)
     data = request.get_json() or {}
+    if model.service_type in PIPELINE_MODEL_TYPES or data.get("serviceType") in PIPELINE_MODEL_TYPES:
+        return error("全链路模型由运行配置管理", 409)
 
     model.name = data.get("name", model.name)
     model.version = data.get("version", model.version)
@@ -127,6 +148,8 @@ def update_model(model_id):
 @login_required
 def delete_model(model_id):
     model = ModelRegistry.query.get_or_404(model_id)
+    if model.service_type in PIPELINE_MODEL_TYPES:
+        return error("全链路模型由运行配置管理", 409)
     db.session.delete(model)
     db.session.commit()
 
