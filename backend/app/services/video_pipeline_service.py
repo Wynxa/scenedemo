@@ -30,6 +30,10 @@ def _lock_for(video_id: int) -> threading.Lock:
         return _video_locks[video_id]
 
 
+def is_busy(video_id: int) -> bool:
+    return _lock_for(video_id).locked()
+
+
 def compute_sampling_plan(total_frames: int, fps: float, sample_fps: float, max_frames: int, min_frames: int):
     """Return (frame_interval, estimated_frames). Guarantees min<=n<=max when possible."""
     if total_frames <= 0 or fps <= 0:
@@ -152,7 +156,7 @@ def _extract_frames(app, video_id: int) -> None:
                 db.session.commit()
 
 
-def _run_batch_inference(app, video_id: int) -> None:
+def _run_batch_inference(app, video_id: int, frame_ids=None) -> None:
     with app.app_context():
         video = db.session.get(VideoAsset, video_id)
         if video is None:
@@ -162,11 +166,10 @@ def _run_batch_inference(app, video_id: int) -> None:
             video.status = "inferring"
             db.session.commit()
 
-            frames = (
-                VideoFrame.query.filter_by(video_id=video.id)
-                .order_by(VideoFrame.frame_index.asc())
-                .all()
-            )
+            query = VideoFrame.query.filter_by(video_id=video.id)
+            if frame_ids is not None:
+                query = query.filter(VideoFrame.id.in_(frame_ids))
+            frames = query.order_by(VideoFrame.frame_index.asc()).all()
             runnable = [f for f in frames if not (f.frame_status == "completed" and f.inference_task_id)]
 
             # One business-level task for the whole video; frame tasks hang
@@ -215,7 +218,9 @@ def _run_batch_inference(app, video_id: int) -> None:
                     )
                 db.session.commit()
 
-            video.status = "completed"
+            remaining = VideoFrame.query.filter(VideoFrame.video_id == video.id,
+                VideoFrame.frame_status != "completed").count()
+            video.status = "completed" if remaining == 0 else "extracted"
             InferenceOrchestrator.update_task_status(
                 parent_task,
                 status="completed" if failed == 0 else ("failed" if failed == len(runnable) else "completed"),
@@ -252,15 +257,23 @@ def start_extraction(app, video_id: int) -> bool:
     return True
 
 
-def start_batch_inference(app, video_id: int) -> bool:
+def start_batch_inference(app, video_id: int, frame_ids=None) -> bool:
     """Kick off frame-wise full pipeline inference in a background thread."""
     lock = _lock_for(video_id)
     if not lock.acquire(blocking=False):
         return False
 
+    with app.app_context():
+        video = db.session.get(VideoAsset, video_id)
+        if video is None:
+            lock.release()
+            return False
+        video.status = "inferring"
+        db.session.commit()
+
     def _job():
         try:
-            _run_batch_inference(app, video_id)
+            _run_batch_inference(app, video_id, frame_ids)
         finally:
             lock.release()
 

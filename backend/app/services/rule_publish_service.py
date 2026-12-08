@@ -7,7 +7,7 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-RULES_ROOT = (
+RULES_ROOT = Path(os.environ["RULES_ROOT"]) if os.environ.get("RULES_ROOT") else (
     Path(__file__).resolve().parent.parent.parent
     / "resources" / "hazard_reasoning" / "rules"
 )
@@ -28,21 +28,16 @@ def _cache_clear():
     """Clear the hazard reasoning context policy lru_cache if the service is
     running in the same process; otherwise the separate service reloads via
     its own restart. Works across module instances by path matching."""
-    import gc
-
-    from functools import lru_cache  # noqa: F401
-
     cleared = []
-    for obj in gc.get_objects():
-        if isinstance(obj, __import__("functools").LRUCacheWrapper if False else type(None)):
-            continue
     # Simpler and reliable: the hazard service module caches by path; we
     # import it lazily and clear directly.
     try:
         import importlib
         import sys
 
-        for name in ("app.modules.context_config", "context_config"):
+        for name in ("app.modules.context_config", "context_config",
+                     "services.hazard_reasoning_service.app.modules.context_config",
+                     "hazard_reasoning_service.app.modules.context_config"):
             module = sys.modules.get(name)
             if module is None:
                 continue

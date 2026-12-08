@@ -25,7 +25,7 @@ def _expand_path_token(value: str) -> str:
 
 
 def load_runtime_config(config_path: str | Path) -> ServiceOwnedRuntimeConfig:
-    payload = json.loads(Path(config_path).read_text(encoding="utf-8"))
+    payload = json.loads(Path(config_path).read_text(encoding="utf-8-sig"))
     return runtime_config_from_dict(payload)
 
 
@@ -43,6 +43,7 @@ def runtime_config_from_dict(payload: dict[str, Any]) -> ServiceOwnedRuntimeConf
             opts_config_file=_expand_path_token(str(paths_payload.get("opts_config_file", ""))),
             glove_dir=_expand_path_token(str(paths_payload.get("glove_dir", ""))),
             conflict_groups_json=_expand_path_token(str(paths_payload.get("conflict_groups_json", ""))),
+            geometry_config_file=_expand_path_token(str(paths_payload.get("geometry_config_file", ""))),
         ),
         preprocess=InferencePreprocessConfig(
             min_size=int(preprocess_payload.get("min_size", 600)),
@@ -70,6 +71,7 @@ def dump_runtime_config(runtime_config: ServiceOwnedRuntimeConfig) -> dict[str, 
             "opts_config_file": runtime_config.paths.opts_config_file,
             "glove_dir": runtime_config.paths.glove_dir,
             "conflict_groups_json": runtime_config.paths.conflict_groups_json,
+            "geometry_config_file": runtime_config.paths.geometry_config_file,
         },
         "preprocess": {
             "min_size": runtime_config.preprocess.min_size,

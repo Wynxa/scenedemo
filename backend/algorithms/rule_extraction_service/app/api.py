@@ -29,6 +29,7 @@ def _ensure_loaded():
             from app.model_loader import ModelRuntime
             ModelRuntime.instance()
             _load_state["loaded"] = True
+            _load_state["error"] = None
         except Exception as exc:  # surface load errors via /health
             _load_state["error"] = str(exc)
             raise

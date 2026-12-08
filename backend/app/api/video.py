@@ -49,7 +49,7 @@ def _video_progress(video: VideoAsset) -> dict:
     # restarts, leaving the video stuck in "inferring"/"extracting" forever.
     # If the status claims work is in-flight but nothing is actually running,
     # roll the status back so the user can resume.
-    if video.status == "inferring" and counts["running"] == 0:
+    if video.status == "inferring" and counts["running"] == 0 and not video_pipeline_service.is_busy(video.id):
         video.status = "completed" if counts["completed"] == total else "extracted"
         db.session.commit()
 
@@ -243,7 +243,8 @@ def infer_video(video_id):
         frame.frame_status = "pending"
     db.session.commit()
 
-    if not video_pipeline_service.start_batch_inference(current_app._get_current_object(), video.id):
+    if not video_pipeline_service.start_batch_inference(current_app._get_current_object(), video.id,
+                                                       [frame.id for frame in runnable]):
         return error("该视频已有推理任务在执行", 409)
 
     return success({"frameCount": len(runnable)}, msg="批量推理任务已启动")

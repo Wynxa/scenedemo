@@ -61,7 +61,7 @@ class ModelRuntime:
         bert_state = _torch.load(
             str(config.BERT_CONFIG_DIR / "pytorch_model.bin"), map_location="cpu", weights_only=True
         )
-        bert.load_state_dict(bert_state, strict=False)
+        bert_result = bert.load_state_dict(bert_state, strict=False)
 
         # Dimension of trained word embeddings inside the checkpoint.
         ckpt = torch.load(str(config.CHECKPOINT_PATH), map_location="cpu", weights_only=False)
@@ -98,6 +98,13 @@ class ModelRuntime:
         real_missing = [k for k in missing if k != "word_embeddings.weight"]
         if real_missing:
             raise RuntimeError(f"checkpoint missing keys: {real_missing[:8]}")
+        allowed_legacy = {"bert.embeddings.position_ids", "bert.embeddings.token_type_ids"}
+        real_unexpected = [key for key in unexpected if key not in allowed_legacy]
+        if real_unexpected:
+            raise RuntimeError(f"checkpoint unexpected keys: {real_unexpected[:8]}")
+        self.load_summary = {"checkpoint_keys": len(state_dict), "missing_keys": list(missing),
+            "unexpected_keys": list(unexpected), "bert_missing_keys": list(bert_result.missing_keys),
+            "bert_unexpected_keys": list(bert_result.unexpected_keys)}
 
         model.eval()
         self.model = model.to(config.DEVICE)

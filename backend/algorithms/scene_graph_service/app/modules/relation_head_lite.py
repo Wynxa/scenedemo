@@ -97,9 +97,9 @@ def load_relation_head_from_checkpoint(
         for key, value in checkpoint_state_dict.items()
         if key.startswith("roi_heads.relation.predictor.")
     }
-    box_result = relation_head.box_feature_extractor.load_state_dict(box_state_dict, strict=False)
-    union_result = relation_head.union_feature_extractor.load_state_dict(union_state_dict, strict=False)
-    predictor_result = relation_head.predictor.load_state_dict(predictor_state_dict, strict=False)
+    box_result = relation_head.box_feature_extractor.load_state_dict(box_state_dict, strict=True)
+    union_result = relation_head.union_feature_extractor.load_state_dict(union_state_dict, strict=True)
+    predictor_result = relation_head.predictor.load_state_dict(predictor_state_dict, strict=True)
     return {
         "box_feature_extractor": {
             "missing_keys": list(box_result.missing_keys),

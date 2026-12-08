@@ -1,6 +1,7 @@
 ﻿from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 import torch
@@ -17,13 +18,12 @@ from services.scene_graph_service.app.modules.relation_head_lite import (
 )
 from services.scene_graph_service.app.modules.relation_predictors_lite import (
     PENETHTCLLite,
-    build_lite_htcl_cfg,
 )
+from services.scene_graph_service.app.modules.geometry_predictor_lite import PENETHTCLGeometryLite
 from services.scene_graph_service.app.runner.base_runner import (
     SceneGraphPredictionBundle,
     SceneGraphPredictionResult,
 )
-from services.scene_graph_service.app.runner.checkpoint_inspector import inspect_checkpoint
 from services.scene_graph_service.app.runner.prediction_builder import build_prediction_result
 from services.scene_graph_service.app.services.request_preprocessor import (
     prepare_inference_input,
@@ -47,17 +47,10 @@ class HTCLServiceRunner:
         self._runtime_state = self._build_runtime_state()
 
     def _build_runtime_state(self) -> dict[str, Any]:
-        checkpoint_summary = None
-        if self.runtime_config.paths.weight_file:
-            try:
-                checkpoint_summary = inspect_checkpoint(self.runtime_config.paths.weight_file, map_location="cpu")
-            except Exception as exc:  # pragma: no cover - diagnostic path
-                checkpoint_summary = {
-                    "checkpoint_path": self.runtime_config.paths.weight_file,
-                    "error": str(exc),
-                }
+        checkpoint_summary = {"checkpoint_path": self.runtime_config.paths.weight_file,
+                              "exists": Path(self.runtime_config.paths.weight_file).is_file()}
         return {
-            "status": "hybrid_visual_relation_ready",
+            "status": "configured",
             "device": self.runtime_config.device,
             "weight_file": self.runtime_config.paths.weight_file,
             "checkpoint_summary": checkpoint_summary,
@@ -81,6 +74,8 @@ class HTCLServiceRunner:
         if not self.runtime_config.paths.glove_dir:
             raise ValueError("runtime_config.paths.glove_dir is required for service-owned relation predictor.")
 
+        checkpoint = torch.load(self.runtime_config.paths.weight_file, map_location="cpu", weights_only=False)
+        state_dict = checkpoint.get("model", checkpoint)
         backbone_adapter = LegacyVisualBackboneAdapter(
             LegacyVisualBackboneConfig(
                 config_file=self.runtime_config.paths.config_file,
@@ -93,23 +88,30 @@ class HTCLServiceRunner:
                 dict_file=self.runtime_config.paths.dict_file,
                 image_file=self.runtime_config.paths.image_file,
                 conflict_groups_json=self.runtime_config.paths.conflict_groups_json,
-            )
+            ), checkpoint_state_dict=state_dict,
         )
-        predictor_cfg = build_lite_htcl_cfg(
-            glove_dir=self.runtime_config.paths.glove_dir,
-            num_obj_classes=len(self.idx_to_label),
-            num_rel_classes=len(self.idx_to_predicate),
-            conflict_groups_json=self.runtime_config.paths.conflict_groups_json,
-        )
-        predictor = PENETHTCLLite(
+        predictor_cfg = backbone_adapter.cfg_snapshot
+        predictor_name = predictor_cfg.MODEL.ROI_RELATION_HEAD.PREDICTOR
+        if predictor_name not in {"PENET_HTCL", "PENET_HTCL_GEOMETRY"}:
+            raise ValueError(f"Unsupported service predictor: {predictor_name}")
+        geometry = predictor_name == "PENET_HTCL_GEOMETRY"
+        predictor_cls = PENETHTCLGeometryLite if geometry else PENETHTCLLite
+        extra = {"geometry_config_file": self.runtime_config.paths.geometry_config_file} if geometry else {}
+        predictor = predictor_cls(
             cfg=predictor_cfg,
-            in_channels=4096,
+            in_channels=int(predictor_cfg.MODEL.ROI_BOX_HEAD.MLP_HEAD_DIM),
             obj_classes=[self.idx_to_label[i] for i in range(len(self.idx_to_label))],
             rel_classes=[self.idx_to_predicate[i] for i in range(len(self.idx_to_predicate))],
+            **extra,
         )
-        relation_head = RelationHeadLite(predictor=predictor)
-        checkpoint = torch.load(self.runtime_config.paths.weight_file, map_location="cpu")
-        state_dict = checkpoint.get("model", checkpoint)
+        box_cfg = predictor_cfg.MODEL.ROI_BOX_HEAD
+        relation_head = RelationHeadLite(predictor=predictor,
+            in_channels=int(predictor_cfg.MODEL.RESNETS.BACKBONE_OUT_CHANNELS),
+            pooler_resolution=int(box_cfg.POOLER_RESOLUTION),
+            pooler_scales=tuple(box_cfg.POOLER_SCALES),
+            pooler_sampling_ratio=int(box_cfg.POOLER_SAMPLING_RATIO),
+            mlp_head_dim=int(box_cfg.MLP_HEAD_DIM),
+            pool_all_levels=bool(predictor_cfg.MODEL.ROI_RELATION_HEAD.POOLING_ALL_LEVELS))
         load_summary = load_relation_head_from_checkpoint(relation_head, state_dict)
         relation_head.to(backbone_adapter.device)
         relation_head.eval()
@@ -121,6 +123,11 @@ class HTCLServiceRunner:
         }
         self._runtime_state["components"] = components
         self._runtime_state["relation_head_load_summary"] = load_summary
+        self._runtime_state["backbone_load_summary"] = backbone_adapter.load_summary
+        self._runtime_state["predictor"] = predictor_name
+        self._runtime_state["geometry_enabled"] = bool(getattr(predictor, "geometry_enabled", False))
+        self._runtime_state["status"] = "ready"
+        self._runtime_state["checkpoint_summary"].update(num_keys=len(state_dict), iteration=checkpoint.get("iteration"))
         return components
 
     def describe_runtime(self) -> dict[str, Any]:
@@ -274,8 +281,10 @@ class HTCLServiceRunner:
             pred_rel_label_ids=postprocessed["pred_rel_label_ids"],
             meta={
                 "runner": "htcl_service_hybrid",
-                "visual_runtime": "legacy_backbone_fpn",
+                "visual_runtime": "configured_backbone_fpn",
                 "relation_runtime": "service_owned_relation_head",
+                "predictor": self._runtime_state["predictor"],
+                "geometry_enabled": self._runtime_state["geometry_enabled"],
             },
         )
 
@@ -309,6 +318,16 @@ class HTCLServiceRunner:
         objects: list[dict[str, Any]],
         image_id: str | None = None,
     ) -> SceneGraphPredictionResult:
+        if len(objects) < 2:
+            labels = [int(obj.get("label_id") or self.label_to_idx[obj.get("label") or obj.get("name")])
+                      for obj in objects]
+            return build_prediction_result(image_id=image_id or Path(image_path).stem,
+                image_path=image_path, input_objects=objects,
+                bboxes_xyxy=[obj.get("bbox") or obj["bbox_xyxy"] for obj in objects],
+                pred_label_ids=labels, pred_scores=[float(obj.get("score", 1.0)) for obj in objects],
+                rel_pair_idxs=[], pred_rel_scores=[], pred_rel_label_ids=[],
+                idx_to_label=self.idx_to_label, idx_to_predicate=self.idx_to_predicate,
+                meta={"runner": "htcl_service_hybrid", "status": "insufficient_objects", "num_objects": len(objects)})
         prepared_sample = self.prepare_request(image_path=image_path, objects=objects, image_id=image_id)
         return self._predict_prepared(prepared_sample)
 
@@ -338,5 +357,7 @@ class HTCLServiceRunner:
             idx_to_label=self.idx_to_label,
             idx_to_predicate=self.idx_to_predicate,
             meta=meta,
+            min_rel_score=self.runtime_config.min_rel_score,
+            topk_relations=self.runtime_config.topk_relations,
         )
 

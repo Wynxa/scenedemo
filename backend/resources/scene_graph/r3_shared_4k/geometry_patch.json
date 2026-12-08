@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "hidden_dim": 32,
+  "max_logit_delta": 1.0,
+  "loss_weight": 0.2,
+  "near_predicate": "near",
+  "next_to_predicate": "next_to"
+}

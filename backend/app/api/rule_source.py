@@ -126,8 +126,9 @@ def upload_document():
     if "file" not in request.files:
         return error("请上传规范文档", 400)
     file = request.files["file"]
-    name = secure_filename(file.filename or "document")
-    ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
+    original_name = file.filename or "document"
+    ext = original_name.rsplit(".", 1)[-1].lower() if "." in original_name else ""
+    name = secure_filename(original_name) or f"document.{ext}"
     if ext not in ALLOWED_DOC_EXTENSIONS:
         return error("仅支持 pdf/txt/md/docx", 400)
 

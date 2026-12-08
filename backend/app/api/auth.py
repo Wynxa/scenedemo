@@ -59,7 +59,7 @@ def register():
 
     user = User(
         username=data["username"],
-        password=bcrypt.hash(data["password"]),
+        password=generate_password_hash(data["password"]),
         real_name=data.get("realName", ""),
         email=data.get("email", ""),
         role=data.get("role", "inspector"),

@@ -39,7 +39,8 @@ def _load_yolo(model_id: int):
     ckpt = record.checkpoint_path
 
     if not os.path.isabs(ckpt):
-        ckpt = os.path.join(current_app.config["CHECKPOINT_FOLDER"], ckpt)
+        backend_path = os.path.join(os.path.dirname(current_app.root_path), ckpt)
+        ckpt = backend_path if os.path.isfile(backend_path) else os.path.join(current_app.config["CHECKPOINT_FOLDER"], ckpt)
     if not os.path.exists(ckpt):
         raise FileNotFoundError(f"Checkpoint 文件不存在: {ckpt}")
 
@@ -114,52 +115,21 @@ BEHAVIOR_LABELS = {
 }
 
 
-def detect_single_image(file):
-    """Legacy single-image detection (kept for /detection/single compatibility).
-    Uses the active model from registry if available, otherwise falls back to mock.
-    """
-    from app.models.model_registry import ModelRegistry
-
-    active = ModelRegistry.query.filter_by(status="active").first()
-    if active and active.service_type == "yolo_detection":
-        from app.utils.file_utils import save_uploaded_file
-        import os as _os
-
-        rel = save_uploaded_file(file)
-        full = _os.path.join(current_app.config["UPLOAD_FOLDER"], rel)
-        dets = detect_with_model(active.id, full)
-        return {
-            "image_name": file.filename,
-            "modelName": active.name,
-            "modelId": active.id,
-            "totalWorkers": len(dets),
-            "unsafeCount": sum(1 for d in dets if d["labelName"] != "helmet"),
-            "detections": dets,
-        }
-
-    # Fallback to mock for backward compatibility
-    return _mock_detection(file.filename)
-
-
-def _mock_detection(image_name):
-    import random
-    seed = hash(image_name) % 10000
-    rng = random.Random(seed)
-    num = rng.randint(0, 5)
-    dets = []
-    for _ in range(num):
-        dets.append({
-            "workerBbox": f"{rng.randint(10,800)},{rng.randint(10,600)},{rng.randint(60,200)},{rng.randint(120,400)}",
-            "behaviorProbs": {},
-            "riskProbs": {},
-            "riskSeverity": round(rng.random(), 4),
-            "primaryBehavior": "safe",
-            "primaryBehaviorLabel": "安全",
-            "confidence": round(rng.random(), 4),
+def detect_single_image(image_path, image_name=None):
+    """Run the real three-stage pipeline for the quick detection endpoint."""
+    from app.services.algorithm_adapters import get_algorithm_adapters
+    result = get_algorithm_adapters().run_full_pipeline(str(image_path), os.path.splitext(os.path.basename(image_path))[0])
+    detections = []
+    for worker in result["hazard_result"].get("worker_results", []):
+        box = worker["worker_bbox_xyxy"]
+        label = worker.get("unsafe_behavior_category") or worker["pred_major_label"]
+        detections.append({
+            "workerBbox": f"{box[0]},{box[1]},{max(0,box[2]-box[0])},{max(0,box[3]-box[1])}",
+            "primaryBehavior": label, "primaryBehaviorLabel": BEHAVIOR_LABELS.get(label, label),
+            "confidence": worker["pred_score"],
+            "behaviorProbs": {row["label"]:row["score"] for row in worker.get("topk", [])},
+            "riskProbs": {}, "riskSeverity": worker["pred_score"],
         })
-    return {
-        "image_name": image_name,
-        "totalWorkers": len(dets),
-        "unsafeCount": 0,
-        "detections": dets,
-    }
+    return {"image_name": image_name or os.path.basename(image_path), "detections": detections,
+        "totalWorkers": len(detections), "unsafeCount": result["hazard_result"]["image_level_result"]["unsafe_worker_count"],
+        "pipeline": result}

@@ -301,7 +301,9 @@ def single_detection():
         return error("不支持的图片格式", 400)
 
     try:
-        results = detect_single_image(file)
+        import os
+        from flask import current_app
+        results = detect_single_image(os.path.join(current_app.config["UPLOAD_FOLDER"], rel_path), file.filename)
     except Exception as e:
         return error(f"检测失败: {str(e)}", 500)
 

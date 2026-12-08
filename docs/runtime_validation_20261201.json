@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-01",
+  "environment": {
+    "device": "cpu",
+    "torch": "2.4.1+cpu",
+    "torchvision": "0.19.1+cpu",
+    "transformers": "5.13.0"
+  },
+  "assets": {
+    "required_files": 19,
+    "all_present": true,
+    "known_checkpoint_hashes_verified": true
+  },
+  "r3": {
+    "iteration": 4000,
+    "bg_gate": true,
+    "conflict_reentry": true,
+    "geometry": true,
+    "parity_max_abs_probability_difference": 0.0,
+    "loading": {
+      "predictor": "PENET_HTCL_GEOMETRY",
+      "geometry_enabled": true,
+      "backbone_load_summary": {
+        "missing_keys": [],
+        "unexpected_keys": [],
+        "num_checkpoint_keys": 536
+      },
+      "relation_head_load_summary": {
+        "box_feature_extractor": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "num_checkpoint_keys": 4
+        },
+        "union_feature_extractor": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "num_checkpoint_keys": 20
+        },
+        "predictor": {
+          "missing_keys": [],
+          "unexpected_keys": [],
+          "num_checkpoint_keys": 146
+        }
+      }
+    }
+  },
+  "workflows": {
+    "authentication_and_lists": true,
+    "full_image_pipeline": {
+      "task_id": 1,
+      "completed": true
+    },
+    "rule_cache_invalidation": [
+      "services.hazard_reasoning_service.app.modules.context_config"
+    ],
+    "partial_pipelines": {
+      "detector_only": true,
+      "scene_graph_only": true,
+      "reasoning_only": true
+    },
+    "empty_and_single_object": true,
+    "report_download": true,
+    "video": {
+      "id": 3,
+      "completed": true,
+      "frames": 2,
+      "frame_selection_respected": true,
+      "resume": true,
+      "busy_state_preserved": true
+    }
+  },
+  "rules": {
+    "document_clauses": 2,
+    "compiled_clauses": 2,
+    "entity_count": 5,
+    "publish": true,
+    "golden_regression": {
+      "caseCount": 6,
+      "failures": [],
+      "passed": true
+    },
+    "rollback": true
+  },
+  "document_inputs": {
+    "scanned": {
+      "ok": true,
+      "clause_count": 1,
+      "ocr_used": 1
+    },
+    "text_pdf": {
+      "ok": true,
+      "clause_count": 1,
+      "ocr_used": 0
+    },
+    "docx": {
+      "ok": true,
+      "clause_count": 1,
+      "ocr_used": 0
+    }
+  },
+  "external_model": {
+    "model": "Qwen/Qwen3-VL-8B-Instruct",
+    "real_calls": {
+      "extract_clause": true,
+      "preannotate": true,
+      "ocr": true
+    }
+  },
+  "frontend": {
+    "production_build": true,
+    "modules_transformed": 2367
+  },
+  "limits": [
+    "CPU validation; new-machine CUDA not tested",
+    "Hazard reasoning uses the existing exp2 checkpoint, not the unavailable shared-split checkpoint",
+    "Existing training feature is a simulation and was not counted as real training",
+    "Frontend build verified; no claim of exhaustive browser interaction testing"
+  ],
+  "registry_and_rollback_api": {
+    "registered_model_detection": true,
+    "detection_count": 3,
+    "rule_versions_api": true,
+    "rule_rollback_api": true
+  }
+}

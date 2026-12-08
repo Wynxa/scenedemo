@@ -3,10 +3,21 @@
 import json
 import sys
 import threading
+from functools import wraps
 from pathlib import Path
 from typing import Any
 
 from app.services.algorithm_runtime import load_algorithm_runtime_config
+
+_model_execution_lock = threading.RLock()
+
+
+def _serialized_inference(method):
+    @wraps(method)
+    def run(*args, **kwargs):
+        with _model_execution_lock:
+            return method(*args, **kwargs)
+    return run
 
 
 def _ensure_algorithm_sys_path() -> Path:
@@ -15,6 +26,8 @@ def _ensure_algorithm_sys_path() -> Path:
     path_str = str(algorithms_root)
     if path_str not in sys.path:
         sys.path.insert(0, path_str)
+    from scene_graph_service.bootstrap_runtime import bootstrap_runtime
+    bootstrap_runtime()
     return algorithms_root
 
 
@@ -26,6 +39,7 @@ class AlgorithmServiceAdapters:
         self._scene_graph_runner = None
         self._hazard_service = None
 
+    @_serialized_inference
     def run_detector(self, image_path: str, image_id: str) -> dict[str, Any]:
         from detector_service.app.config import DetectorModelRuntimeConfig, DetectorServiceRuntimeConfig
         from detector_service.app.services.detector_service import LayeredDetectorService
@@ -43,6 +57,7 @@ class AlgorithmServiceAdapters:
             self._detector_service = LayeredDetectorService(runtime_config)
         return self._detector_service.infer_image(image_path=image_path, image_id=image_id)
 
+    @_serialized_inference
     def run_scene_graph(self, image_path: str, image_id: str, objects: list[dict[str, Any]]) -> dict[str, Any]:
         from scene_graph_service.app.io.runtime_config_io import runtime_config_from_dict
         from scene_graph_service.app.runner.htcl_service_runner import HTCLServiceRunner
@@ -59,6 +74,7 @@ class AlgorithmServiceAdapters:
             "meta": result.meta,
         }
 
+    @_serialized_inference
     def run_hazard_reasoning(self, scene_graph_payload: dict[str, Any]) -> dict[str, Any]:
         from hazard_reasoning_service.app.io.runtime_config_io import load_runtime_config as load_hazard_runtime_config
         from hazard_reasoning_service.app.services.hazard_inference_service import HazardReasoningService
@@ -74,6 +90,7 @@ class AlgorithmServiceAdapters:
             self._hazard_service = HazardReasoningService(runtime_config)
         return self._hazard_service.infer_from_scene_graph(scene_graph_payload)
 
+    @_serialized_inference
     def run_full_pipeline(self, image_path: str, image_id: str) -> dict[str, Any]:
         detector_result = self.run_detector(image_path=image_path, image_id=image_id)
         scene_graph_result = self.run_scene_graph(
