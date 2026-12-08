@@ -1,0 +1,1 @@
+import{s as t}from"./request-DJU4oUSB.js";function o(e){return t.get("/report/list",{params:e})}function n(e){return t.post("/report/generate",e)}function p(e){return t.get(`/report/${e}`)}function s(e){return t.delete(`/report/${e}`)}export{n as a,p as b,s as d,o as g};

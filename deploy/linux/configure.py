@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 import secrets
+import shutil
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -13,6 +14,10 @@ def main():
     for name in ['var','backend/instance','backend/uploads','backend/checkpoints','backend/engine','backend/logs','backend/tmp']:
         (ROOT/name).mkdir(parents=True,exist_ok=True)
     cfg=ROOT/'backend/instance/algorithm_runtime.json'
+    if not cfg.exists():
+        example=ROOT/'backend/instance/algorithm_runtime.example.json'
+        shutil.copyfile(example,cfg)
+        print('Created backend/instance/algorithm_runtime.json from the portable example.')
     data=json.loads(cfg.read_text(encoding='utf-8'))
     for section in ['detector','scene_graph','hazard_reasoning']:
         data[section]['runtime_config']['device']=args.device

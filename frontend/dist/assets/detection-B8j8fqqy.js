@@ -1,0 +1,1 @@
+import{s as e}from"./request-DJU4oUSB.js";function i(t){return e.post("/detection/task",t)}function o(t){return e.get("/detection/task/list",{params:t})}function c(t){return e.delete(`/detection/task/${t}`)}function r(t,n){return e.get(`/detection/result/${t}`,{params:n})}function a(t,n){return e.get(`/detection/result/${t}/${n}`)}export{r as a,a as b,i as c,c as d,o as g};
