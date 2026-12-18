@@ -145,7 +145,7 @@ def seed_default_video_source(app) -> bool:
     db.session.add(
         VideoSource(
             name=app.config.get("LIVE_DEFAULT_SOURCE_NAME", "施工现场摄像头（默认）"),
-            main_url=app.config.get("LIVE_DEFAULT_MAIN_URL", "rtsp://192.168.1.105:554/mainstream"),
+            main_url=app.config.get("LIVE_DEFAULT_MAIN_URL", "rtsp://192.168.1.106:554/mainstream"),
             sub_url=app.config.get("LIVE_DEFAULT_SUB_URL"),
             sample_fps=float(app.config.get("LIVE_DEFAULT_SAMPLE_FPS", 0.2)),
             enabled=True,

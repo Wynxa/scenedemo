@@ -70,8 +70,8 @@ class Config:
 
     # Default camera seeded on first bootstrap (data, not hard-coded logic).
     LIVE_DEFAULT_SOURCE_NAME = os.environ.get("LIVE_DEFAULT_SOURCE_NAME", "施工现场摄像头（默认）")
-    LIVE_DEFAULT_MAIN_URL = os.environ.get("LIVE_DEFAULT_MAIN_URL", "rtsp://192.168.1.105:554/mainstream")
-    LIVE_DEFAULT_SUB_URL = os.environ.get("LIVE_DEFAULT_SUB_URL", "rtsp://192.168.1.105:554/stream/av0_1")
+    LIVE_DEFAULT_MAIN_URL = os.environ.get("LIVE_DEFAULT_MAIN_URL", "rtsp://192.168.1.106:554/mainstream")
+    LIVE_DEFAULT_SUB_URL = os.environ.get("LIVE_DEFAULT_SUB_URL", "rtsp://192.168.1.106:554/stream/av0_1")
 
     CHECKPOINT_FOLDER = os.path.join(project_root, "checkpoints")
     ENGINE_PATH = os.path.join(project_root, "engine")

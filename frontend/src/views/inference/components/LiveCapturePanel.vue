@@ -196,10 +196,10 @@
           <el-input v-model="sourceForm.name" placeholder="例如：1#塔吊摄像头" maxlength="128" />
         </el-form-item>
         <el-form-item label="主码流地址" required>
-          <el-input v-model="sourceForm.mainUrl" placeholder="rtsp://192.168.1.105:554/mainstream" class="mono" />
+          <el-input v-model="sourceForm.mainUrl" placeholder="rtsp://192.168.1.106:554/mainstream" class="mono" />
         </el-form-item>
         <el-form-item label="子码流地址">
-          <el-input v-model="sourceForm.subUrl" placeholder="rtsp://192.168.1.105:554/stream/av0_1（可选）" class="mono" />
+          <el-input v-model="sourceForm.subUrl" placeholder="rtsp://192.168.1.106:554/stream/av0_1（可选）" class="mono" />
         </el-form-item>
         <el-form-item label="用户名">
           <el-input v-model="sourceForm.username" placeholder="可选" autocomplete="off" />
