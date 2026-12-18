@@ -148,12 +148,12 @@ def main() -> int:
     headers = {"Authorization": f"Bearer {token}"}
 
     print("\n[1] 单元：URL 脱敏与凭据注入")
-    check("mask 含凭据 URL", mask_rtsp_url("rtsp://admin:secret@192.168.1.106:554/mainstream")
-          == "rtsp://***@192.168.1.106:554/mainstream")
-    check("mask 无凭据 URL 不变", mask_rtsp_url("rtsp://192.168.1.106:554/mainstream")
-          == "rtsp://192.168.1.106:554/mainstream")
+    check("mask 含凭据 URL", mask_rtsp_url("rtsp://admin:secret@192.168.1.105:554/mainstream")
+          == "rtsp://***@192.168.1.105:554/mainstream")
+    check("mask 无凭据 URL 不变", mask_rtsp_url("rtsp://192.168.1.105:554/mainstream")
+          == "rtsp://192.168.1.105:554/mainstream")
     from app.services.stream_capture_service import build_stream_url
-    built = build_stream_url("rtsp://192.168.1.106:554/mainstream", "ad_min", "p@ss")
+    built = build_stream_url("rtsp://192.168.1.105:554/mainstream", "ad_min", "p@ss")
     check("凭据注入并编码", "ad_min:p%40ss@" in built, built)
 
     print("\n[2] 视频源 CRUD 与凭据脱敏")
