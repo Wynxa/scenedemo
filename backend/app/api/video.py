@@ -1,19 +1,52 @@
 import json
 import os
+import threading
 
 import cv2
-from flask import Blueprint, current_app, request
+from flask import Blueprint, Response, current_app, request, stream_with_context
 
 from app.extensions import db
-from app.models.inference import DetectedObject, HazardReasoningResult, InferenceTask
-from app.models.video import VideoAsset, VideoFrame
+from app.models.inference import (
+    DetectedObject,
+    HazardReasoningResult,
+    ImageAsset,
+    InferenceTask,
+)
+from app.models.video import (
+    LiveFrameInference,
+    VideoAsset,
+    VideoFrame,
+    VideoSession,
+    VideoSource,
+)
+from app.services import live_video_service
 from app.services.inference_service import InferenceOrchestrator
 from app.services import video_pipeline_service
+from app.services.stream_capture_service import (
+    PREVIEW_BOUNDARY,
+    iter_mjpeg_preview,
+    probe_stream,
+)
 from app.utils.auth import get_current_user_id, login_required
 from app.utils.file_utils import save_uploaded_video
 from app.utils.response import error, success, table_data
 
 video_bp = Blueprint("video", __name__)
+
+# Bounds how many MJPEG preview streams may occupy Flask worker threads at
+# once; created lazily because the limit lives in app config.
+_preview_slots: "threading.BoundedSemaphore | None" = None
+_preview_slots_lock = threading.Lock()
+
+
+def _preview_semaphore() -> threading.BoundedSemaphore:
+    global _preview_slots
+    with _preview_slots_lock:
+        if _preview_slots is None:
+            _preview_slots = threading.BoundedSemaphore(
+                max(1, int(current_app.config["LIVE_MAX_PREVIEW_STREAMS"]))
+            )
+        return _preview_slots
 
 
 def _resolve_video_path(video: VideoAsset) -> str:
@@ -466,3 +499,377 @@ def worker_report(video_id):
         "frameCount": len(frames),
     }
     return success({"summary": summary, "workers": workers})
+
+
+# ────────────────────────────────────────────────────────────────────────
+# Live capture: video sources, sessions, preview and results.
+# The original upload/extract/infer/frames/worker-report endpoints above
+# are untouched; everything below is additive under /api/video.
+# ────────────────────────────────────────────────────────────────────────
+
+
+def _source_payload_or_error(source_id: int):
+    source = db.session.get(VideoSource, source_id)
+    if source is None:
+        return None, error("视频源不存在", 404)
+    return source, None
+
+
+@video_bp.route("/sources", methods=["GET"])
+@login_required
+def list_video_sources():
+    keyword = (request.args.get("keyword") or "").strip()
+    query = VideoSource.query
+    if keyword:
+        like = f"%{keyword}%"
+        query = query.filter(VideoSource.name.like(like))
+    sources = query.order_by(VideoSource.id.asc()).all()
+    return table_data([row.to_dict() for row in sources], len(sources))
+
+
+@video_bp.route("/sources", methods=["POST"])
+@login_required
+def create_video_source():
+    data = request.get_json() or {}
+    name = (data.get("name") or "").strip()
+    main_url = (data.get("mainUrl") or "").strip()
+    if not name:
+        return error("视频源名称不能为空", 400)
+    if not main_url:
+        return error("主码流地址不能为空", 400)
+
+    sample_fps = data.get("sampleFps")
+    if sample_fps is not None:
+        try:
+            sample_fps = float(sample_fps)
+        except (TypeError, ValueError):
+            return error("采样率格式不正确", 400)
+        if not (current_app.config["LIVE_SAMPLE_FPS_MIN"] <= sample_fps <= current_app.config["LIVE_SAMPLE_FPS_MAX"]):
+            return error("采样率超出允许范围", 400)
+
+    source = VideoSource(
+        name=name,
+        main_url=main_url,
+        sub_url=(data.get("subUrl") or "").strip() or None,
+        username=(data.get("username") or "").strip() or None,
+        password=(data.get("password") or None),
+        sample_fps=sample_fps if sample_fps is not None else current_app.config["LIVE_DEFAULT_SAMPLE_FPS"],
+        enabled=bool(data.get("enabled", True)),
+        remark=(data.get("remark") or "").strip() or None,
+        creator_id=get_current_user_id(),
+    )
+    db.session.add(source)
+    db.session.commit()
+    return success(source.to_dict(), msg="视频源已创建")
+
+
+@video_bp.route("/sources/<int:source_id>", methods=["PATCH"])
+@login_required
+def update_video_source(source_id):
+    source, err = _source_payload_or_error(source_id)
+    if err:
+        return err
+    data = request.get_json() or {}
+
+    if "name" in data:
+        name = (data.get("name") or "").strip()
+        if not name:
+            return error("视频源名称不能为空", 400)
+        source.name = name
+    if "mainUrl" in data:
+        main_url = (data.get("mainUrl") or "").strip()
+        if not main_url:
+            return error("主码流地址不能为空", 400)
+        source.main_url = main_url
+    if "subUrl" in data:
+        source.sub_url = (data.get("subUrl") or "").strip() or None
+    if "password" in data and data.get("password"):
+        # Empty/absent password keeps the stored credentials untouched (the
+        # UI never re-displays them); only a non-empty value replaces them.
+        source.password = data.get("password")
+        if data.get("username"):
+            source.username = data.get("username").strip() or None
+    if "username" in data and "password" not in data:
+        source.username = (data.get("username") or "").strip() or None
+    if data.get("clearCredentials"):
+        # Explicit opt-in to remove stored credentials entirely.
+        source.username = None
+        source.password = None
+    if "sampleFps" in data and data.get("sampleFps") is not None:
+        try:
+            fps = float(data["sampleFps"])
+        except (TypeError, ValueError):
+            return error("采样率格式不正确", 400)
+        if not (current_app.config["LIVE_SAMPLE_FPS_MIN"] <= fps <= current_app.config["LIVE_SAMPLE_FPS_MAX"]):
+            return error("采样率超出允许范围", 400)
+        source.sample_fps = fps
+    if "enabled" in data:
+        source.enabled = bool(data.get("enabled"))
+    if "remark" in data:
+        source.remark = (data.get("remark") or "").strip() or None
+
+    db.session.commit()
+    return success(source.to_dict(), msg="视频源已更新")
+
+
+@video_bp.route("/sources/<int:source_id>", methods=["DELETE"])
+@login_required
+def delete_video_source(source_id):
+    source, err = _source_payload_or_error(source_id)
+    if err:
+        return err
+    active = VideoSession.query.filter(
+        VideoSession.source_id == source_id,
+        VideoSession.status.in_(live_video_service.ACTIVE_SESSION_STATUSES),
+    ).first()
+    if active is not None:
+        return error("该视频源存在活动会话，请先停止采集", 409)
+
+    # Deleting a source removes its session history and live evidence
+    # (rows, inference tasks, image files) explicitly so MySQL and SQLite
+    # behave the same.  Offline video assets are unaffected.
+    app = current_app._get_current_object()
+    sessions = VideoSession.query.filter_by(source_id=source_id).all()
+    session_ids = [row.id for row in sessions]
+    if session_ids:
+        recs = LiveFrameInference.query.filter(LiveFrameInference.session_id.in_(session_ids)).all()
+        task_ids = [row.inference_task_id for row in recs if row.inference_task_id]
+        asset_ids = [row.image_asset_id for row in recs if row.image_asset_id]
+        if task_ids:
+            InferenceTask.query.filter(InferenceTask.parent_task_id.in_(task_ids)).delete(synchronize_session=False)
+            InferenceTask.query.filter(InferenceTask.id.in_(task_ids)).delete(synchronize_session=False)
+        LiveFrameInference.query.filter(LiveFrameInference.session_id.in_(session_ids)).delete(synchronize_session=False)
+        if asset_ids:
+            for asset in ImageAsset.query.filter(ImageAsset.id.in_(asset_ids)).all():
+                full_path = os.path.join(app.config["UPLOAD_FOLDER"], asset.file_path)
+                if os.path.isfile(full_path):
+                    try:
+                        os.remove(full_path)
+                    except OSError:
+                        pass
+                db.session.delete(asset)
+        VideoSession.query.filter(VideoSession.id.in_(session_ids)).delete(synchronize_session=False)
+    db.session.delete(source)
+    db.session.commit()
+    return success(msg="视频源已删除（含其历史会话与实时证据）")
+
+
+@video_bp.route("/sources/<int:source_id>/test", methods=["POST"])
+@login_required
+def test_video_source(source_id):
+    source, err = _source_payload_or_error(source_id)
+    if err:
+        return err
+    data = request.get_json() or {}
+    stream = data.get("stream", "main")
+    url = source.sub_url if stream == "sub" and source.sub_url else source.main_url
+    if not url:
+        return error("该视频源没有可测试的流地址", 400)
+
+    timeout = min(float(data.get("timeout") or current_app.config["LIVE_CONNECT_TIMEOUT"]), 30.0)
+    result = probe_stream(
+        url=url,
+        username=source.username,
+        password=source.password,
+        ffmpeg_path=current_app.config["LIVE_FFMPEG_PATH"],
+        transport=current_app.config["LIVE_FFMPEG_TRANSPORT"],
+        connect_timeout=timeout,
+        probe_size=current_app.config["LIVE_FFMPEG_PROBE_SIZE"],
+        analyze_duration=current_app.config["LIVE_FFMPEG_ANALYZE_DURATION"],
+    )
+    result["url"] = source.to_dict()["mainUrl"] if stream == "main" else source.to_dict()["subUrl"]
+    return success(result, msg="测试完成" if result.get("ok") else "连接失败")
+
+
+@video_bp.route("/sources/<int:source_id>/sessions", methods=["POST"])
+@login_required
+def create_video_session(source_id):
+    source, err = _source_payload_or_error(source_id)
+    if err:
+        return err
+    data = request.get_json() or {}
+    sample_fps = data.get("sampleFps")
+    if sample_fps is not None:
+        try:
+            sample_fps = float(sample_fps)
+        except (TypeError, ValueError):
+            return error("采样率格式不正确", 400)
+
+    session_payload, err_msg = live_video_service.start_session(
+        current_app._get_current_object(),
+        source_id,
+        enable_inference=bool(data.get("enableInference", False)),
+        sample_fps=sample_fps,
+        stream=data.get("stream", "main"),
+        creator_id=get_current_user_id(),
+    )
+    if session_payload is None:
+        return error(err_msg or "会话启动失败", 400)
+    return success(session_payload, msg="采集会话已启动")
+
+
+@video_bp.route("/sessions", methods=["GET"])
+@login_required
+def list_video_sessions():
+    status_filter = request.args.get("status", "all")
+    page = request.args.get("pageNum", 1, type=int)
+    page_size = request.args.get("pageSize", 20, type=int)
+    query = VideoSession.query
+    if status_filter == "active":
+        query = query.filter(VideoSession.status.in_(live_video_service.ACTIVE_SESSION_STATUSES))
+    elif status_filter not in ("all", ""):
+        query = query.filter(VideoSession.status == status_filter)
+    pagination = query.order_by(VideoSession.id.desc()).paginate(page=page, per_page=page_size, error_out=False)
+    rows = []
+    for session in pagination.items:
+        item = session.to_dict()
+        if session.status in live_video_service.ACTIVE_SESSION_STATUSES:
+            item["metrics"] = live_video_service.session_metrics(current_app._get_current_object(), session.id)
+        rows.append(item)
+    return table_data(rows, pagination.total)
+
+
+@video_bp.route("/sessions/<int:session_id>", methods=["GET"])
+@login_required
+def get_video_session(session_id):
+    session = db.session.get(VideoSession, session_id)
+    if session is None:
+        return error("会话不存在", 404)
+    payload = session.to_dict()
+    payload["metrics"] = live_video_service.session_metrics(current_app._get_current_object(), session_id)
+
+    # Stage timings of the most recent finished frame task, for the status area.
+    latest_rec = (
+        LiveFrameInference.query.filter_by(session_id=session_id)
+        .order_by(LiveFrameInference.id.desc())
+        .first()
+    )
+    if latest_rec is not None and latest_rec.inference_task_id:
+        task = db.session.get(InferenceTask, latest_rec.inference_task_id)
+        if task is not None:
+            from app.models.inference import InferenceStageRun
+            stages = []
+            for stage in InferenceStageRun.query.filter_by(task_id=task.id).order_by(InferenceStageRun.id.asc()).all():
+                duration = None
+                if stage.start_time and stage.finish_time:
+                    duration = round((stage.finish_time - stage.start_time).total_seconds(), 2)
+                stages.append({"stage": stage.stage_name, "status": stage.status, "durationSeconds": duration})
+            payload["latestTaskStages"] = stages
+    return success(payload)
+
+
+@video_bp.route("/sessions/<int:session_id>/inference", methods=["PATCH"])
+@login_required
+def update_session_inference(session_id):
+    data = request.get_json() or {}
+    if "enabled" not in data:
+        return error("缺少 enabled 字段", 400)
+    sample_fps = data.get("sampleFps")
+    if sample_fps is not None:
+        try:
+            sample_fps = float(sample_fps)
+        except (TypeError, ValueError):
+            return error("采样率格式不正确", 400)
+    ok, err_msg = live_video_service.set_inference_enabled(
+        current_app._get_current_object(),
+        session_id,
+        enabled=bool(data.get("enabled")),
+        sample_fps=sample_fps,
+    )
+    if not ok:
+        return error(err_msg or "操作失败", 409)
+    session = db.session.get(VideoSession, session_id)
+    return success(session.to_dict(), msg="推理已开启" if data.get("enabled") else "推理已暂停")
+
+
+@video_bp.route("/sessions/<int:session_id>/stop", methods=["POST"])
+@login_required
+def stop_video_session(session_id):
+    ok, err_msg = live_video_service.stop_session(current_app._get_current_object(), session_id)
+    if not ok:
+        return error(err_msg or "停止失败", 404)
+    session = db.session.get(VideoSession, session_id)
+    return success(session.to_dict(), msg="采集已停止")
+
+
+@video_bp.route("/sessions/<int:session_id>/preview-ticket", methods=["POST"])
+@login_required
+def create_preview_ticket(session_id):
+    session = db.session.get(VideoSession, session_id)
+    if session is None:
+        return error("会话不存在", 404)
+    if session.status not in live_video_service.ACTIVE_SESSION_STATUSES:
+        return error("会话未在运行，无法预览", 409)
+    ticket = live_video_service.issue_preview_ticket(
+        current_app._get_current_object(), session_id, get_current_user_id()
+    )
+    return success({
+        "ticket": ticket,
+        "expiresInSeconds": current_app.config["LIVE_PREVIEW_TICKET_TTL"],
+        "previewPath": f"/api/video/sessions/{session_id}/preview",
+    })
+
+
+@video_bp.route("/sessions/<int:session_id>/preview")
+def preview_session(session_id):
+    """MJPEG live preview.
+
+    Authenticated via a short-lived preview ticket (``?ticket=``) instead of a
+    long-lived login token in the URL.  The endpoint re-checks the session
+    state on every connection, so stopping the session revokes the stream.
+    """
+    ticket = request.args.get("ticket")
+    if not ticket or not live_video_service.validate_preview_ticket(
+        current_app._get_current_object(), ticket, session_id
+    ):
+        return error("预览凭证无效或已过期", 401)
+
+    session = db.session.get(VideoSession, session_id)
+    if session is None:
+        return error("会话不存在", 404)
+    if session.status not in live_video_service.ACTIVE_SESSION_STATUSES:
+        return error("会话未在运行", 409)
+    capture = live_video_service.get_active_capture(session_id)
+    if capture is None:
+        return error("会话运行实例不存在", 409)
+
+    slots = _preview_semaphore()
+    if not slots.acquire(blocking=False):
+        return error("预览连接数已达上限，请稍后再试", 429)
+
+    app = current_app._get_current_object()
+    fps = float(app.config["LIVE_PREVIEW_FPS"])
+    max_width = int(app.config["LIVE_PREVIEW_MAX_WIDTH"])
+    quality = int(app.config["LIVE_PREVIEW_JPEG_QUALITY"])
+
+    def _stream():
+        try:
+            with app.app_context():
+                yield from iter_mjpeg_preview(capture, fps, max_width, quality)
+        finally:
+            slots.release()
+
+    response = Response(
+        stream_with_context(_stream()),
+        mimetype=f"multipart/x-mixed-replace; boundary={PREVIEW_BOUNDARY}",
+    )
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Accel-Buffering"] = "no"
+    return response
+
+
+@video_bp.route("/sessions/<int:session_id>/results", methods=["GET"])
+@login_required
+def list_session_results(session_id):
+    session = db.session.get(VideoSession, session_id)
+    if session is None:
+        return error("会话不存在", 404)
+    cursor = request.args.get("cursor", type=int)
+    limit = request.args.get("limit", 20, type=int)
+    data = live_video_service.list_results(current_app._get_current_object(), session_id, cursor, limit)
+    total = LiveFrameInference.query.filter_by(session_id=session_id).count()
+    return table_data(data["items"], total, meta={
+        "hasMore": data["hasMore"],
+        "nextCursor": data["nextCursor"],
+        "sessionId": session_id,
+    })

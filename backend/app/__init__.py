@@ -5,6 +5,7 @@ from app.config import config_map
 from app.extensions import init_extensions
 from app.services.db_bootstrap import initialize_database
 from app.services.inference_queue import inference_queue
+from app.services import live_video_service
 
 
 def create_app(config_name=None):
@@ -45,6 +46,9 @@ def create_app(config_name=None):
     app.register_blueprint(video_bp, url_prefix="/api/video")
 
     initialize_database(app)
+    # Live capture: flag sessions left behind by a previous process as
+    # interrupted (never auto-restart) and start the evidence retention worker.
+    live_video_service.init_app(app)
 
     @app.route("/uploads/<path:filename>")
     def uploaded_file(filename):

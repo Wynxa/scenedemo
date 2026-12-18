@@ -51,6 +51,8 @@ def initialize_database(flask_app) -> None:
             )
             if sync_pipeline_model_records():
                 changed = True
+            if seed_default_video_source(flask_app):
+                changed = True
             if changed:
                 db.session.commit()
                 LOGGER.info("Database seed completed.")
@@ -127,6 +129,32 @@ def build_default_clause(column) -> str:
         escaped = value.replace("'", "''")
         return f"DEFAULT '{escaped}'"
     return ""
+
+
+def seed_default_video_source(app) -> bool:
+    """Seed one example camera source on a fresh database.
+
+    The address lives in configuration/seed data (not in algorithm code) so
+    deployments can point it at their own camera.  Skipped when any source
+    already exists.
+    """
+    from app.models.video import VideoSource
+
+    if VideoSource.query.first() is not None:
+        return False
+    db.session.add(
+        VideoSource(
+            name=app.config.get("LIVE_DEFAULT_SOURCE_NAME", "施工现场摄像头（默认）"),
+            main_url=app.config.get("LIVE_DEFAULT_MAIN_URL", "rtsp://192.168.1.105:554/mainstream"),
+            sub_url=app.config.get("LIVE_DEFAULT_SUB_URL"),
+            sample_fps=float(app.config.get("LIVE_DEFAULT_SAMPLE_FPS", 0.2)),
+            enabled=True,
+            remark="系统默认示例源，可在视频源管理中修改",
+            creator_id=0,
+        )
+    )
+    LOGGER.info("Seeded default live video source.")
+    return True
 
 
 def seed_default_records(*, app, User, ModelRegistry, HazardRule) -> bool:

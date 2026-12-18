@@ -16,6 +16,7 @@ from PIL import Image
 from app.extensions import db
 from app.models.inference import ImageAsset, InferenceTask
 from app.models.video import VideoAsset, VideoFrame
+from app.services.inference_queue import inference_queue
 from app.services.inference_service import InferenceOrchestrator
 
 # Locks ensuring one extraction / one batch inference per video at a time.
@@ -206,16 +207,25 @@ def _run_batch_inference(app, video_id: int, frame_ids=None) -> None:
                 frame.inference_task_id = task.id
                 db.session.commit()
 
-                try:
-                    InferenceOrchestrator.execute_full_pipeline(task)
+                # Offline frames go through the shared inference queue and are
+                # executed one at a time (order + resume preserved).  Live
+                # sampling submits non-blocking in between, so both sources
+                # rotate fairly at frame boundaries under one model lock.
+                status = inference_queue.submit_and_wait(app, task.id)
+                frame = db.session.get(VideoFrame, frame.id)
+                if status == "completed":
                     frame.frame_status = "completed"
-                except Exception as exc:  # keep going on per-frame failures
-                    db.session.rollback()
+                else:
                     frame.frame_status = "failed"
                     failed += 1
-                    InferenceOrchestrator.update_task_status(
-                        db.session.get(InferenceTask, task.id), status="failed", error_message=str(exc)
-                    )
+                    # Fresh-connection read: the local session may still hold a
+                    # stale snapshot or identity-map instance of this task.
+                    if inference_queue.read_task_status_fresh(task.id) == "pending":
+                        stale = db.session.get(InferenceTask, task.id)
+                        if stale is not None:
+                            InferenceOrchestrator.update_task_status(
+                                stale, status="failed", error_message=f"队列执行未完成（{status}）"
+                            )
                 db.session.commit()
 
             remaining = VideoFrame.query.filter(VideoFrame.video_id == video.id,

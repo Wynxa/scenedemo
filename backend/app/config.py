@@ -25,6 +25,54 @@ class Config:
     VIDEO_MAX_FRAMES = 60
     VIDEO_MIN_FRAMES = 5
 
+    # ── Live capture (RTSP) ──────────────────────────────────────────────
+    # FFmpeg executable used to pull RTSP streams in a dedicated subprocess.
+    # Runtime resolution order (see stream_capture_service.resolve_ffmpeg_path):
+    # LIVE_FFMPEG_PATH / FFMPEG_PATH env or config → bare name on PATH →
+    # imageio_ffmpeg.get_ffmpeg_exe() (bundled binary, import failure ignored)
+    # → OpenCV (cv2.VideoCapture with its bundled FFMPEG backend) fallback.
+    LIVE_FFMPEG_PATH = os.environ.get("LIVE_FFMPEG_PATH") or os.environ.get("FFMPEG_PATH", "ffmpeg")
+    LIVE_FFMPEG_TRANSPORT = os.environ.get("LIVE_FFMPEG_TRANSPORT", "tcp")
+    # Input demuxer tuning for low-latency live pulls (ffmpeg 9 option names).
+    # ``-timeout`` (µs) caps RTSP socket I/O; probesize/analyzeduration trade
+    # stream-analysis completeness against time-to-first-frame.
+    LIVE_FFMPEG_PROBE_SIZE = int(os.environ.get("LIVE_FFMPEG_PROBE_SIZE", "2000000"))
+    LIVE_FFMPEG_ANALYZE_DURATION = int(os.environ.get("LIVE_FFMPEG_ANALYZE_DURATION", "1500000"))
+    # Seconds allowed to open a stream / read the first frame (connection probe).
+    LIVE_CONNECT_TIMEOUT = float(os.environ.get("LIVE_CONNECT_TIMEOUT", "8"))
+    # Seconds without any decoded data before the stream is treated as stalled.
+    LIVE_STREAM_READ_TIMEOUT = float(os.environ.get("LIVE_STREAM_READ_TIMEOUT", "10"))
+    # Reconnect policy: exponential backoff with a hard attempt cap.
+    LIVE_RECONNECT_MAX_ATTEMPTS = int(os.environ.get("LIVE_RECONNECT_MAX_ATTEMPTS", "5"))
+    LIVE_RECONNECT_BACKOFF_BASE = float(os.environ.get("LIVE_RECONNECT_BACKOFF_BASE", "1.0"))
+    LIVE_RECONNECT_BACKOFF_MAX = float(os.environ.get("LIVE_RECONNECT_BACKOFF_MAX", "30.0"))
+
+    # MJPEG preview (separate from the inference sampling rate).
+    LIVE_PREVIEW_FPS = float(os.environ.get("LIVE_PREVIEW_FPS", "8"))
+    LIVE_PREVIEW_MAX_WIDTH = int(os.environ.get("LIVE_PREVIEW_MAX_WIDTH", "960"))
+    LIVE_PREVIEW_JPEG_QUALITY = int(os.environ.get("LIVE_PREVIEW_JPEG_QUALITY", "70"))
+    LIVE_PREVIEW_TICKET_TTL = int(os.environ.get("LIVE_PREVIEW_TICKET_TTL", "300"))
+    LIVE_MAX_PREVIEW_STREAMS = int(os.environ.get("LIVE_MAX_PREVIEW_STREAMS", "4"))
+
+    # Sampling clock for single-frame inference of live streams.
+    LIVE_DEFAULT_SAMPLE_FPS = float(os.environ.get("LIVE_DEFAULT_SAMPLE_FPS", "0.2"))
+    LIVE_SAMPLE_FPS_MIN = 0.05
+    LIVE_SAMPLE_FPS_MAX = 5.0
+    # A candidate frame older than this is dropped instead of inferred.
+    LIVE_CANDIDATE_MAX_AGE = float(os.environ.get("LIVE_CANDIDATE_MAX_AGE", "10"))
+    # Queued live tasks older than this are cancelled and re-sampled.
+    LIVE_TASK_WAIT_TIMEOUT = float(os.environ.get("LIVE_TASK_WAIT_TIMEOUT", "120"))
+
+    # Evidence retention for live frames (days / hard count cap).
+    LIVE_RETENTION_DAYS = float(os.environ.get("LIVE_RETENTION_DAYS", "7"))
+    LIVE_RETENTION_MAX_COUNT = int(os.environ.get("LIVE_RETENTION_MAX_COUNT", "20000"))
+    LIVE_RETENTION_INTERVAL = float(os.environ.get("LIVE_RETENTION_INTERVAL", "1800"))
+
+    # Default camera seeded on first bootstrap (data, not hard-coded logic).
+    LIVE_DEFAULT_SOURCE_NAME = os.environ.get("LIVE_DEFAULT_SOURCE_NAME", "施工现场摄像头（默认）")
+    LIVE_DEFAULT_MAIN_URL = os.environ.get("LIVE_DEFAULT_MAIN_URL", "rtsp://192.168.1.105:554/mainstream")
+    LIVE_DEFAULT_SUB_URL = os.environ.get("LIVE_DEFAULT_SUB_URL", "rtsp://192.168.1.105:554/stream/av0_1")
+
     CHECKPOINT_FOLDER = os.path.join(project_root, "checkpoints")
     ENGINE_PATH = os.path.join(project_root, "engine")
     ALGORITHM_RUNTIME_CONFIG = os.environ.get("ALGORITHM_RUNTIME_CONFIG", os.path.join(project_root, "instance", "algorithm_runtime.json"))

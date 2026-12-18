@@ -48,6 +48,73 @@ export function getWorkerReport(id) {
   return request.get(`/video/${id}/worker-report`)
 }
 
+// ── Live capture (real-time RTSP) ────────────────────────────────────────
+
+/** GET /api/video/sources?keyword= */
+export function getVideoSources(params) {
+  return request.get('/video/sources', { params })
+}
+
+/** POST /api/video/sources */
+export function createVideoSource(data) {
+  return request.post('/video/sources', data)
+}
+
+/** PATCH /api/video/sources/:id */
+export function updateVideoSource(id, data) {
+  return request.patch(`/video/sources/${id}`, data)
+}
+
+/** DELETE /api/video/sources/:id */
+export function deleteVideoSource(id) {
+  return request.delete(`/video/sources/${id}`)
+}
+
+/** POST /api/video/sources/:id/test { stream?, timeout? } */
+export function testVideoSource(id, data = {}) {
+  return request.post(`/video/sources/${id}/test`, data)
+}
+
+/** POST /api/video/sources/:id/sessions { enableInference?, sampleFps?, stream? } */
+export function startLiveSession(sourceId, data = {}) {
+  return request.post(`/video/sources/${sourceId}/sessions`, data)
+}
+
+/** GET /api/video/sessions?status=&pageNum=&pageSize= */
+export function getLiveSessions(params) {
+  return request.get('/video/sessions', { params })
+}
+
+/** GET /api/video/sessions/:id */
+export function getLiveSession(id) {
+  return request.get(`/video/sessions/${id}`)
+}
+
+/** PATCH /api/video/sessions/:id/inference { enabled, sampleFps? } */
+export function updateLiveSessionInference(id, data) {
+  return request.patch(`/video/sessions/${id}/inference`, data)
+}
+
+/** POST /api/video/sessions/:id/stop */
+export function stopLiveSession(id) {
+  return request.post(`/video/sessions/${id}/stop`)
+}
+
+/** POST /api/video/sessions/:id/preview-ticket */
+export function getLivePreviewTicket(id) {
+  return request.post(`/video/sessions/${id}/preview-ticket`)
+}
+
+/** GET /api/video/sessions/:id/results?cursor=&limit= */
+export function getLiveSessionResults(id, params) {
+  return request.get(`/video/sessions/${id}/results`, { params })
+}
+
+/** Preview stream URL (used inside an <img> tag; ticket is short-lived). */
+export function livePreviewUrl(sessionId, ticket) {
+  return `/api/video/sessions/${sessionId}/preview?ticket=${encodeURIComponent(ticket)}`
+}
+
 const associationPath = '/video/association'
 
 export function getTrackletSets(videoId) {

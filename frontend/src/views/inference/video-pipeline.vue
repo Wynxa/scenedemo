@@ -6,6 +6,21 @@
     </el-tabs>
     <CrossCameraAssociation v-if="videoMode === 'association'" />
     <div v-show="videoMode === 'single'">
+    <div class="source-mode-row">
+      <el-radio-group v-model="sourceMode" size="small">
+        <el-radio-button value="live">实时采集</el-radio-button>
+        <el-radio-button value="upload">上传视频</el-radio-button>
+      </el-radio-group>
+      <div v-if="sourceMode === 'upload' && liveSessionActive" class="live-running-banner">
+        <span class="lr-dot" />
+        实时采集正在后台运行
+        <el-button size="small" text type="primary" @click="sourceMode = 'live'">查看实时画面</el-button>
+      </div>
+    </div>
+
+    <LiveCapturePanel v-show="sourceMode === 'live'" @session-change="onLiveSessionChange" />
+
+    <div v-show="sourceMode === 'upload'" class="upload-flow">
     <el-steps :active="step" align-center finish-status="success" class="page-steps">
       <el-step title="上传视频" description="选择施工现场视频文件" />
       <el-step title="抽帧采样" description="按采样率抽取关键帧" />
@@ -281,6 +296,7 @@
       </div>
     </el-card>
     </div>
+    </div>
   </div>
 </template>
 
@@ -296,9 +312,16 @@ import { getTaskSceneGraph, getTaskHazards } from '@/api/infer'
 import VideoFramePlayer from './components/VideoFramePlayer.vue'
 import HazardResultsPanel from './components/HazardResultsPanel.vue'
 import CrossCameraAssociation from './components/CrossCameraAssociation.vue'
+import LiveCapturePanel from './components/LiveCapturePanel.vue'
 import { describeDetectionSource } from '@/config/modelCatalog'
 
 const videoMode = ref('single')
+const sourceMode = ref('live')      // live capture | uploaded video (single mode)
+const liveSessionActive = ref(false)
+
+function onLiveSessionChange(active) {
+  liveSessionActive.value = active
+}
 
 const step = ref(0)          // 0 upload / 1 sampling / 2 infer+play
 const video = ref(null)
@@ -649,6 +672,44 @@ onBeforeUnmount(stopPolling)
 
 <style scoped>
 .video-mode-tabs { margin-bottom: 10px; }
+
+.source-mode-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.live-running-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--tech-text-secondary);
+  padding: 4px 12px;
+  border: 1px solid rgba(33, 214, 163, 0.35);
+  border-radius: 6px;
+  background: rgba(33, 214, 163, 0.06);
+}
+.lr-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #21d6a3;
+  box-shadow: 0 0 6px rgba(33, 214, 163, 0.9);
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.upload-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 .video-pipeline-page {
   display: flex;
   flex-direction: column;
