@@ -249,3 +249,19 @@ python tools/verify_workflows.py --image C:/data/example.jpg --output-dir backen
 迁移时需单独复制 `weight/stw/`、`weight/yolo/`、`backend/resources/scene_graph/`、`backend/resources/hazard_reasoning/`、`backend/resources/hf_models/bert-base-uncased/`，以及规则抽取的 `backend/algorithms/rule_extraction_service/artifacts/`。不要只复制 Git 仓库。双编码器仍使用本机已有的 exp2 权重，不代表已换成新划分双编码器。
 
 大模型 API Key 在原业务数据库中加密保存。迁移该配置需要同时迁移数据库并保留对应 `SECRET_KEY`，或在新机页面重新填写 API Key。模型训练页面的后端目前仍为模拟训练，不产生真实 checkpoint；上述验收覆盖推理、规则及业务接口，不将模拟训练算作真实训练通过。
+
+---
+
+## 8. 许可协议
+
+本项目自有代码（除另有说明的第三方组件外）采用 **MIT + No Capture License（MITNC-1.1）**，许可全文见 [`LICENSE`](LICENSE)。
+
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+- 对未被排除的任何人或实体，授予使用、复制、修改、合并、发布、分发、再许可和销售本项目的权利。
+- 第 2 条对“排除方”（Excluded Party）及其受控集团设限，并保留文本与数据挖掘权利；具体定义、安全港、终止与恢复条件以 `LICENSE` 全文为准。
+- 本许可属于 **source-available**，并非 OSI 认可的开源许可，GitHub 可能将其识别为 `Other`。
+- 再分发本项目或其实质性部分、衍生数据集与权重时，必须保留版权声明、完整许可文本、SPDX 标识符 `LicenseRef-MITNC-1.1` 及相关权利管理信息。
+- 第三方组件仍适用其各自许可，不因根目录 `LICENSE` 而改变；例如 `backend/algorithms/detector_service/vendor/stw_yolo/ultralytics` 来自 Ultralytics（AGPL-3.0），相关许可与归属信息不得移除。
+
+许可文本取自 <https://github.com/the-shop/mitnc>，仅将版权声明中的权利人替换为本项目作者。
